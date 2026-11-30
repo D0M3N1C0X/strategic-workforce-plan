@@ -5,6 +5,7 @@ the text cannot drift from the numbers.
 
 import config as C
 import demand
+import skills
 import supply
 
 
@@ -122,13 +123,55 @@ def sezione_fonti(add, d: dict) -> None:
     add("")
 
 
+def sezione_competenze(add, sk: dict) -> None:
+    m, mv, sens, occ = sk["matrix"], sk["moves"], sk["sensitivity"], sk["occupations"]
+    add("## 4. Skills: which gaps can be filled from inside")
+    add("")
+    add("**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO, the EU's "
+        "classification of skills and occupations (REST API, read on "
+        f"{occ['read'].iloc[0]}), with the essential and optional skills ESCO lists for it:")
+    add("")
+    add(table(["Department", "L1-L3", "L4-L6"],
+              [[dep, *[occ.set_index(["department", "band"]).loc[(dep, b), "title"] for b in ("junior", "senior")]]
+               for dep in C.DEPARTMENTS], "lll"))
+    add("")
+    cs = ("Customer Service", "junior")
+    best = max(((m.loc[a, b], a, b) for a in m.index for b in m.columns if a != b), key=lambda x: x[0])
+    add(f"**How close the roles are.** The share of skills two roles have in common (optional skills count half) is "
+        f"low across functions: the highest between different roles is {pct(best[0], 0)}, "
+        f"{best[1][0].lower()} {best[1][1]} and {best[2][0].lower()} {best[2][1]}. A call centre agent shares "
+        f"{pct(m.loc[cs, ('Sales', 'junior')], 1)} with a sales account manager "
+        f"({', '.join(skills.shared_skills(cs, ('Sales', 'junior'), 4))}), "
+        f"{pct(m.loc[cs, ('Operations', 'junior')], 0)} with a back office specialist. ESCO lists specific skills, "
+        "and two roles share few of them word for word: the index is a floor on how transferable people are.")
+    add("")
+    total = float(mv["people"].sum()) if len(mv) else 0.0
+    net = float(mv["net"].sum()) if len(mv) else 0.0
+    add(f"**Moves the plan allows.** A person moves from a cell over demand to a cell hiring when the two roles share "
+        f"at least {pct(C.MOVE_THRESHOLD, 0)} of their skills, in the same country and at the same level; retraining "
+        f"takes up to {num(C.MAX_RETRAIN_MONTHS)} months, less the closer the roles. Over three years that is about "
+        f"{num(total)} people, a net {money(net)} after retraining: the plan stops backfilling first, so few cells "
+        "are left over demand once the year's hires are netted against them. The answer depends on the threshold:")
+    add("")
+    add(table(["Skills shared at least", "People moved in three years", "Routes", "Net saving"],
+              [[pct(r.threshold, 1), num(r.people), int(r.routes), money(r.net)] for r in sens.itertuples(index=False)],
+              "lrrr"))
+    add("")
+    add(f"*A call centre agent and a sales account manager share {pct(m.loc[cs, ('Sales', 'junior')], 1)}, just under "
+        "the line: whether automation's freed first line becomes the sales team's junior hires is a decision about "
+        "training, and the table says what it is worth. Mobility here is a small lever because the plan already "
+        "avoids surplus; it grows with a plan that cuts demand faster than people leave.*")
+    add("")
+
+
 def wcm_months() -> int:
     import wcm
     return int(wcm.CONFIG.TIME_TO_HIRE)
 
 
-def write(b: dict, p: dict, d: dict | None = None) -> None:
+def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None) -> None:
     d = demand.plan() if d is None else d
+    sk = skills.run(d) if sk is None else sk
     s = p["supply"]
     tot = s[s["country"] == "All"].set_index("year")
     today = len(p["today"])
@@ -208,6 +251,7 @@ def write(b: dict, p: dict, d: dict | None = None) -> None:
     add("")
     sezione_domanda(add, d)
     sezione_fonti(add, d)
+    sezione_competenze(add, sk)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "

@@ -10,6 +10,7 @@ import time
 import build_report
 import config as C
 import demand
+import skills
 import supply
 
 
@@ -26,7 +27,10 @@ def main() -> None:
     d["hire_months"].to_csv(C.REPORTS / "hire_months.csv", index=False)
     d["years"].round(2).to_csv(C.REPORTS / "plan_by_year.csv", index=False)
     d["by_department"].round(2).to_csv(C.REPORTS / "plan_by_department.csv")
-    build_report.write(b, p, d)
+    sk = skills.run(d)
+    sk["moves"].round(4).to_csv(C.REPORTS / "moves.csv", index=False)
+    sk["sensitivity"].round(4).to_csv(C.REPORTS / "moves_by_threshold.csv", index=False)
+    build_report.write(b, p, d, sk)
     print(f"supply -> reports/supply.csv; backtest -> reports/backtest.csv; report -> reports/plan.md "
           f"({time.perf_counter() - start:.1f}s)")
 

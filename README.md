@@ -7,8 +7,8 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) and
 [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit).
 
-> Work in progress, built one block at a time. Done: **supply**, **demand and the gap**, **official sources**. Next: skills
-> from ESCO and internal mobility; an Excel model and a browser tool.
+> Work in progress, built one block at a time. Done: **supply**, **demand and the gap**, **official sources**, **skills and
+> internal mobility**. Next: an Excel model, a browser tool and the presentation.
 
 ## What it finds so far
 
@@ -29,6 +29,10 @@ Milan, Kraków, Munich and Barcelona: the same people as in
   pension act, SGB VI, the Spanish LGSS) retire about 4 people in three years from a workforce with a median age of
   34. Eurostat's job vacancy rates (jvs_q_r21, to September 2026) put Munich's customer service at 4.7 months to fill
   a post, against one month in Spain.
+
+- **Internal mobility is a small lever here, and the report says why.** Each role mapped to its ESCO occupation:
+  roles in different functions share at most a tenth of their skills word for word, and once the plan stops
+  backfilling few cells are left over demand. About 6 moves in three years at a 10% skills overlap, 16 at 5%.
 
 Full report: [reports/plan.md](reports/plan.md).
 

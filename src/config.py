@@ -68,3 +68,29 @@ VACANCY_QUARTERS = ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]
 # Time to hire scales with how tight the market is: workforce-cost-model's time to hire at the EU's average vacancy
 # rate (all activities), more where vacancies are scarcer to fill, kept between these bounds (months).
 HIRE_MONTHS_BOUNDS = (1.0, 6.0)
+
+# ---- Skills and internal mobility (skills.py) --------------------------------------------------------------------
+# One ESCO occupation per department and seniority band (L1-L3, L4-L6): the closest the EU's classification has to
+# the work, a proxy a client would replace with its own job architecture.
+ESCO_API = "https://ec.europa.eu/esco/api"
+ESCO_OCCUPATIONS = {
+    ("Customer Service", "junior"): "0ededdc2-050a-4ec3-8e70-6295105fcd19",    # call centre agent
+    ("Customer Service", "senior"): "9d2aae3e-cbfe-409f-86cc-7cef9cd0435a",    # contact centre supervisor
+    ("Operations", "junior"): "b2e81332-0972-4e0f-9a4d-1d15c9c9513b",          # back office specialist
+    ("Operations", "senior"): "823db06f-25e1-4658-b063-d6ef956b41f5",          # logistics and distribution manager
+    ("Tech", "junior"): "bd272aee-adc9-4a06-a15c-a73b4b4a46a7",                # ICT application developer
+    ("Tech", "senior"): "d0aa0792-4345-474b-9365-686cf4869d2e",                # software architect
+    ("Sales", "junior"): "2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d",               # sales account manager
+    ("Sales", "senior"): "a7594892-ff23-4e2a-aedf-2f967ebca15c",               # sales manager
+    ("Finance", "junior"): "bfe142b9-a049-4d41-89c4-fd2f34ac56b6",             # accounting assistant
+    ("Finance", "senior"): "30f3ea93-882a-4525-841c-1d5b4b64076f",             # financial manager
+    ("HR", "junior"): "d3e32e5e-7f24-48e3-b939-e4f800eb62fb",                  # human resources officer
+    ("HR", "senior"): "f605bcd2-90b6-45a0-a558-d05016d68a77",                  # human resources manager
+}
+ESCO_OCC_FILE = DATA / "sources" / "esco_occupations.csv"
+ESCO_SKILLS_FILE = DATA / "sources" / "esco_skills.csv"
+OPTIONAL_WEIGHT = 0.5          # an optional skill counts half an essential one in the overlap
+# A move is open when the two roles share at least this much of their skills (weighted Jaccard), in the same
+# country, at the same level; retraining takes up to MAX_RETRAIN_MONTHS, less the more the roles share - illustrative.
+MOVE_THRESHOLD = 0.10
+MAX_RETRAIN_MONTHS = 6.0

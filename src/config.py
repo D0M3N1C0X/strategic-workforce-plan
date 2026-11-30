@@ -31,3 +31,23 @@ SIMULATIONS = 2000
 # five people does not get a rate of 0% or 40% from one leaver. Chosen by the backtest (supply.backtest).
 SHRINK = 20.0
 INTERVAL = 0.80
+
+# ---- The link to workforce-cost-model ---------------------------------------------------------------------------
+# Its settings and employer-cost rules, copied at a pinned commit and checksum (data/source): FY2027 demand is its
+# headcount plan, and every cost here is computed with its rules, so the two repositories price people the same way.
+WCM_REPO = "https://github.com/D0M3N1C0X/workforce-cost-model"
+WCM_COMMIT = "bdcfa57"
+WCM_FILES = {DATA / "source" / "wcm_config.py.txt": "7a70c7db813539b8cb5600ad6ea172945dde4c80407c73f995dc6fac84ff2fc9",
+             DATA / "source" / "wcm_employer_cost.py.txt":
+                 "d275a8e602f7967ed0340ee2a2894c703989e685d03e5a1d504a5b6c1e7ba2e2"}
+
+# ---- Demand after FY2027: the business's drivers, by department - illustrative -------------------------------------
+# Yearly change in work volume, and in output per person (productivity or automation) taken off it. Customer
+# Service's automation reaches the first two levels only: contacts the first line handled go to self-service.
+VOLUME = {"Customer Service": 0.03, "Operations": 0.02, "Tech": 0.08, "Sales": 0.04, "Finance": 0.01, "HR": 0.0}
+PRODUCTIVITY = {"Customer Service": 0.0, "Operations": 0.01, "Tech": 0.0, "Sales": 0.0, "Finance": 0.0, "HR": 0.0}
+AUTOMATION = {"department": "Customer Service", "levels": ["L1", "L2"], "rate": 0.08}
+# HR is sized on the rest of the organisation: the same ratio of HR staff to everyone else as today.
+RATIO_DEPARTMENT = "HR"
+# Contractors cover each vacancy while it is open, at this multiple of the loaded cost - illustrative.
+CONTRACTOR_PREMIUM = 1.4

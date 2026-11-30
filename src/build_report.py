@@ -4,7 +4,12 @@ the text cannot drift from the numbers.
 """
 
 import config as C
+import demand
 import supply
+
+
+def money(x: float) -> str:
+    return f"€{x / 1e6:,.1f}M"
 
 
 def num(x: float, d: int = 0) -> str:
@@ -25,7 +30,57 @@ def table(head: list[str], rows: list[list], align: str) -> str:
 OWN = "Each cell's own rate"
 
 
-def write(b: dict, p: dict) -> None:
+def sezione_domanda(add, d: dict) -> None:
+    y = d["years"].set_index("year")
+    bd = d["by_department"]
+    last = C.YEARS[-1]
+    add("## 2. Demand, the gap and how to close it")
+    add("")
+    add(f"**Demand.** FY2027 is [workforce-cost-model]({C.WCM_REPO})'s headcount plan, by department, applied to "
+        "today's staff: the two repositories plan the same year the same way (its settings are copied at commit "
+        f"{C.WCM_COMMIT} with a pinned checksum). FY2028 and FY2029 follow the business's drivers: work volume, "
+        f"productivity, and automation taking {pct(C.AUTOMATION['rate'], 0)} a year off Customer Service's first two "
+        "levels; HR keeps today's ratio to everyone else. The drivers are illustrative, set in config.py: a client "
+        "would bring its own.")
+    add("")
+    add(table(["Year to 30 June", "Demand", "Today's staff still here", "Gap", "Hires", "80% range",
+               "Over demand"],
+              [[yr.replace("FY", ""), num(y.loc[yr, "demand"]), num(y.loc[yr, "supply"]), num(y.loc[yr, "gap"]),
+                num(y.loc[yr, "hires"]), f"{num(y.loc[yr, 'hires_low'])}-{num(y.loc[yr, 'hires_high'])}",
+                num(y.loc[yr, "surplus"])] for yr in C.YEARS], "lrrrrrr"))
+    add("")
+    surv = d["survival"]
+    add(f"*The first year's hires exceed its gap because hires leave too: at the new joiner's rate, {pct(surv[0], 0)} of a year's "
+        f"hires are still here after one year, {pct(surv[1], 0)} after two, {pct(surv[2], 0)} after three. "
+        "\"Over demand\" is staff above what a cell needs: expected over the simulations, because supply varies "
+        "and an extra person in one cell does not fill a gap in another. Most of it sits at L2, where L1's fast "
+        "promotions arrive faster than L2 needs them.*")
+    add("")
+    add(table(["Department", "Today", f"Demand {last[2:]}", f"Still here {last[2:]}", "Hires in three years"],
+              [[dep, num(r["today"]), num(r[f"demand_{last}"]), num(r[f"supply_{last}"]), num(r["hires"])]
+               for dep, r in bd.iterrows()], "lrrrr"))
+    add("")
+    add("**The cost.** Every figure is priced with workforce-cost-model's employer-cost rules on each cell's average "
+        "pay today, without pay reviews: what the plan costs at today's prices.")
+    add("")
+    add(table(["Year to 30 June", "People", "Recruiting", "Contractors while hiring", "Staff over demand"],
+              [[yr.replace("FY", ""), money(y.loc[yr, "people_cost"]), money(y.loc[yr, "hiring_cost"]),
+                money(y.loc[yr, "contractor_cost"]), money(y.loc[yr, "surplus_cost"])] for yr in C.YEARS],
+              "lrrrr"))
+    add("")
+    add(f"*Contractors cover each vacancy for workforce-cost-model's time to hire, {wcm_months()} months, at "
+        f"{num(C.CONTRACTOR_PREMIUM, 1)} times the loaded cost (illustrative). Moving people between departments "
+        "instead of hiring, where their skills allow it, is the next section's question.*")
+    add("")
+
+
+def wcm_months() -> int:
+    import wcm
+    return int(wcm.CONFIG.TIME_TO_HIRE)
+
+
+def write(b: dict, p: dict, d: dict | None = None) -> None:
+    d = demand.plan() if d is None else d
     s = p["supply"]
     tot = s[s["country"] == "All"].set_index("year")
     today = len(p["today"])
@@ -53,6 +108,13 @@ def write(b: dict, p: dict) -> None:
         f"more fell inside their 80% range; the company total did not ({b['methods'][supply.CHOSEN]['total_actual']:,} "
         f"against {num(b['total_interval'][0])}-{num(b['total_interval'][1])}): more people left in January-June "
         "than the first half's rate implies, and a range built on one half-year cannot see that.")
+    yrs = d["years"].set_index("year")
+    add(f"- **To meet the plan the employer hires about {num(yrs['hires'].sum())} people in three years** "
+        f"({num(yrs.loc[C.YEARS[0], 'hires'])} in FY2027, 80% range {num(yrs.loc[C.YEARS[0], 'hires_low'])}-"
+        f"{num(yrs.loc[C.YEARS[0], 'hires_high'])}), more than the gap, because "
+        f"{pct(1 - d['survival'][0], 0)} of hires leave within their first year. Recruiting and contractor cover "
+        f"while vacancies are open cost {money((yrs['hiring_cost'] + yrs['contractor_cost']).sum())} over the three "
+        "years, with workforce-cost-model's cost per hire and time to hire.")
     add("")
     add("## 1. Supply: who of today's staff is still here")
     add("")
@@ -89,10 +151,14 @@ def write(b: dict, p: dict) -> None:
     add(table(["Department", "Today", "June 2029", "Kept"],
               [[d, num(now[d]), num(by[d]), pct(by[d] / now[d], 0)] for d in C.DEPARTMENTS], "lrrr"))
     add("")
-    add("*Departments keep about the same share because the chosen rule gives everyone the same rate: the backtest "
-        "could not find a difference between departments that beat the noise. Retirements and moves between "
-        "departments come in later sections, from statutory pension ages and from the skills each role shares.*")
+    add("*Departments keep about the same share because the chosen rule gives everyone the same exit rate: the "
+        "backtest could not find a difference between departments that beat the noise. Promotions are the one "
+        "exception to the backtest's choice: it cannot judge them, because the source rebuilds promotion dates from "
+        "the months since the last one, and the first half-year shows three times the second's rate. One rate for "
+        "all would push L5 into L6 at L1's pace, so the projection promotes at each level's own rate over the year "
+        f"({', '.join(f'{lv} {pct(v, 0)}' for lv, v in p['rates'].level_promo.items() if v)}).*")
     add("")
+    sezione_domanda(add, d)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "
@@ -100,6 +166,8 @@ def write(b: dict, p: dict) -> None:
     add("- **Promotions are reconstructed.** The date of the last promotion comes from the months since it; in the "
         "source those months are drawn for the whole staff at once, so promotion timing is weaker evidence than exit "
         "timing. The promotion rate is the year's average.")
+    add("- **Hires do not get promoted** in the plan, and they all start on the first day of the year: small "
+        "simplifications that make the hires needed slightly too low in later years.")
     add("- **A constant rate.** The projection carries FY2026's rate forward; the backtest shows that within one year "
         "the rate already moved. The range covers chance and the rates' own uncertainty, not a change in the labour "
         "market.")

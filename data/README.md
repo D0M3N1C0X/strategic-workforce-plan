@@ -14,3 +14,10 @@ The plan reads these columns:
 | `country`, `department`, `job_level` | the planning cell |
 | `hire_date`, `exit_date` | who is employed on a day; `exit_date` is known only for FY2026 (July 2025 to June 2026) |
 | `tenure_months`, `months_since_promotion` | the date of the last promotion: to the snapshot for those employed, to the exit date for leavers; none if the person was never promoted (months since promotion equal to tenure) |
+
+## Official sources (`sources/`)
+
+| File | From | Read |
+|---|---|---|
+| `retirement_ages.csv` | INPS circular 28/2026 (Italy); Ustawa o emeryturach i rentach z FUS, art. 24, Dz.U. 2026 poz. 1533 (Poland); SGB VI § 235 (Germany); LGSS, seventh transitional provision (Spain) | 30 November 2026; each row names its source |
+| `eurostat_jvr.csv` | Eurostat `jvs_q_r21`, job vacancy rate by NACE Rev. 2.1, not seasonally adjusted; `p` = provisional | written by `src/fetch_eurostat.py`, dataset updated 19 November 2026 |

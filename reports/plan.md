@@ -6,10 +6,10 @@
 
 ## In brief
 
-- **Of today's 3,443 people, about 2,422 will still be here in June 2029** (80% range 2,357 to 2,488), before any hiring: 3,046 after one year, 2,717 after two.
+- **Of today's 3,443 people, about 2,418 will still be here in June 2029** (80% range 2,354 to 2,484), before any hiring: 3,045 after one year, 2,715 after two.
 - **The simplest rule forecasts best.** Tested on the second half of FY2026 with rates from the first half, one exit rate for everyone, raised for people in their first months, misses by 7.3% cell by cell; each cell's own rate misses by 12.7%. A year of history is too little to tell a cell's rate from its noise.
 - **The range holds for cells, not for the total.** 92% of cells with ten people or more fell inside their 80% range; the company total did not (3,122 against 3,137-3,188): more people left in January-June than the first half's rate implies, and a range built on one half-year cannot see that.
-- **To meet the plan the employer hires about 1,875 people in three years** (680 in FY2027, 80% range 643-718), more than the gap, because 22% of hires leave within their first year. Recruiting and contractor cover while vacancies are open cost €28.1M over the three years, with workforce-cost-model's cost per hire and time to hire.
+- **To meet the plan the employer hires about 1,879 people in three years** (681 in FY2027, 80% range 644-719), more than the gap, because 22% of hires leave within their first year. Recruiting and contractor cover while vacancies are open cost €25.9M over the three years, with workforce-cost-model's cost per hire and time to hire.
 
 ## 1. Supply: who of today's staff is still here
 
@@ -37,18 +37,18 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 | Year to 30 June | Today's staff still here | 80% range | Gone |
 |---|---:|---:|---:|
-| 2027 | 3,046 | 3,012-3,081 | 397 |
-| 2028 | 2,717 | 2,667-2,770 | 726 |
-| 2029 | 2,422 | 2,357-2,488 | 1,021 |
+| 2027 | 3,045 | 3,011-3,080 | 398 |
+| 2028 | 2,715 | 2,665-2,767 | 728 |
+| 2029 | 2,418 | 2,354-2,484 | 1,025 |
 
 | Department | Today | June 2029 | Kept |
 |---|---:|---:|---:|
 | Customer Service | 996 | 700 | 70% |
-| Operations | 851 | 599 | 70% |
-| Tech | 546 | 384 | 70% |
+| Operations | 851 | 598 | 70% |
+| Tech | 546 | 382 | 70% |
 | Sales | 434 | 306 | 70% |
-| Finance | 334 | 235 | 70% |
-| HR | 282 | 199 | 70% |
+| Finance | 334 | 234 | 70% |
+| HR | 282 | 198 | 70% |
 
 *Departments keep about the same share because the chosen rule gives everyone the same exit rate: the backtest could not find a difference between departments that beat the noise. Promotions are the one exception to the backtest's choice: it cannot judge them, because the source rebuilds promotion dates from the months since the last one, and the first half-year shows three times the second's rate. One rate for all would push L5 into L6 at L1's pace, so the projection promotes at each level's own rate over the year (L1 33%, L2 11%, L3 9%, L4 10%, L5 6%).*
 
@@ -58,30 +58,56 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 | Year to 30 June | Demand | Today's staff still here | Gap | Hires | 80% range | Over demand |
 |---|---:|---:|---:|---:|---:|---:|
-| 2027 | 3,489 | 3,046 | 443 | 680 | 643-718 | 87 |
-| 2028 | 3,563 | 2,717 | 846 | 596 | 559-632 | 88 |
-| 2029 | 3,639 | 2,422 | 1,217 | 599 | 562-638 | 76 |
+| 2027 | 3,489 | 3,045 | 444 | 681 | 644-719 | 87 |
+| 2028 | 3,563 | 2,715 | 848 | 597 | 559-633 | 87 |
+| 2029 | 3,639 | 2,418 | 1,221 | 601 | 564-639 | 75 |
 
 *The first year's hires exceed its gap because hires leave too: at the new joiner's rate, 78% of a year's hires are still here after one year, 69% after two, 61% after three. "Over demand" is staff above what a cell needs: expected over the simulations, because supply varies and an extra person in one cell does not fill a gap in another. Most of it sits at L2, where L1's fast promotions arrive faster than L2 needs them.*
 
 | Department | Today | Demand 2029 | Still here 2029 | Hires in three years |
 |---|---:|---:|---:|---:|
 | Customer Service | 996 | 939 | 700 | 373 |
-| Operations | 851 | 868 | 599 | 412 |
-| Tech | 546 | 701 | 384 | 466 |
+| Operations | 851 | 868 | 598 | 412 |
+| Tech | 546 | 701 | 382 | 468 |
 | Sales | 434 | 493 | 306 | 286 |
-| Finance | 334 | 341 | 235 | 173 |
-| HR | 282 | 298 | 199 | 165 |
+| Finance | 334 | 341 | 234 | 174 |
+| HR | 282 | 298 | 198 | 166 |
 
 **The cost.** Every figure is priced with workforce-cost-model's employer-cost rules on each cell's average pay today, without pay reviews: what the plan costs at today's prices.
 
 | Year to 30 June | People | Recruiting | Contractors while hiring | Staff over demand |
 |---|---:|---:|---:|---:|
-| 2027 | €199.1M | €2.4M | €7.5M | €6.2M |
-| 2028 | €205.7M | €2.1M | €6.8M | €7.4M |
-| 2029 | €211.4M | €2.1M | €7.1M | €7.5M |
+| 2027 | €199.1M | €2.4M | €6.8M | €6.2M |
+| 2028 | €205.6M | €2.1M | €6.1M | €7.3M |
+| 2029 | €211.3M | €2.1M | €6.4M | €7.4M |
 
-*Contractors cover each vacancy for workforce-cost-model's time to hire, 2 months, at 1.4 times the loaded cost (illustrative). Moving people between departments instead of hiring, where their skills allow it, is the next section's question.*
+*Contractors cover each vacancy for as long as it takes to fill, at 1.4 times the loaded cost (illustrative): workforce-cost-model's 2 months, scaled by how tight each market is (section 3).*
+
+## 3. What official sources change
+
+**Pension ages, read in the texts.** Each person still here retires in the year they reach their statutory age:
+
+| Country | Statutory age | Source |
+|---|---|---|
+| Italy | 67 in 2026, 67 and 1 month in 2027, 67 and 3 months from 2028 | INPS circular 28 of 16 March 2026, on the 2026 budget law |
+| Poland | 60 for women, 65 for men | Pension act, art. 24(1), consolidated text Dz.U. 2026 poz. 1533 |
+| Germany | 66 and 2 months (born 1959) rising to 66 and 10 months (1963); 67 from 1964 | SGB VI § 235(2); § 35 for 1964 on |
+| Spain | 66 and 10 months in 2026, 67 from 2027; 65 with 38 years 6 months of contributions | LGSS, seventh transitional provision |
+
+*This workforce is young (median age 34): 5 people reach their pension age within the plan, and about 3.9 of them are expected to still be here to retire; 7 if every Spaniard aged 62 or more had a long career. In ten years it is 45, 21 of them Polish women, whose pension age is five years lower. Retirement is not this plan's risk; the labour market is.*
+
+**How tight each market is.** Eurostat's job vacancy rate (jvs_q_r21, NACE Rev. 2.1, the four quarters to September 2026) for the sector closest to each department's work, against the EU's rate for all activities, scales workforce-cost-model's two-month time to hire:
+
+| Months to fill | IT | PL | DE | ES |
+|---|---:|---:|---:|---:|
+| Customer Service | 1.4 | 1.0 | 4.7 | 1.0 |
+| Operations | 1.2 | 1.3 | 2.4 | 1.0 |
+| Tech | 1.7 | 1.4 | 3.1 | 1.0 |
+| Sales | 1.4 | 1.0 | 2.2 | 1.0 |
+| Finance | 1.6 | 1.0 | 2.2 | 1.0 |
+| HR | 2.0 | 1.0 | 2.4 | 1.0 |
+
+*Munich's customer service market is the tightest: 4.8% of posts in administrative and support activities stand vacant in Germany, against 2.0% across all EU activities. In Spain, and in most Polish sectors, the rates would put time to hire under a month, so the floor of one month applies. The sector is a proxy: a department hires from more than one. Italy has no published rate for finance, so its all-activity rate stands in.*
 
 ## Method and limits
 

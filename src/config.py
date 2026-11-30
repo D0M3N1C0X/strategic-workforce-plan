@@ -51,3 +51,20 @@ AUTOMATION = {"department": "Customer Service", "levels": ["L1", "L2"], "rate": 
 RATIO_DEPARTMENT = "HR"
 # Contractors cover each vacancy while it is open, at this multiple of the loaded cost - illustrative.
 CONTRACTOR_PREMIUM = 1.4
+
+# ---- Official sources (sources.py) -------------------------------------------------------------------------------
+RETIREMENT = DATA / "sources" / "retirement_ages.csv"
+VACANCIES = DATA / "sources" / "eurostat_jvr.csv"
+# Spain lets a long career retire at 65 (38 years 6 months of contributions from 2027); the file does not hold
+# contribution years, so the plan uses the general age and shows the long-career case beside it.
+ES_LONG_CAREER_AGE = 65.0
+# Job vacancy rates (Eurostat jvs_q_nace2) for the sector each department hires from: a functional proxy, the
+# department's labour market is not one NACE sector.
+# NACE Rev. 2.1 (jvs_q_r21): O administrative and support, H transport and storage, K computer programming and
+# information services, G trade, L finance and insurance, N professional, scientific and technical.
+DEPT_NACE = {"Customer Service": "O", "Operations": "H", "Tech": "K", "Sales": "G", "Finance": "L", "HR": "N"}
+ALL_NACE = "B-T"
+VACANCY_QUARTERS = ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]
+# Time to hire scales with how tight the market is: workforce-cost-model's time to hire at the EU's average vacancy
+# rate (all activities), more where vacancies are scarcer to fill, kept between these bounds (months).
+HIRE_MONTHS_BOUNDS = (1.0, 6.0)

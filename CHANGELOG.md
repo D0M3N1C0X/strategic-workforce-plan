@@ -6,6 +6,12 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Official sources** (`src/sources.py`, `data/sources/`): statutory pension ages read in the texts (INPS circular
+  28/2026, Polish pension act art. 24 in the consolidated text of November 2026, SGB VI § 235, LGSS seventh
+  transitional provision), applied in the supply projection; Eurostat job vacancy rates (jvs_q_r21, NACE Rev. 2.1,
+  the four quarters to September 2026) scale the time to hire, and so the contractor cover, by country and
+  department. `src/fetch_eurostat.py` splits fetching from parsing; the tests parse a captured payload offline.
+
 - **Demand and the gap** (`src/demand.py`): FY2027 demand is workforce-cost-model's headcount plan, FY2028-FY2029
   the business's drivers (volume, productivity, Customer Service automation, HR ratio); hires solved year by year
   against the survivors of earlier hires, with a range from the supply simulations; recruiting, contractor cover and

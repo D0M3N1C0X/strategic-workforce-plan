@@ -23,6 +23,7 @@ def main() -> None:
     pd_rows = [{"rule": k, **v} for k, v in b["methods"].items()]
     import pandas as pd
     pd.DataFrame(pd_rows).round(6).to_csv(C.REPORTS / "backtest.csv", index=False)
+    d["hire_months"].to_csv(C.REPORTS / "hire_months.csv", index=False)
     d["years"].round(2).to_csv(C.REPORTS / "plan_by_year.csv", index=False)
     d["by_department"].round(2).to_csv(C.REPORTS / "plan_by_department.csv")
     build_report.write(b, p, d)

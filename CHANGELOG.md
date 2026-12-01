@@ -6,6 +6,14 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Demand and the gap** (`src/demand.py`): FY2027 demand is workforce-cost-model's headcount plan, FY2028-FY2029
+  the business's drivers (volume, productivity, Customer Service automation, HR ratio); hires solved year by year
+  against the survivors of earlier hires, with a range from the supply simulations; recruiting, contractor cover and
+  staff over demand priced with workforce-cost-model's employer-cost rules, copied at a pinned checksum
+  (`src/wcm.py`).
+- **Promotions by level** in the projection: the backtest cannot judge promotions (the source rebuilds their dates),
+  and one rate for all pushed L5 into L6 at L1's pace.
+
 - **Supply** (`src/supply.py`): today's 3,443 people projected over FY2027-FY2029 with a Markov model (exit,
   promotion, stay), rates from FY2026, tenure bands for new joiners, the rates' own uncertainty in the range.
 - **Backtest:** seven candidate rules estimated on July-December 2025 and scored on January-June 2026; the chosen

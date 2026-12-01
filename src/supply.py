@@ -259,6 +259,11 @@ METHODS = {
     "One rate, with tenure": ("pooled", 0.0, True),
 }
 CHOSEN = "One rate, with tenure"
+# The backtest chooses the exit rule. Promotions it cannot judge: the source rebuilds promotion dates from the months
+# since the last one, drawn for the whole staff at once, and the first half-year shows three times the second's rate.
+# Over three years the level structure matters more than that noise: the projection uses each level's rate over
+# the whole year (none at L6).
+PROMOTIONS = "each level's own rate over FY2026"
 
 
 def backtest(sims: int = C.SIMULATIONS) -> dict:
@@ -328,11 +333,14 @@ def project(sims: int = C.SIMULATIONS) -> dict:
     di = np.array([C.DEPARTMENTS.index(d) for d in dept])
     li = np.vectorize(lvl_idx.get)(level).astype(int)
     s_ex, s_pr = scales(r, sims, rng)
+    promo_by_level = np.array([r.level_promo.get(lv, 0.0) for lv in C.LEVELS])
+    sim_cells = []
     rows = []
     for k, year in enumerate(C.YEARS):
-        # the chosen rule (CHOSEN): one exit baseline times the tenure multiplier, one promotion rate, none at L6
+        # exits: the chosen rule (CHOSEN), one baseline times the tenure multiplier. Promotions: the year's rate for
+        # each level, not one rate for all, which would push L5 into L6 at L1's pace (see PROMOTIONS)
         ex = r.flat_base * multiplier(tenure + k, 1.0, r.multipliers)[None, :] * s_ex[:, None]
-        pr = r.flat_promo * (li < len(C.LEVELS) - 1) * s_pr[:, None]
+        pr = promo_by_level[li] * s_pr[:, None]
         pe, pp = probabilities(ex, pr, 1.0)
         u = rng.random(li.shape)
         gone = (u < pe) & alive
@@ -341,6 +349,7 @@ def project(sims: int = C.SIMULATIONS) -> dict:
         li = np.where(promo, np.minimum(li + 1, len(C.LEVELS) - 1), li)
         cell_id = (ci * len(C.DEPARTMENTS) + di) * len(C.LEVELS) + li
         counts = np.stack([np.bincount(cell_id[s][alive[s]], minlength=len(full)) for s in range(sims)])
+        sim_cells.append(counts)
         q = np.quantile(counts, [(1 - C.INTERVAL) / 2, 1 - (1 - C.INTERVAL) / 2], axis=0)
         for j, key in enumerate(full):
             rows.append({"year": year, "country": key[0], "department": key[1], "level": key[2],
@@ -349,7 +358,7 @@ def project(sims: int = C.SIMULATIONS) -> dict:
         rows.append({"year": year, "country": "All", "department": "All", "level": "All",
                      "supply": float(tot.mean()), "low": float(np.quantile(tot, 0.1)),
                      "high": float(np.quantile(tot, 0.9))})
-    return {"supply": pd.DataFrame(rows), "today": people, "rates": r,
+    return {"supply": pd.DataFrame(rows), "today": people, "rates": r, "simulations": sim_cells, "cells": full,
             "today_cells": people.groupby(["country", "department", "level"]).size().reindex(full, fill_value=0)}
 
 

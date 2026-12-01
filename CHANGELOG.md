@@ -6,6 +6,11 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Three engines** for the plan in expected values: `src/engine.py`, the Excel model
+  (`deliverables/strategic_workforce_plan.xlsx`, 750 values reconciled, recalculated by LibreOffice in CI) and the
+  scenario tool (`web/`, its JavaScript checked on 7,938 values in six scenarios); report section 5 on the cost of
+  uncertainty; report as HTML; GitHub Pages; cover.
+
 - **Skills and internal mobility** (`src/skills.py`, `src/fetch_esco.py`): each department and band mapped to an
   ESCO occupation with its essential and optional skills (ESCO REST API, 30 November 2026); weighted Jaccard
   similarity; moves from cells over demand to cells hiring in the same country and level above a skills threshold,

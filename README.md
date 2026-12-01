@@ -1,3 +1,5 @@
+<a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><picture><source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png"><img alt="Who stays, who to hire, what it costs: 2,418 of today's 3,443 still here in June 2029; 1,879 hires in three years, 61 of them the cost of uncertainty; 4.7 months to fill a customer service post in Munich." src="site-assets/cover-light.png" width="100%"></picture></a>
+
 # Strategic workforce plan
 
 **How many of today's people will the organisation still have in three years, where are the gaps, and how does it
@@ -7,8 +9,9 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) and
 [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit).
 
-> Work in progress, built one block at a time. Done: **supply**, **demand and the gap**, **official sources**, **skills and
-> internal mobility**. Next: an Excel model, a browser tool and the presentation.
+**[Read the report](https://d0m3n1c0x.github.io/strategic-workforce-plan/)** ·
+**[Try the scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)** ·
+[Excel model](deliverables/strategic_workforce_plan.xlsx)
 
 ## What it finds so far
 
@@ -33,6 +36,34 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 - **Internal mobility is a small lever here, and the report says why.** Each role mapped to its ESCO occupation:
   roles in different functions share at most a tenth of their skills word for word, and once the plan stops
   backfilling few cells are left over demand. About 6 moves in three years at a 10% skills overlap, 16 at 5%.
+
+## What you get
+
+| Deliverable | For | What is in it |
+|---|---|---|
+| [Report](https://d0m3n1c0x.github.io/strategic-workforce-plan/) | HR and finance leads | Supply, demand, hires and cost, what official sources change, which gaps can be filled from inside, and how far each figure can be trusted. |
+| [Scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) | the planning meeting | Move exit rates, growth, automation, time to hire and contractor cost; the plan follows. English and Italian. |
+| [`strategic_workforce_plan.xlsx`](deliverables/strategic_workforce_plan.xlsx) | whoever plans without code | The whole plan in live formulas, cell by cell, with yellow levers; opens in Excel, LibreOffice and Google Sheets. |
+
+## How far you can trust it
+
+- **Tested before it is used:** the supply rule is chosen by a backtest on the organisation's own history, against
+  six other rules; its error and its interval's coverage are reported, including where the interval fails.
+- **Three engines, one answer:** the Excel model is checked against Python on 750 values and recalculated with
+  LibreOffice in CI; the scenario tool's JavaScript reproduces Python on 7,938 values in six scenarios. The expected-
+  value engine they share differs from the 2,000 simulations only where it should: the report shows the gap.
+- **Linked, not copied by hand:** workforce-cost-model's settings and employer-cost rules are copied at a pinned
+  commit and checksum; the employee file is the portfolio's, at its checksum. A changed file stops the build.
+- **Sources read at source:** pension ages from INPS, the Polish pension act, SGB VI and the Spanish LGSS; vacancy
+  rates from Eurostat's API; skills from ESCO's API. Each file says where and when it was read.
+
+## Limits
+
+- **One year of history.** Exits are known for twelve months only; promotion dates are rebuilt from the months since
+  the last one, so promotions are not validated by the backtest.
+- **Illustrative drivers.** Demand after FY2027, contractor premium and the skills threshold are settings a client
+  would replace with its own; the Eurostat sector for each department is a proxy.
+- **Expected costs at today's pay.** No pay reviews, no inflation; hires are not promoted within the plan.
 
 Full report: [reports/plan.md](reports/plan.md).
 

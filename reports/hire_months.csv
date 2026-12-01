@@ -1,0 +1,25 @@
+country,department,nace,vacancy_rate,months
+IT,Customer Service,O,1.4667,1.4486
+IT,Operations,H,1.2333,1.2181
+IT,Tech,K,1.7667,1.7449
+IT,Sales,G,1.4667,1.4486
+IT,Finance,B-T,1.625,1.6049
+IT,HR,N,2.0333,2.0082
+PL,Customer Service,O,0.6333,1.0
+PL,Operations,H,1.3333,1.3169
+PL,Tech,K,1.4667,1.4486
+PL,Sales,G,0.6,1.0
+PL,Finance,L,0.5667,1.0
+PL,HR,N,1.0,1.0
+DE,Customer Service,O,4.775,4.716
+DE,Operations,H,2.475,2.4444
+DE,Tech,K,3.125,3.0864
+DE,Sales,G,2.275,2.2469
+DE,Finance,L,2.275,2.2469
+DE,HR,N,2.45,2.4198
+ES,Customer Service,O,0.7333,1.0
+ES,Operations,H,0.7333,1.0
+ES,Tech,K,1.0,1.0
+ES,Sales,G,0.5333,1.0
+ES,Finance,L,0.6,1.0
+ES,HR,N,0.9667,1.0

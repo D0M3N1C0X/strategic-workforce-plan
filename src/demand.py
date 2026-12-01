@@ -10,8 +10,9 @@ Customer Service's first two levels; HR keeps today's ratio to the rest of the o
 
 - **Buy**: hire. Hires leave too, at the new joiner's rate (supply's first-year multiplier), so the hires needed are
   solved year by year against the survivors of earlier hires. Each hire costs workforce-cost-model's cost per hire.
-- **Borrow**: a contractor covers each vacancy while it is open, workforce-cost-model's time to hire, at
-  CONTRACTOR_PREMIUM times the loaded cost.
+- **Borrow**: a contractor covers each vacancy while it is open, at CONTRACTOR_PREMIUM times the loaded cost. How
+  long it stays open depends on the market: workforce-cost-model's time to hire scaled by Eurostat's job vacancy
+  rate for the department's sector in the country (sources.hire_months).
 - **Not backfill**: where supply exceeds demand, the surplus is left to leave on its own; until it does, it costs.
 
 Moving people between cells (build) comes from the skills they share (skills.py); here promotions are in supply.
@@ -21,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 import config as C
+import sources
 import supply
 import wcm
 
@@ -101,7 +103,8 @@ def plan(sims: int = C.SIMULATIONS) -> dict:
     cph = cost_per_head(p["today"])
     country = h.index.get_level_values("country")
     per_hire = np.array([wcm.CONFIG.COST_PER_HIRE[c] for c in country])
-    months = wcm.CONFIG.TIME_TO_HIRE / 12
+    hm = sources.hire_months().set_index(["country", "department"])["months"]
+    months = np.array([hm[(c, d)] for c, d in zip(country, h.index.get_level_values("department"), strict=True)]) / 12
     years = []
     for y in C.YEARS:
         years.append({"year": y, "demand": float(dem[y].sum()), "supply": float(sup[y].sum()),
@@ -119,7 +122,8 @@ def plan(sims: int = C.SIMULATIONS) -> dict:
         "hires": h.sum(axis=1).groupby(level="department").sum(),
         f"surplus_{C.YEARS[-1]}": surplus[C.YEARS[-1]].groupby(level="department").sum(),
     }).reindex(C.DEPARTMENTS)
-    return {"supply": p, "demand": dem, "hires": h, "headcount": head, "surplus": surplus, "cost_per_head": cph,
+    return {"supply": p, "demand": dem, "hire_months": sources.hire_months(), "hires": h, "headcount": head,
+            "surplus": surplus, "cost_per_head": cph,
             "survival": surv, "years": pd.DataFrame(years), "by_department": by_dept}
 
 

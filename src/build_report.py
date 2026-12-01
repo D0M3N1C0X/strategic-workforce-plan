@@ -68,9 +68,57 @@ def sezione_domanda(add, d: dict) -> None:
                 money(y.loc[yr, "contractor_cost"]), money(y.loc[yr, "surplus_cost"])] for yr in C.YEARS],
               "lrrrr"))
     add("")
-    add(f"*Contractors cover each vacancy for workforce-cost-model's time to hire, {wcm_months()} months, at "
-        f"{num(C.CONTRACTOR_PREMIUM, 1)} times the loaded cost (illustrative). Moving people between departments "
-        "instead of hiring, where their skills allow it, is the next section's question.*")
+    add(f"*Contractors cover each vacancy for as long as it takes to fill, at {num(C.CONTRACTOR_PREMIUM, 1)} times "
+        f"the loaded cost (illustrative): workforce-cost-model's {wcm_months()} months, scaled by how tight each "
+        "market is (section 3).*")
+    add("")
+
+
+def sezione_fonti(add, d: dict) -> None:
+    import numpy as np
+
+    import sources
+    sp = d["supply"]
+    people, py = sp["today"], sp["pension_years"]
+    long = sources.pension_years(people, long_career=True)
+    ret = sp["retirements"]
+    add("## 3. What official sources change")
+    add("")
+    add("**Pension ages, read in the texts.** Each person still here retires in the year they reach their "
+        "statutory age:")
+    add("")
+    add(table(["Country", "Statutory age", "Source"],
+              [["Italy", "67 in 2026, 67 and 1 month in 2027, 67 and 3 months from 2028",
+                "INPS circular 28 of 16 March 2026, on the 2026 budget law"],
+               ["Poland", "60 for women, 65 for men", "Pension act, art. 24(1), consolidated text Dz.U. 2026 poz. 1533"],
+               ["Germany", "66 and 2 months (born 1959) rising to 66 and 10 months (1963); 67 from 1964",
+                "SGB VI § 235(2); § 35 for 1964 on"],
+               ["Spain", "66 and 10 months in 2026, 67 from 2027; 65 with 38 years 6 months of contributions",
+                "LGSS, seventh transitional provision"]], "lll"))
+    add("")
+    within = lambda t, n: int((t <= n).sum())
+    add(f"*This workforce is young (median age {int(np.median(people['age'].astype(int)))}): {within(py, 3)} people "
+        f"reach their pension age within the plan, and about {num(sum(ret.values()), 1)} of them are expected to "
+        f"still be here to retire; {within(long, 3)} if every Spaniard aged 62 or more had a long career. In ten "
+        f"years it is {within(py, 10)}, {int(((py <= 10) & (people['country'] == 'PL') & (people['gender'] == 'F')).sum())} "
+        "of them Polish women, whose pension age is five years lower. Retirement is not this plan's risk; the "
+        "labour market is.*")
+    add("")
+    hm = d["hire_months"]
+    pv = hm.pivot(index="department", columns="country", values="months").reindex(C.DEPARTMENTS)[C.COUNTRIES]
+    add("**How tight each market is.** Eurostat's job vacancy rate (jvs_q_r21, NACE Rev. 2.1, the four quarters to "
+        "September 2026) for the sector closest to each department's work, against the EU's rate for all "
+        "activities, scales workforce-cost-model's two-month time to hire:")
+    add("")
+    add(table(["Months to fill", *C.COUNTRIES],
+              [[dep, *[num(pv.loc[dep, c], 1) for c in C.COUNTRIES]] for dep in C.DEPARTMENTS], "lrrrr"))
+    add("")
+    jvr = sources.vacancy_rate()
+    add(f"*Munich's customer service market is the tightest: {num(jvr[('DE', 'O')], 1)}% of posts in "
+        f"administrative and support activities stand vacant in Germany, against {num(jvr[('EU27_2020', 'B-T')], 1)}% "
+        "across all EU activities. In Spain, and in most Polish sectors, the rates would put time to hire under a month, so the floor of one month applies. The "
+        "sector is a proxy: a department hires from more than one. Italy has no published rate for finance, so its "
+        "all-activity rate stands in.*")
     add("")
 
 
@@ -159,6 +207,7 @@ def write(b: dict, p: dict, d: dict | None = None) -> None:
         f"({', '.join(f'{lv} {pct(v, 0)}' for lv, v in p['rates'].level_promo.items() if v)}).*")
     add("")
     sezione_domanda(add, d)
+    sezione_fonti(add, d)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "

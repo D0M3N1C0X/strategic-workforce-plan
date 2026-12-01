@@ -14,8 +14,8 @@ history the file holds (FY2026): exits from the exit dates, promotions from the 
   the same run.
 
 Supply here is the staff the employer already has: hires are the answer to the gap (demand.py), not part of supply.
-Retirements come from statutory pension ages read at source (sources.py); internal moves between departments from
-the skills adjacency (skills.py).
+Retirements come from statutory pension ages read at source (sources.py): a person still here leaves in the year
+they reach theirs. Internal moves between departments come from the skills adjacency (skills.py).
 """
 import hashlib
 from dataclasses import dataclass
@@ -333,6 +333,9 @@ def project(sims: int = C.SIMULATIONS) -> dict:
     di = np.array([C.DEPARTMENTS.index(d) for d in dept])
     li = np.vectorize(lvl_idx.get)(level).astype(int)
     s_ex, s_pr = scales(r, sims, rng)
+    import sources
+    pension = sources.pension_years(people)                  # years to the statutory pension age
+    retired_mean = []
     promo_by_level = np.array([r.level_promo.get(lv, 0.0) for lv in C.LEVELS])
     sim_cells = []
     rows = []
@@ -346,6 +349,9 @@ def project(sims: int = C.SIMULATIONS) -> dict:
         gone = (u < pe) & alive
         promo = (u >= pe) & (u < pe + pp) & alive
         alive &= ~gone
+        retire = alive & (pension > k) & (pension <= k + 1) | alive & (k == 0) & (pension == 0)
+        retired_mean.append(float(retire.sum(axis=1).mean()))
+        alive &= ~retire
         li = np.where(promo, np.minimum(li + 1, len(C.LEVELS) - 1), li)
         cell_id = (ci * len(C.DEPARTMENTS) + di) * len(C.LEVELS) + li
         counts = np.stack([np.bincount(cell_id[s][alive[s]], minlength=len(full)) for s in range(sims)])
@@ -359,6 +365,7 @@ def project(sims: int = C.SIMULATIONS) -> dict:
                      "supply": float(tot.mean()), "low": float(np.quantile(tot, 0.1)),
                      "high": float(np.quantile(tot, 0.9))})
     return {"supply": pd.DataFrame(rows), "today": people, "rates": r, "simulations": sim_cells, "cells": full,
+            "retirements": dict(zip(C.YEARS, retired_mean, strict=True)), "pension_years": pension,
             "today_cells": people.groupby(["country", "department", "level"]).size().reindex(full, fill_value=0)}
 
 

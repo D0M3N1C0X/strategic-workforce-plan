@@ -109,6 +109,33 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 *Munich's customer service market is the tightest: 4.8% of posts in administrative and support activities stand vacant in Germany, against 2.0% across all EU activities. In Spain, and in most Polish sectors, the rates would put time to hire under a month, so the floor of one month applies. The sector is a proxy: a department hires from more than one. Italy has no published rate for finance, so its all-activity rate stands in.*
 
+## 4. Skills: which gaps can be filled from inside
+
+**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO, the EU's classification of skills and occupations (REST API, read on 2026-11-30), with the essential and optional skills ESCO lists for it:
+
+| Department | L1-L3 | L4-L6 |
+|---|---|---|
+| Customer Service | call centre agent | contact centre supervisor |
+| Operations | back office specialist | logistics and distribution manager |
+| Tech | ICT application developer | software architect |
+| Sales | sales account manager | sales manager |
+| Finance | accounting assistant | financial manager |
+| HR | human resources officer | human resources manager |
+
+**How close the roles are.** The share of skills two roles have in common (optional skills count half) is low across functions: the highest between different roles is 38%, tech junior and tech senior. A call centre agent shares 9.6% with a sales account manager (adapt to changing situations, characteristics of products, characteristics of services, perform data analysis), 1% with a back office specialist. ESCO lists specific skills, and two roles share few of them word for word: the index is a floor on how transferable people are.
+
+**Moves the plan allows.** A person moves from a cell over demand to a cell hiring when the two roles share at least 10% of their skills, in the same country and at the same level; retraining takes up to 6 months, less the closer the roles. Over three years that is about 6 people, a net €0.4M after retraining: the plan stops backfilling first, so few cells are left over demand once the year's hires are netted against them. The answer depends on the threshold:
+
+| Skills shared at least | People moved in three years | Routes | Net saving |
+|---|---:|---:|---:|
+| 5.0% | 16 | 5 | €1.0M |
+| 7.5% | 13 | 3 | €0.7M |
+| 10.0% | 6 | 2 | €0.4M |
+| 12.5% | 0 | 0 | €0.0M |
+| 15.0% | 0 | 0 | €0.0M |
+
+*A call centre agent and a sales account manager share 9.6%, just under the line: whether automation's freed first line becomes the sales team's junior hires is a decision about training, and the table says what it is worth. Mobility here is a small lever because the plan already avoids surplus; it grows with a plan that cuts demand faster than people leave.*
+
 ## Method and limits
 
 - **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at all: rates come from twelve months, the backtest from six.

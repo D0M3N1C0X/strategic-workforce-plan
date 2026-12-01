@@ -6,6 +6,11 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Skills and internal mobility** (`src/skills.py`, `src/fetch_esco.py`): each department and band mapped to an
+  ESCO occupation with its essential and optional skills (ESCO REST API, 30 November 2026); weighted Jaccard
+  similarity; moves from cells over demand to cells hiring in the same country and level above a skills threshold,
+  priced against the hire they avoid and the retraining they need; sensitivity to the threshold.
+
 - **Official sources** (`src/sources.py`, `data/sources/`): statutory pension ages read in the texts (INPS circular
   28/2026, Polish pension act art. 24 in the consolidated text of November 2026, SGB VI § 235, LGSS seventh
   transitional provision), applied in the supply projection; Eurostat job vacancy rates (jvs_q_r21, NACE Rev. 2.1,

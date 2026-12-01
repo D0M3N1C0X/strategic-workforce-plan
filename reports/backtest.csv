@@ -1,0 +1,8 @@
+rule,wape,total_expected,total_actual
+Nobody leaves,0.092889,3380.0,3122
+One rate for all,0.073196,3163.704295,3122
+Each cell's own rate,0.126719,3169.602634,3122
+"Cell rate, shrunk",0.094547,3163.5273,3122
+"Shrunk, with tenure",0.094714,3162.527066,3122
+"Country and department, with tenure",0.074856,3164.377775,3122
+"One rate, with tenure",0.07323,3163.027155,3122

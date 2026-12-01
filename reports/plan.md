@@ -136,6 +136,18 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 *A call centre agent and a sales account manager share 9.6%, just under the line: whether automation's freed first line becomes the sales team's junior hires is a decision about training, and the table says what it is worth. Mobility here is a small lever because the plan already avoids surplus; it grows with a plan that cuts demand faster than people leave.*
 
+## 5. Three engines, and what uncertainty costs
+
+The figures above come from 2,000 simulations. The [Excel model](../deliverables/strategic_workforce_plan.xlsx) and the [scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) follow expected numbers with the same rules, written once in Python (src/engine.py), once in formulas and once in JavaScript: the workbook is checked against Python on 750 values and recalculated by LibreOffice in CI, the tool on every value of six scenarios.
+
+| Year to 30 June | Still here, simulated | Still here, expected | Hires, simulated | Hires, expected |
+|---|---:|---:|---:|---:|
+| 2027 | 3,045 | 3,045 | 681 | 620 |
+| 2028 | 2,715 | 2,715 | 597 | 575 |
+| 2029 | 2,418 | 2,418 | 601 | 599 |
+
+*Supply agrees to about one person. Hires do not: in FY2027 the simulations need 61 more than the expected plan. That is the cost of uncertainty: in some draws a team loses more people than expected and must hire, in others it loses fewer, and the spare person in one team cannot fill a gap in another. A plan built on averages under-hires; the report's figures include the difference.*
+
 ## Method and limits
 
 - **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at all: rates come from twelve months, the backtest from six.

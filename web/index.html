@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce plan scenarios</title>
+<meta name="description" content="A three-year workforce plan for a four-country employer: who stays, who must be hired and what it costs, under your own scenarios.">
+<link rel="stylesheet" href="design/strumenti.css">
+<style>
+  :root { --c-sup: #0066cc; --c-dem: #c93400; --c-head: #248a3d; }
+  @media (prefers-color-scheme: dark) { :root { --c-sup: #4da3ff; --c-dem: #ff9f0a; --c-head: #30d158; } }
+  .preset { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .preset button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); }
+  .leve { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 24px; }
+  .leva label { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .leva output { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .leva small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .leva input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); }
+  .frase { font: 500 20px/1.45 var(--font-display); margin: 0 0 18px; max-width: 46em; }
+  .chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; font-family: var(--font); }
+  .chart text { fill: var(--ink-2); font-size: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--ink-2); margin: 4px 0 8px; }
+  .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .tot td { font-weight: 700; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="s-page">
+  <div class="s-top">
+    <a class="s-brand" href="../" data-i18n="brand">Strategic workforce plan</a>
+    <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+    </div>
+  </div>
+  <header class="s-hero">
+    <p class="s-eyebrow" data-i18n="eyebrow">Workforce planning · FY2027-FY2029</p>
+    <h1 data-i18n="title">Who stays, who to hire, what it costs</h1>
+    <p data-i18n="lead">A four-country employer of 3,443 people over three years. Move the levers and the plan follows: today's staff still here, the headcount the business needs, the hires that close the gap and their cost.</p>
+  </header>
+
+  <section class="s-card" aria-labelledby="h-leve">
+    <h2 id="h-leve"><span class="s-step">1</span><span data-i18n="leversTitle">Your scenario</span></h2>
+    <div class="preset" id="preset" role="group" aria-label="Scenarios"></div>
+    <div class="leve">
+      <div class="leva"><label for="exit_x"><span data-i18n="exit">Exit rates</span><output id="o-exit_x"></output></label>
+        <input id="exit_x" type="range" min="0.6" max="1.6" step="0.05"><small data-i18n="exitHint">Times FY2026's rate, the same for everyone; new joiners leave more.</small></div>
+      <div class="leva"><label for="growth_x"><span data-i18n="growth">Business growth after FY2027</span><output id="o-growth_x"></output></label>
+        <input id="growth_x" type="range" min="0" max="2.5" step="0.1"><small data-i18n="growthHint">Times the drivers' volume growth: Tech +8% a year, Sales +4%, Customer Service +3%.</small></div>
+      <div class="leva"><label for="automation"><span data-i18n="automation">Customer Service automation</span><output id="o-automation"></output></label>
+        <input id="automation" type="range" min="0" max="0.2" step="0.01"><small data-i18n="automationHint">Work taken off the first two levels each year.</small></div>
+      <div class="leva"><label for="hire_months_x"><span data-i18n="months">Time to hire</span><output id="o-hire_months_x"></output></label>
+        <input id="hire_months_x" type="range" min="0.5" max="2" step="0.1"><small data-i18n="monthsHint">Times the months each market takes (Eurostat vacancy rates): 4.7 months in Munich's customer service, 1 in Spain.</small></div>
+      <div class="leva"><label for="premium"><span data-i18n="premium">Contractor cost</span><output id="o-premium"></output></label>
+        <input id="premium" type="range" min="1" max="2" step="0.05"><small data-i18n="premiumHint">Times the loaded cost, while a vacancy is open.</small></div>
+    </div>
+  </section>
+
+  <section class="s-card" aria-labelledby="h-ris" aria-live="polite">
+    <h2 id="h-ris"><span class="s-step">2</span><span data-i18n="resultTitle">The plan</span></h2>
+    <p class="frase" id="frase"></p>
+    <div class="s-kpis" id="kpis"></div>
+    <div class="legend"><span><i style="background:var(--c-dem)"></i><span data-i18n="lDemand">Demand</span></span>
+      <span><i style="background:var(--c-head)"></i><span data-i18n="lHead">Headcount after hiring</span></span>
+      <span><i style="background:var(--c-sup)"></i><span data-i18n="lSupply">Today's staff still here</span></span></div>
+    <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-labelledby="chart-t"><title id="chart-t">Demand, headcount and supply by year</title></svg>
+    <div class="s-table-wrap"><table class="s-table" id="tab-anni"></table></div>
+    <h3 data-i18n="byDept">Hires in three years, by department</h3>
+    <div class="s-table-wrap"><table class="s-table" id="tab-dip"></table></div>
+    <p class="note" data-i18n="note">Expected values, the same arithmetic as the Excel model and the Python engine, checked against both. The report's simulations add the variation: about 60 more hires in FY2027, because a team with people to spare cannot lend them to one that is short.</p>
+  </section>
+  <p class="note"><a href="../" data-i18n="report">Report</a> · <a href="https://github.com/D0M3N1C0X/strategic-workforce-plan" data-i18n="code">Code</a> · <span data-i18n="synthetic">Synthetic data. Not advice.</span></p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -21,3 +21,16 @@ def test_readme_figures():
                 f"misses by {b.loc['One rate, with tenure', 'wape'] * 100:.1f}%",
                 f"rate by {b.loc[OWN, 'wape'] * 100:.1f}%"]
     assert [e for e in expected if e not in readme] == []
+
+
+def test_readme_engine_counts():
+    import json
+    readme = (C.ROOT / "README.md").read_text(encoding="utf-8")
+    from openpyxl import load_workbook
+    rec = load_workbook(C.ROOT / "deliverables" / "strategic_workforce_plan.xlsx")["Reconciliation"]
+    n_wb = sum(1 for r in range(7, rec.max_row + 1) if rec[f"B{r}"].value)
+    vec = json.loads((C.ROOT / "tests" / "fixtures" / "js_vectors.json").read_text(encoding="utf-8"))
+    n_js = sum(len(c["years"]) * (len(c["years"][0]) - 1) + sum(len(r) for s in ("supply", "demand", "hires")
+                                                                for r in c[s]) for c in vec["cases"])
+    assert f"Python on {n_wb:,} values" in readme
+    assert f"Python on {n_js:,} values" in readme

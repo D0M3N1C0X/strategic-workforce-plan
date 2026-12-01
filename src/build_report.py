@@ -164,12 +164,38 @@ def sezione_competenze(add, sk: dict) -> None:
     add("")
 
 
+def sezione_motori(add, d: dict, ex: dict, n_checks: int) -> None:
+    sim = d["years"].set_index("year")
+    e = {r["year"]: r for r in ex["years"]}
+    first = C.YEARS[0]
+    gap = sim.loc[first, "hires"] - e[first]["hires"]
+    add("## 5. Three engines, and what uncertainty costs")
+    add("")
+    add("The figures above come from 2,000 simulations. The [Excel model](../deliverables/strategic_workforce_plan.xlsx) "
+        "and the [scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) follow expected numbers "
+        "with the same rules, written once in Python (src/engine.py), once in formulas and once in JavaScript: the "
+        f"workbook is checked against Python on {n_checks:,} values and recalculated by LibreOffice in CI, the tool on "
+        "every value of six scenarios.")
+    add("")
+    add(table(["Year to 30 June", "Still here, simulated", "Still here, expected", "Hires, simulated",
+               "Hires, expected"],
+              [[y.replace("FY", ""), num(sim.loc[y, "supply"]), num(e[y]["supply"]), num(sim.loc[y, "hires"]),
+                num(e[y]["hires"])] for y in C.YEARS], "lrrrr"))
+    add("")
+    add(f"*Supply agrees to about one person. Hires do not: in FY2027 the simulations need {num(gap)} more than the "
+        "expected plan. That is the cost of uncertainty: in some draws a team loses more people than expected and "
+        "must hire, in others it loses fewer, and the spare person in one team cannot fill a gap in another. A plan "
+        "built on averages under-hires; the report's figures include the difference.*")
+    add("")
+
+
 def wcm_months() -> int:
     import wcm
     return int(wcm.CONFIG.TIME_TO_HIRE)
 
 
-def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None) -> None:
+def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: dict | None = None,
+          n_checks: int = 0) -> None:
     d = demand.plan() if d is None else d
     sk = skills.run(d) if sk is None else sk
     s = p["supply"]
@@ -252,6 +278,8 @@ def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None) -> No
     sezione_domanda(add, d)
     sezione_fonti(add, d)
     sezione_competenze(add, sk)
+    if ex is not None:
+        sezione_motori(add, d, ex, n_checks)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "

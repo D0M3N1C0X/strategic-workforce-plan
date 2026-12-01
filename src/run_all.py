@@ -5,11 +5,15 @@ Everything in one command, deterministic:
 
 source file -> supply (backtest, projection) -> report.
 """
+import json
 import time
 
 import build_report
+import build_workbook
 import config as C
 import demand
+import engine
+import report_html
 import skills
 import supply
 
@@ -30,8 +34,16 @@ def main() -> None:
     sk = skills.run(d)
     sk["moves"].round(4).to_csv(C.REPORTS / "moves.csv", index=False)
     sk["sensitivity"].round(4).to_csv(C.REPORTS / "moves_by_threshold.csv", index=False)
-    build_report.write(b, p, d, sk)
-    print(f"supply -> reports/supply.csv; backtest -> reports/backtest.csv; report -> reports/plan.md "
+    inp = engine.inputs(d)
+    engine.write_inputs(engine.web_inputs(inp), C.ROOT / "web" / "inputs.json")
+    (C.ROOT / "tests" / "fixtures" / "js_vectors.json").write_text(json.dumps(engine.vectors(inp)) + "\n",
+                                                                   encoding="utf-8")
+    wb = build_workbook.build(inp)
+    ex = engine.run(inp)
+    build_report.write(b, p, d, sk, ex, len(wb.checks))
+    report_html.build()
+    print(f"workbook -> deliverables/strategic_workforce_plan.xlsx ({len(wb.checks)} checks); web/inputs.json; "
+          f"report -> reports/plan.md, reports/index.html "
           f"({time.perf_counter() - start:.1f}s)")
 
 

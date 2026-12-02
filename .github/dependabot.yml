@@ -1,0 +1,17 @@
+# Workflows run third-party actions with this repository's token: keep them current, once a month, in one PR.
+# Python packages are pinned on purpose (the deliverables are rebuilt byte for byte), so only security fixes
+# are raised for them: a limit of 0 turns off routine version updates and leaves security updates on.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0

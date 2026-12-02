@@ -13,6 +13,8 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 **[Try the scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)** ·
 [Excel model](deliverables/strategic_workforce_plan.xlsx)
 
+One of five projects on the same synthetic organisation: [read them as one story](https://d0m3n1c0x.github.io/cases/one-organisation.html).
+
 ## What it finds so far
 
 - **Of today's 3,443 people, about 2,418 will still be here in June 2029** (80% range 2,354 to 2,484), before any

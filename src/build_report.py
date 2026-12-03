@@ -189,13 +189,83 @@ def sezione_motori(add, d: dict, ex: dict, n_checks: int) -> None:
     add("")
 
 
+def sezione_sensibilita(add, sv: dict) -> None:
+    t, r, dep = sv["tornado"], sv["retention"], sv["by_department"].set_index("department")
+    base = sv["base"]
+    first = r.iloc[0]
+
+    def lever(row) -> str:
+        if row["lever"] == "automation":
+            return f"{pct(row['low'], 0)} / {pct(row['high'], 0)} a year"
+        if row["lever"] == "premium":
+            return f"{num(row['low'], 1)} / {num(row['high'], 1)} times the loaded cost"
+        return f"{num(row['low'], 2)} / {num(row['high'], 2)} times the base"
+
+    def signed(x: float) -> str:
+        return ("+" if x > 0.5 else "") + num(x) if abs(x) >= 0.5 else "0"
+
+    def signed_money(x: float) -> str:
+        return ("+" if x > 0 else "-") + money(abs(x)) if abs(x) >= 5e4 else "€0.0M"
+
+    add("## 6. What moves the plan, and what a point of attrition is worth")
+    add("")
+    add("Each of the plan's five settings moved alone to a plausible low and high, the others held at the base, through "
+        "the expected-value engine of section 5 (base: "
+        f"{num(base['hires'])} hires and {money(base['transition'])} of recruiting and contractor cover in three years). "
+        "Sorted by how far each moves the cost of closing the gap:")
+    add("")
+    add(table(["Assumption", "Low / high", "Hires, low", "Hires, high", "Cost, low", "Cost, high"],
+              [[row["assumption"], lever(row), signed(row["hires_low"]), signed(row["hires_high"]),
+                signed_money(row["cost_low"]), signed_money(row["cost_high"])] for _, row in t.iterrows()], "llrrrr"))
+    add("")
+    top = t.iloc[0]
+    ex, gr = t.set_index("lever").loc["exit_x"], t.set_index("lever").loc["growth_x"]
+    net = r["transition_saved"] - r["surplus_change"]
+    losing = r[net < 0]
+    add(f"*The exit rate's range is the backtest's own: in January-June 2026 {pct(sv['swing'] - 1, 0)} more people left "
+        "than July-December's rate implied, so the rate is moved that far either way. The other ranges are "
+        f"illustrative. {top['assumption']} moves the cost most and no hires at all: it prices the same vacancies "
+        f"for longer. Of the levers that change how many people to hire, the exit rate and growth are level "
+        f"({num(min(abs(gr['hires_low']), abs(ex['hires_low'])))} to {num(max(gr['hires_high'], ex['hires_high']))} "
+        "hires either way), and the exit rate is the one HR can move.*")
+    add("")
+    add(f"**A point of attrition.** The chosen rule's yearly exit probability is {pct(first['exit_from'])}. Lower by "
+        "one, two or three points, over the three years:")
+    add("")
+    add(table(["Yearly exit probability", "Hires saved", "Recruiting and contractors saved",
+               "Cost of staff over demand", "Net"],
+              [[f"{pct(row['exit_from'])} to {pct(row['exit_to'])}", num(row["hires_saved"]),
+                money(row["transition_saved"]), "+" + money(row["surplus_change"]),
+                signed_money(row["transition_saved"] - row["surplus_change"])] for _, row in r.iterrows()], "lrrrr"))
+    add("")
+    add(f"*A point saves about {num(first['hires_saved'])} hires and {money(first['transition_saved'])}, but "
+        f"{pct(first['surplus_change'] / first['transition_saved'], 0)} of that comes back as staff over demand: demand is fixed cell by cell, and people who stay where the plan "
+        "shrinks (Customer Service's automated first line) or where promotions arrive faster than posts (L2, L5-L6) "
+        "are people the plan no longer needs there. "
+        + (f"From {num(losing.iloc[0]['cut'] * 100)} points on, a company-wide cut costs more than it saves. "
+           if len(losing) else "") + "Where it pays depends on the department:*")
+    add("")
+    add(table(["Department", "Hires saved", "Recruiting and contractors saved", "Cost of staff over demand", "Net"],
+              [[d, num(dep.loc[d, "hires_saved"]), money(dep.loc[d, "transition_saved"]),
+                "+" + money(dep.loc[d, "surplus_added"]), signed_money(dep.loc[d, "net"])] for d in C.DEPARTMENTS],
+              "lrrrr"))
+    add("")
+    best = dep["net"].idxmax()
+    add(f"*Retention money belongs where the plan hires: in {best} a point is worth a net "
+        f"{money(dep.loc[best, 'net'])} over three years, in Customer Service it costs "
+        f"{money(-dep.loc['Customer Service', 'net'])}. The figures count only recruiting and contractor cover, not "
+        "the output lost while a new hire learns the job, so they are a floor for what retention is worth; and they "
+        "assume staff over demand are carried, not redeployed (section 4 says how far mobility helps).*")
+    add("")
+
+
 def wcm_months() -> int:
     import wcm
     return int(wcm.CONFIG.TIME_TO_HIRE)
 
 
 def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: dict | None = None,
-          n_checks: int = 0) -> None:
+          n_checks: int = 0, sv: dict | None = None) -> None:
     d = demand.plan() if d is None else d
     sk = skills.run(d) if sk is None else sk
     s = p["supply"]
@@ -280,6 +350,8 @@ def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: d
     sezione_competenze(add, sk)
     if ex is not None:
         sezione_motori(add, d, ex, n_checks)
+    if sv is not None:
+        sezione_sensibilita(add, sv)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "

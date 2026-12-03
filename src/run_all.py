@@ -8,12 +8,14 @@ source file -> supply (backtest, projection) -> report.
 import json
 import time
 
+import build_brief
 import build_report
 import build_workbook
 import config as C
 import demand
 import engine
 import report_html
+import sensitivity
 import skills
 import supply
 
@@ -40,8 +42,13 @@ def main() -> None:
                                                                    encoding="utf-8")
     wb = build_workbook.build(inp)
     ex = engine.run(inp)
-    build_report.write(b, p, d, sk, ex, len(wb.checks))
+    sv = sensitivity.run(inp, b)
+    sv["tornado"].round(4).to_csv(C.REPORTS / "sensitivity.csv", index=False)
+    sv["retention"].round(6).to_csv(C.REPORTS / "retention_value.csv", index=False)
+    sv["by_department"].round(2).to_csv(C.REPORTS / "retention_by_department.csv", index=False)
+    build_report.write(b, p, d, sk, ex, len(wb.checks), sv)
     report_html.build()
+    build_brief.build()
     print(f"workbook -> deliverables/strategic_workforce_plan.xlsx ({len(wb.checks)} checks); web/inputs.json; "
           f"report -> reports/plan.md, reports/index.html "
           f"({time.perf_counter() - start:.1f}s)")

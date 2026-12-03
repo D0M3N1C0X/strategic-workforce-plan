@@ -36,7 +36,7 @@ jobs:
         run: python src/run_all.py
       - name: Outputs are unchanged
         run: |
-          git diff --exit-code --stat -- reports web tests/fixtures \
+          git diff --exit-code --stat -- reports web tests/fixtures deliverables/brief.html \
             || (echo "::error::Rebuilding changed a committed output - the pipeline is not deterministic" && exit 1)
       - name: The workbook has the same content
         run: python src/deterministic.py --check deliverables/strategic_workforce_plan.xlsx

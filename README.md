@@ -11,6 +11,7 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 
 **[Read the report](https://d0m3n1c0x.github.io/strategic-workforce-plan/)** ·
 **[Try the scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)** ·
+**[One-page brief (PDF)](deliverables/brief.pdf)** ·
 [Excel model](deliverables/strategic_workforce_plan.xlsx)
 
 One of five projects on the same synthetic organisation: [read them as one story](https://d0m3n1c0x.github.io/cases/one-organisation.html).
@@ -39,6 +40,11 @@ One of five projects on the same synthetic organisation: [read them as one story
   roles in different functions share at most a tenth of their skills word for word, and once the plan stops
   backfilling few cells are left over demand. About 6 moves in three years at a 10% skills overlap, 16 at 5%.
 
+- **Retention pays where the plan hires, and the plan says where.** Each assumption moved alone through the
+  engine: time to hire moves the cost most, the exit rate and demand growth move hires most (over 300 either way).
+  A point less attrition saves about 159 hires and €2.3M in recruiting and contractor cost, but 80% of that returns
+  as staff kept where demand shrinks: net, it is worth €0.4M in Tech and costs money in Customer Service.
+
 ## What you get
 
 | Deliverable | For | What is in it |
@@ -46,6 +52,16 @@ One of five projects on the same synthetic organisation: [read them as one story
 | [Report](https://d0m3n1c0x.github.io/strategic-workforce-plan/) | HR and finance leads | Supply, demand, hires and cost, what official sources change, which gaps can be filled from inside, and how far each figure can be trusted. |
 | [Scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) | the planning meeting | Move exit rates, growth, automation, time to hire and contractor cost; the plan follows. English and Italian. |
 | [`strategic_workforce_plan.xlsx`](deliverables/strategic_workforce_plan.xlsx) | whoever plans without code | The whole plan in live formulas, cell by cell, with yellow levers; opens in Excel, LibreOffice and Google Sheets. |
+| [One-page brief](deliverables/brief.pdf) | the budget meeting | Four decisions (hiring envelope, speed in tight markets, where retention pays, which assumption to challenge first), built from the same CSVs as the report. |
+
+## For the people who will use it
+
+| You are | Start with | Then |
+|---|---|---|
+| HR director, CFO | [the brief](deliverables/brief.pdf) | Report sections 2 and 6: the hiring envelope and what moves it |
+| HR business partner | [the playbook](docs/playbook.md) | The [templates](templates/): demand drivers, quarterly review, retention case, in English and Italian |
+| Workforce planner, people analytics | [the methodology](docs/methodology.md) | `src/supply.py` (backtest), `src/sensitivity.py`, the Excel model's reconciliation sheet |
+| HRIS | [the extract specification](templates/en/hris-extract-specification.md) | The fields the model reads, and the ones it does not want |
 
 ## How far you can trust it
 

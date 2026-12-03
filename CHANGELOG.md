@@ -6,6 +6,17 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **What moves the plan** (`src/sensitivity.py`, report section 6): each of the five settings moved alone through
+  the expected-value engine, sorted by its effect on the cost of closing the gap; the exit rate's range is the swing
+  the backtest saw within one year. The value of one, two and three points less attrition, net of the staff over
+  demand it creates, company-wide and by department. CSVs: `sensitivity.csv`, `retention_value.csv`,
+  `retention_by_department.csv`.
+- **One-page brief** for the budget meeting (`src/build_brief.py`, `deliverables/brief.pdf`), rendered by
+  `tools/render_brief.py`, which refuses more than one page; tests check the PDF matches the HTML and the figures
+  match the report.
+- **Methodology and playbook** (`docs/`), and **templates** in English and Italian (`templates/`): HRIS extract
+  specification, demand driver worksheet, quarterly plan review, retention investment case.
+
 - **Three engines** for the plan in expected values: `src/engine.py`, the Excel model
   (`deliverables/strategic_workforce_plan.xlsx`, 750 values reconciled, recalculated by LibreOffice in CI) and the
   scenario tool (`web/`, its JavaScript checked on 7,938 values in six scenarios); report section 5 on the cost of

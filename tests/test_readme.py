@@ -34,3 +34,33 @@ def test_readme_engine_counts():
                                                                 for r in c[s]) for c in vec["cases"])
     assert f"Python on {n_wb:,} values" in readme
     assert f"Python on {n_js:,} values" in readme
+
+
+def test_playbook_figures():
+    """The playbook quotes the plan; these are the figures that move when the data does."""
+    pb = (C.ROOT / "docs" / "playbook.md").read_text(encoding="utf-8")
+    s = pd.read_csv(C.REPORTS / "supply.csv")
+    t = s[s["country"] == "All"].set_index("year").loc[C.YEARS[-1]]
+    y = pd.read_csv(C.REPORTS / "plan_by_year.csv").set_index("year")
+    dep = pd.read_csv(C.REPORTS / "retention_by_department.csv").set_index("department")
+    mv = pd.read_csv(C.REPORTS / "moves_by_threshold.csv").set_index("threshold")
+    n = lambda x: f"{round(x):,}"
+    best = dep["net"].idxmax()
+    expected = [f"{n(t['supply'])} of 3,443 still here in June 2029 (80% range {n(t['low'])}-{n(t['high'])})",
+                f"About {n(y['hires'].sum())} in three years, {n(y.loc['FY2027', 'hires'])} in FY2027 "
+                f"(80% range {n(y.loc['FY2027', 'hires_low'])}-{n(y.loc['FY2027', 'hires_high'])})",
+                f"a point of attrition in {best} is worth a net €{dep.loc[best, 'net'] / 1e6:.1f}M",
+                f"about {n(mv.loc[0.1, 'people'])} moves in three years at a 10% skills overlap, "
+                f"{n(mv.loc[0.05, 'people'])} at 5%"]
+    assert [e for e in expected if e not in pb] == []
+
+
+def test_readme_retention_figures():
+    readme = (C.ROOT / "README.md").read_text(encoding="utf-8")
+    r = pd.read_csv(C.REPORTS / "retention_value.csv").iloc[0]
+    dep = pd.read_csv(C.REPORTS / "retention_by_department.csv").set_index("department")
+    best = dep["net"].idxmax()
+    expected = [f"saves about {round(r['hires_saved']):,} hires and €{r['transition_saved'] / 1e6:.1f}M",
+                f"{r['surplus_change'] / r['transition_saved']:.0%} of that returns",
+                f"worth €{dep.loc[best, 'net'] / 1e6:.1f}M in {best}"]
+    assert [e for e in expected if e not in readme] == []

@@ -148,6 +148,41 @@ The figures above come from 2,000 simulations. The [Excel model](../deliverables
 
 *Supply agrees to about one person. Hires do not: in FY2027 the simulations need 61 more than the expected plan. That is the cost of uncertainty: in some draws a team loses more people than expected and must hire, in others it loses fewer, and the spare person in one team cannot fill a gap in another. A plan built on averages under-hires; the report's figures include the difference.*
 
+## 6. What moves the plan, and what a point of attrition is worth
+
+Each of the plan's five settings moved alone to a plausible low and high, the others held at the base, through the expected-value engine of section 5 (base: 1,794 hires and €24.0M of recruiting and contractor cover in three years). Sorted by how far each moves the cost of closing the gap:
+
+| Assumption | Low / high | Hires, low | Hires, high | Cost, low | Cost, high |
+|---|---|---:|---:|---:|---:|
+| Time to hire | 0.70 / 1.50 times the base | 0 | 0 | -€5.3M | +€8.8M |
+| Demand growth after FY2027 | 0.00 / 2.00 times the base | -323 | +348 | -€5.0M | +€5.5M |
+| Exit rate | 0.81 / 1.19 times the base | -316 | +351 | -€4.6M | +€5.2M |
+| Contractor premium | 1.2 / 1.6 times the loaded cost | 0 | 0 | -€2.5M | +€2.5M |
+| Automation in Customer Service's first line | 0% / 16% a year | +125 | -79 | +€1.6M | -€0.9M |
+
+*The exit rate's range is the backtest's own: in January-June 2026 19% more people left than July-December's rate implied, so the rate is moved that far either way. The other ranges are illustrative. Time to hire moves the cost most and no hires at all: it prices the same vacancies for longer. Of the levers that change how many people to hire, the exit rate and growth are level (316 to 351 hires either way), and the exit rate is the one HR can move.*
+
+**A point of attrition.** The chosen rule's yearly exit probability is 11.5%. Lower by one, two or three points, over the three years:
+
+| Yearly exit probability | Hires saved | Recruiting and contractors saved | Cost of staff over demand | Net |
+|---|---:|---:|---:|---:|
+| 11.5% to 10.5% | 159 | €2.3M | +€1.9M | +€0.5M |
+| 11.5% to 9.5% | 305 | €4.5M | +€4.3M | +€0.2M |
+| 11.5% to 8.5% | 442 | €6.4M | +€7.1M | -€0.6M |
+
+*A point saves about 159 hires and €2.3M, but 80% of that comes back as staff over demand: demand is fixed cell by cell, and people who stay where the plan shrinks (Customer Service's automated first line) or where promotions arrive faster than posts (L2, L5-L6) are people the plan no longer needs there. From 3 points on, a company-wide cut costs more than it saves. Where it pays depends on the department:*
+
+| Department | Hires saved | Recruiting and contractors saved | Cost of staff over demand | Net |
+|---|---:|---:|---:|---:|
+| Customer Service | 40 | €0.6M | +€0.8M | -€0.2M |
+| Operations | 38 | €0.5M | +€0.4M | +€0.1M |
+| Tech | 32 | €0.6M | +€0.2M | +€0.4M |
+| Sales | 22 | €0.3M | +€0.1M | +€0.1M |
+| Finance | 15 | €0.2M | +€0.2M | €0.0M |
+| HR | 12 | €0.2M | +€0.2M | €0.0M |
+
+*Retention money belongs where the plan hires: in Tech a point is worth a net €0.4M over three years, in Customer Service it costs €0.2M. The figures count only recruiting and contractor cover, not the output lost while a new hire learns the job, so they are a floor for what retention is worth; and they assume staff over demand are carried, not redeployed (section 4 says how far mobility helps).*
+
 ## Method and limits
 
 - **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at all: rates come from twelve months, the backtest from six.

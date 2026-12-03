@@ -34,6 +34,7 @@ jobs:
           mkdir -p site/tool
           cp reports/index.html site/index.html
           cp deliverables/strategic_workforce_plan.xlsx site/
+          cp deliverables/brief.pdf deliverables/brief.html site/
           cp -R web/* site/tool/
           if [ -f site-assets/og.png ]; then cp site-assets/og.png site/og.png; fi
       - uses: actions/configure-pages@v5

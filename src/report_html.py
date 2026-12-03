@@ -121,7 +121,8 @@ COLOPHON = ('<footer class="colophon">Generated from <code>reports/plan.md</code
             '<code>python3 src/run_all.py</code>. Synthetic data, fixed seed: no real person\'s pay. '
             'Not advice. Source: <a href="https://github.com/D0M3N1C0X/strategic-workforce-plan">'
             'strategic-workforce-plan</a> · <a href="tool/">scenario tool</a> · '
-            '<a href="strategic_workforce_plan.xlsx">Excel model</a>.</footer>')
+            '<a href="strategic_workforce_plan.xlsx">Excel model</a> · '
+            '<a href="brief.pdf">one-page brief</a>.</footer>')
 
 PILLS = {"Justify or remedy": "flag", "Gap": "flag", "Not transposed": "flag",
          "Below 5%": "ok", "Ready": "ok", "Transposed": "ok",

@@ -36,9 +36,16 @@ One of five projects on the same synthetic organisation: [read them as one story
   34. Eurostat's job vacancy rates (jvs_q_r21, to September 2026) put Munich's customer service at 4.7 months to fill
   a post, against one month in Spain.
 
-- **Internal mobility is a small lever here, and the report says why.** Each role mapped to its ESCO occupation:
-  roles in different functions share at most a tenth of their skills word for word, and once the plan stops
-  backfilling few cells are left over demand. About 6 moves in three years at a 10% skills overlap, 16 at 5%.
+- **Internal mobility is a small lever here, and the report says why.** Each role mapped to its ESCO v1.2.0
+  occupation: roles in different departments share under a tenth of their skills word for word, and once the plan
+  stops backfilling few cells are left over demand. No moves at a 10% skills overlap; about 16 at 5%, each with the
+  essential skills to train (a call centre agent lacks 18 of a sales account manager's 22).
+- **Job titles in five languages become ESCO occupations.** The organisation's 48 local titles ("Kundenberater
+  (m/w/d)", "Specjalista ds. kadr", "Teleoperador") go through
+  [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent)'s multilingual matcher: 36 named, 19 of them the
+  occupation chosen by hand. `python src/titles.py titles.csv` maps any HRIS list the same way, for a person to confirm.
+- **Where else to recruit.** For the cells hardest to fill, the outside occupations closest by skills, in the
+  country's language: for Munich's customer service, *Online-Kundenberater* (live chat operator) shares 44%.
 
 - **Retention pays where the plan hires, and the plan says where.** Each assumption moved alone through the
   engine: time to hire moves the cost most, the exit rate and demand growth move hires most (over 300 either way).
@@ -73,7 +80,8 @@ One of five projects on the same synthetic organisation: [read them as one story
 - **Linked, not copied by hand:** workforce-cost-model's settings and employer-cost rules are copied at a pinned
   commit and checksum; the employee file is the portfolio's, at its checksum. A changed file stops the build.
 - **Sources read at source:** pension ages from INPS, the Polish pension act, SGB VI and the Spanish LGSS; vacancy
-  rates from Eurostat's API; skills from ESCO's API. Each file says where and when it was read.
+  rates from Eurostat's API; skills from ESCO v1.2.0, the same copy job-search-agent uses, pinned to a commit and a
+  checksum. Each file says where and when it was read.
 
 ## Limits
 

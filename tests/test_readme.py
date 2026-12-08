@@ -50,8 +50,9 @@ def test_playbook_figures():
                 f"About {n(y['hires'].sum())} in three years, {n(y.loc['FY2027', 'hires'])} in FY2027 "
                 f"(80% range {n(y.loc['FY2027', 'hires_low'])}-{n(y.loc['FY2027', 'hires_high'])})",
                 f"a point of attrition in {best} is worth a net €{dep.loc[best, 'net'] / 1e6:.1f}M",
-                f"about {n(mv.loc[0.1, 'people'])} moves in three years at a 10% skills overlap, "
-                f"{n(mv.loc[0.05, 'people'])} at 5%"]
+                (f"about {n(mv.loc[0.1, 'people'])} moves in three years at a 10% skills overlap"
+                 if round(mv.loc[0.1, "people"]) else "no moves at a 10% skills overlap")
+                + f", about {n(mv.loc[0.05, 'people'])} at 5%"]
     assert [e for e in expected if e not in pb] == []
 
 
@@ -63,4 +64,18 @@ def test_readme_retention_figures():
     expected = [f"saves about {round(r['hires_saved']):,} hires and €{r['transition_saved'] / 1e6:.1f}M",
                 f"{r['surplus_change'] / r['transition_saved']:.0%} of that returns",
                 f"worth €{dep.loc[best, 'net'] / 1e6:.1f}M in {best}"]
+    assert [e for e in expected if e not in readme] == []
+
+
+def test_readme_esco_figures():
+    readme = " ".join((C.ROOT / "README.md").read_text(encoding="utf-8").split())
+    t = pd.read_csv(C.REPORTS / "job_titles_esco.csv")
+    r = pd.read_csv(C.REPORTS / "reskilling.csv").set_index(["from", "to", "band"])
+    cs = r.loc[("Customer Service", "Sales", "junior")]
+    p = pd.read_csv(C.REPORTS / "talent_pools.csv")
+    top = p[(p["country"] == "DE") & (p["department"] == "Customer Service")].iloc[0]
+    named = t[t["status"] == "named"]
+    expected = [f"{len(t)} local titles", f"{len(named)} named, {int((named['agreement'] == 'same').sum())} of them",
+                f"lacks {cs['to_train']} of a sales account manager's {cs['essential']}",
+                f"*{top['occupation']}* ({top['english']}) shares {top['similarity']:.0%}"]
     assert [e for e in expected if e not in readme] == []

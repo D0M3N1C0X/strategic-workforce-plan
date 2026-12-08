@@ -36,6 +36,9 @@ def main() -> None:
     sk = skills.run(d)
     sk["moves"].round(4).to_csv(C.REPORTS / "moves.csv", index=False)
     sk["sensitivity"].round(4).to_csv(C.REPORTS / "moves_by_threshold.csv", index=False)
+    sk["reskilling"].round(4).to_csv(C.REPORTS / "reskilling.csv", index=False)
+    sk["pools"].round(4).to_csv(C.REPORTS / "talent_pools.csv", index=False)
+    sk["titles"].to_csv(C.REPORTS / "job_titles_esco.csv", index=False)
     inp = engine.inputs(d)
     engine.write_inputs(engine.web_inputs(inp), C.ROOT / "web" / "inputs.json")
     (C.ROOT / "tests" / "fixtures" / "js_vectors.json").write_text(json.dumps(engine.vectors(inp)) + "\n",

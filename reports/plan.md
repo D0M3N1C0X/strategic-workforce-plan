@@ -109,9 +109,9 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 *Munich's customer service market is the tightest: 4.8% of posts in administrative and support activities stand vacant in Germany, against 2.0% across all EU activities. In Spain, and in most Polish sectors, the rates would put time to hire under a month, so the floor of one month applies. The sector is a proxy: a department hires from more than one. Italy has no published rate for finance, so its all-activity rate stands in.*
 
-## 4. Skills: which gaps can be filled from inside
+## 4. Skills: which gaps can be filled from inside, and from where outside
 
-**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO, the EU's classification of skills and occupations (REST API, read on 2026-11-30), with the essential and optional skills ESCO lists for it:
+**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO v1.2.0, the EU's classification of skills and occupations, with the essential and optional skills ESCO lists for it. The data is [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent)'s copy of ESCO (3,039 occupations, 13,492 skills, read from the ESCO API on 2026-12-08), so the portfolio reads one version:
 
 | Department | L1-L3 | L4-L6 |
 |---|---|---|
@@ -122,19 +122,70 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 | Finance | accounting assistant | financial manager |
 | HR | human resources officer | human resources manager |
 
-**How close the roles are.** The share of skills two roles have in common (optional skills count half) is low across functions: the highest between different roles is 38%, tech junior and tech senior. A call centre agent shares 9.6% with a sales account manager (adapt to changing situations, characteristics of products, characteristics of services, perform data analysis), 1% with a back office specialist. ESCO lists specific skills, and two roles share few of them word for word: the index is a floor on how transferable people are.
+**From job titles to ESCO, in five languages.** An HRIS holds titles, not ESCO codes. The organisation's 48 local titles, one per country, department and band ("Kundenberater (m/w/d)", "Specjalista ds. kadr", "Teleoperador"), go through job-search-agent's matcher, which reads ESCO's names in Italian, Polish, German, Spanish and English. It names an occupation for 36 of them; for the other 12 it can only guess from rarer words. Of the 36 it names, 19 are the occupation chosen by hand above and 8 are close to it ("Desarrollador de software" reads as a software developer, the plan uses ICT application developer): the matcher proposes, someone who knows the work confirms. `python src/titles.py titles.csv` does the same for any list of titles.
 
-**Moves the plan allows.** A person moves from a cell over demand to a cell hiring when the two roles share at least 10% of their skills, in the same country and at the same level; retraining takes up to 6 months, less the closer the roles. Over three years that is about 6 people, a net €0.4M after retraining: the plan stops backfilling first, so few cells are left over demand once the year's hires are netted against them. The answer depends on the threshold:
+| Country | Titles | Named | Same as chosen | Close | Guessed |
+|---|---:|---:|---:|---:|---:|
+| Milan | 12 | 8 | 5 | 2 | 4 |
+| Kraków | 12 | 9 | 3 | 3 | 3 |
+| Munich | 12 | 9 | 6 | 2 | 3 |
+| Barcelona | 12 | 10 | 6 | 2 | 2 |
+
+**How close the roles are.** The share of skills two roles have in common (optional skills count half) is low across functions: the highest between different departments is 9.9%, finance senior and HR senior. A call centre agent shares 9.4% with a sales account manager (adapt to changing situations, characteristics of products, characteristics of services, perform data analysis), 1% with a back office specialist. ESCO lists specific skills, and two roles share few of them word for word: the index is a floor on how transferable people are.
+
+**Moves the plan allows.** A person moves from a cell over demand to a cell hiring when the two roles share at least 10% of their skills, in the same country and at the same level; retraining takes up to 6 months, in proportion to the share of the new role's essential skills the old one lacks. At that line no route is open: no two roles in different departments share that much. The plan stops backfilling first, so few cells are left over demand once the year's hires are netted against them. The answer depends on the threshold:
 
 | Skills shared at least | People moved in three years | Routes | Net saving |
 |---|---:|---:|---:|
 | 5.0% | 16 | 5 | €1.0M |
 | 7.5% | 13 | 3 | €0.7M |
-| 10.0% | 6 | 2 | €0.4M |
+| 10.0% | 0 | 0 | €0.0M |
 | 12.5% | 0 | 0 | €0.0M |
 | 15.0% | 0 | 0 | €0.0M |
 
-*A call centre agent and a sales account manager share 9.6%, just under the line: whether automation's freed first line becomes the sales team's junior hires is a decision about training, and the table says what it is worth. Mobility here is a small lever because the plan already avoids surplus; it grows with a plan that cuts demand faster than people leave.*
+**What each move takes.** The routes open at 5%, with the new role's essential skills the old one does not list at all. This is the training plan a move needs, and what the months of retraining are counted from:
+
+| From | To | Band | Shared | Essential skills to train | Months | For example |
+|---|---|---|---:|---:|---:|---|
+| Customer Service | Sales | junior | 9.4% | 18 of 22 | 4.9 | apply company policies, build business relationships, company policies |
+| Finance | HR | senior | 9.9% | 25 of 27 | 5.6 | apply company policies, build trust, comply with legal regulations |
+| Finance | Sales | senior | 6.4% | 25 of 42 | 3.6 | analyse consumer buying trends, analyse customer service surveys, analyse work-related written reports |
+| HR | Finance | senior | 9.9% | 11 of 13 | 5.1 | advise on financial matters, analyse business plans, analyse financial performance of a company |
+| Sales | Finance | senior | 6.4% | 11 of 13 | 5.1 | advise on financial matters, analyse financial performance of a company, analyse market financial trends |
+
+*A call centre agent and a sales account manager share 9.4%, just under the line: whether automation's freed first line becomes the sales team's junior hires is a decision about training, and the tables say what it takes and what it is worth. Mobility here is a small lever because the plan already avoids surplus; it grows with a plan that cuts demand faster than people leave.*
+
+**Where else to look.** Where the plan hires most into the slowest markets (FY2027 hires times months to fill a post), the ESCO occupations outside the organisation whose skills are closest to the role: people to recruit beyond the usual title, or to retrain. They are named as ESCO names them in the country's language, the words a job advert there would use.
+
+*Munich, customer service (L1-L3): 31 hires in FY2027, 4.7 months to fill a post.*
+
+| Occupation | In English | Skills shared |
+|---|---|---:|
+| Online-Kundenberater | live chat operator | 44% |
+| IT-Helpdesk-Manager | ICT help desk agent | 26% |
+| Kfz-Leasingberater | car leasing agent | 26% |
+| Kundenbetreuer | customer service representative | 20% |
+| Call-Center-Trainer | call centre supervisor | 20% |
+
+*Munich, tech (L1-L3): 32 hires in FY2027, 3.1 months to fill a post.*
+
+| Occupation | In English | Skills shared |
+|---|---|---:|
+| Softwareentwickler | software developer | 68% |
+| Softwareentwickler Industrielle Mobilgeräte | industrial mobile devices software developer | 65% |
+| IT-Systementwickler | ICT system developer | 61% |
+| Game-Programmierer | digital games developer | 60% |
+| IT-Anwendungskonfigurator | ICT application configurator | 58% |
+
+*Milan, tech (L1-L3): 50 hires in FY2027, 1.7 months to fill a post.*
+
+| Occupation | In English | Skills shared |
+|---|---|---:|
+| sviluppatore di software | software developer | 68% |
+| sviluppatore di software per dispositivi mobili industriali | industrial mobile devices software developer | 65% |
+| sviluppatore di sistemi TIC | ICT system developer | 61% |
+| sviluppatore di giochi digitali | digital games developer | 60% |
+| configuratore di applicazioni informatiche | ICT application configurator | 58% |
 
 ## 5. Three engines, and what uncertainty costs
 

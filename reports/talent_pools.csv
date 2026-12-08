@@ -1,0 +1,16 @@
+country,hires,months_to_fill,vacancy_months,department,band,rank,occupation,english,code,similarity
+DE,31.4936,4.716,148.5236,Customer Service,junior,1,Online-Kundenberater,live chat operator,4222.1.1,0.4429
+DE,31.4936,4.716,148.5236,Customer Service,junior,2,IT-Helpdesk-Manager,ICT help desk agent,3512.1,0.2625
+DE,31.4936,4.716,148.5236,Customer Service,junior,3,Kfz-Leasingberater,car leasing agent,5223.1,0.2556
+DE,31.4936,4.716,148.5236,Customer Service,junior,4,Kundenbetreuer,customer service representative,4225.1,0.2043
+DE,31.4936,4.716,148.5236,Customer Service,junior,5,Call-Center-Trainer,call centre supervisor,3341.3,0.1977
+DE,31.8355,3.0864,98.257,Tech,junior,1,Softwareentwickler,software developer,2512.4,0.6806
+DE,31.8355,3.0864,98.257,Tech,junior,2,Softwareentwickler Industrielle Mobilgeräte,industrial mobile devices software developer,2514.3,0.6515
+DE,31.8355,3.0864,98.257,Tech,junior,3,IT-Systementwickler,ICT system developer,2511.15,0.6099
+DE,31.8355,3.0864,98.257,Tech,junior,4,Game-Programmierer,digital games developer,2513.1,0.5985
+DE,31.8355,3.0864,98.257,Tech,junior,5,IT-Anwendungskonfigurator,ICT application configurator,2514.1,0.5846
+IT,49.601,1.7449,86.5489,Tech,junior,1,sviluppatore di software,software developer,2512.4,0.6806
+IT,49.601,1.7449,86.5489,Tech,junior,2,sviluppatore di software per dispositivi mobili industriali,industrial mobile devices software developer,2514.3,0.6515
+IT,49.601,1.7449,86.5489,Tech,junior,3,sviluppatore di sistemi TIC,ICT system developer,2511.15,0.6099
+IT,49.601,1.7449,86.5489,Tech,junior,4,sviluppatore di giochi digitali,digital games developer,2513.1,0.5985
+IT,49.601,1.7449,86.5489,Tech,junior,5,configuratore di applicazioni informatiche,ICT application configurator,2514.1,0.5846

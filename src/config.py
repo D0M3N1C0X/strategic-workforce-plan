@@ -72,7 +72,17 @@ HIRE_MONTHS_BOUNDS = (1.0, 6.0)
 # ---- Skills and internal mobility (skills.py) --------------------------------------------------------------------
 # One ESCO occupation per department and seniority band (L1-L3, L4-L6): the closest the EU's classification has to
 # the work, a proxy a client would replace with its own job architecture.
-ESCO_API = "https://ec.europa.eu/esco/api"
+# ESCO v1.2.0 as job-search-agent packs it: its occupation matcher and packed data are a dependency pinned to a
+# commit (requirements.txt), and skill URIs and full names come from the crawl it keeps on its `esco` branch, read
+# at a pinned commit and checksum by fetch_esco.py. One ESCO version for the whole portfolio.
+ESCO_VERSION = "v1.2.0"
+ESCO_LANGUAGES = ("en", "it", "pl", "de", "es")       # English and the four countries' languages
+COUNTRY_LANGUAGE = {"IT": "it", "PL": "pl", "DE": "de", "ES": "es"}
+JSA_REPO = "https://github.com/D0M3N1C0X/job-search-agent"
+ESCO_DUMP_COMMIT = "3fc87715e16b0ab2189429f8b909e59d48876ff3"
+ESCO_DUMP_URL = f"https://raw.githubusercontent.com/D0M3N1C0X/job-search-agent/{ESCO_DUMP_COMMIT}/esco-dump.json.gz"
+ESCO_DUMP_SHA256 = "c90d4ade60e47ed3d024556392bc43d1d7d558899be3103c30da6ce09a2ebdf4"
+ESCO_SKILL_NAMES = DATA / "sources" / "esco_skill_names.json.gz"
 ESCO_OCCUPATIONS = {
     ("Customer Service", "junior"): "0ededdc2-050a-4ec3-8e70-6295105fcd19",    # call centre agent
     ("Customer Service", "senior"): "9d2aae3e-cbfe-409f-86cc-7cef9cd0435a",    # contact centre supervisor
@@ -87,10 +97,15 @@ ESCO_OCCUPATIONS = {
     ("HR", "junior"): "d3e32e5e-7f24-48e3-b939-e4f800eb62fb",                  # human resources officer
     ("HR", "senior"): "f605bcd2-90b6-45a0-a558-d05016d68a77",                  # human resources manager
 }
+JOB_TITLES_FILE = DATA / "source" / "job_titles.csv"       # synthetic: the titles an HRIS would hold, by cell
 ESCO_OCC_FILE = DATA / "sources" / "esco_occupations.csv"
 ESCO_SKILLS_FILE = DATA / "sources" / "esco_skills.csv"
 OPTIONAL_WEIGHT = 0.5          # an optional skill counts half an essential one in the overlap
 # A move is open when the two roles share at least this much of their skills (weighted Jaccard), in the same
-# country, at the same level; retraining takes up to MAX_RETRAIN_MONTHS, less the more the roles share - illustrative.
+# country, at the same level; retraining takes up to MAX_RETRAIN_MONTHS, in proportion to the share of the new role's
+# essential skills the old one lacks - illustrative.
 MOVE_THRESHOLD = 0.10
 MAX_RETRAIN_MONTHS = 6.0
+# Talent pools: for the POOL_CELLS hardest cells to fill, the POOL_SIZE closest outside ESCO occupations.
+POOL_CELLS = 3
+POOL_SIZE = 5

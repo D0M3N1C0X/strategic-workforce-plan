@@ -78,7 +78,7 @@ workforce-cost-model's two-month time to hire scaled by how tight the market is 
 |---|---|---|
 | Pension ages | INPS circular 28 of 16 March 2026; Polish pension act art. 24(1), Dz.U. 2026 poz. 1533; SGB VI § 235(2) and § 35; LGSS seventh transitional provision | A person still here leaves in the year they reach their statutory age |
 | Market tightness | Eurostat job vacancy rate (jvs_q_r21, NACE Rev. 2.1, four quarters to September 2026), sector closest to each department, against the EU all-activity rate | Scales the time to hire, floor one month |
-| Skills | ESCO REST API, read on 30 November 2026 | Role similarity for internal mobility |
+| Skills | ESCO v1.2.0 from the ESCO REST API, read on 8 December 2026 by job-search-agent, pinned to a commit and checksum | Role similarity, reskilling, talent pools, job titles |
 
 Each fetch script splits fetching from parsing, and the tests parse a captured payload offline. The vacancy sector
 is a proxy (a department hires from more than one); Italy publishes no rate for finance, so its all-activity rate
@@ -89,9 +89,26 @@ stands in.
 Each department and band (L1-L3, L4-L6) is mapped to an ESCO occupation. Two roles' closeness is a **weighted
 Jaccard index** of their skills, optional skills counting half: shared skills over skills either role needs. A
 person moves from a cell over demand to a cell hiring when the roles share at least 10%, in the same country and
-level; retraining takes up to six months, less the closer the roles. The threshold is a setting, so the report gives
-the answer at five thresholds. *Limit:* ESCO lists specific skills, and two roles share few word for word; the index
-is a floor on transferability, not a measure of it.
+level; retraining takes up to six months, in proportion to the share of the new role's essential skills the old one
+does not list. The threshold is a setting, so the report gives the answer at five thresholds, and lists for each
+route the essential skills to train. *Limit:* ESCO lists specific skills, and two roles share few word for word; the
+index is a floor on transferability, not a measure of it.
+
+**One ESCO for the portfolio.** The occupations, their skills and their names come from
+[job-search-agent](https://github.com/D0M3N1C0X/job-search-agent), installed at a pinned commit
+(`requirements.txt`): its packed ESCO v1.2.0 and its occupation matcher. Skill URIs and full names come from the crawl
+it keeps on its `esco` branch, read by `src/fetch_esco.py` at a pinned commit and SHA-256; `src/esco_data.py` stops
+the build if the two do not line up skill by skill.
+
+**Job titles** ([src/titles.py](../src/titles.py)). A title is read as the longest run of its words that is an ESCO
+name of an occupation in Italian, Polish, German, Spanish or English, or a title job-search-agent lists for one ("HR
+manager"); a title no name covers gets guesses from its rarer words, marked as guesses. Each proposal is compared
+with the occupation chosen by hand (same, same ISCO group, nearby, different). The plan uses the confirmed mapping:
+the matcher proposes, a person confirms.
+
+**Talent pools.** For the three cells with the most FY2027 hires times months to fill a post, the five ESCO
+occupations with the highest skills overlap with the role, the twelve mapped occupations and their own broader or
+narrower ones left out, named in the country's language.
 
 ## 8. Three engines ([src/engine.py](../src/engine.py))
 

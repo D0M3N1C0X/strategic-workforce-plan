@@ -5,8 +5,10 @@ the text cannot drift from the numbers.
 
 import config as C
 import demand
+import esco_data as E
 import skills
 import supply
+import titles
 
 
 def money(x: float) -> str:
@@ -29,6 +31,11 @@ def table(head: list[str], rows: list[list], align: str) -> str:
 
 
 OWN = "Each cell's own rate"
+
+
+def dept(name: str) -> str:
+    """A department's name inside a sentence: lower case, except an acronym."""
+    return name if name.isupper() else name.lower()
 
 
 def sezione_domanda(add, d: dict) -> None:
@@ -125,21 +132,43 @@ def sezione_fonti(add, d: dict) -> None:
 
 def sezione_competenze(add, sk: dict) -> None:
     m, mv, sens, occ = sk["matrix"], sk["moves"], sk["sensitivity"], sk["occupations"]
-    add("## 4. Skills: which gaps can be filled from inside")
+    tm, rs, tp = sk["titles"], sk["reskilling"], sk["pools"]
+    v = E.version()
+    add("## 4. Skills: which gaps can be filled from inside, and from where outside")
     add("")
-    add("**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO, the EU's "
-        "classification of skills and occupations (REST API, read on "
-        f"{occ['read'].iloc[0]}), with the essential and optional skills ESCO lists for it:")
+    add(f"**Roles as ESCO sees them.** Each department and seniority band is mapped to an occupation of ESCO "
+        f"{v['version']}, the EU's classification of skills and occupations, with the essential and optional skills "
+        f"ESCO lists for it. The data is [job-search-agent]({C.JSA_REPO})'s copy of ESCO ({num(v['occupations'])} "
+        f"occupations, {num(v['skills'])} skills, read from the ESCO API on {v['built']}), so the portfolio reads one "
+        "version:")
     add("")
     add(table(["Department", "L1-L3", "L4-L6"],
               [[dep, *[occ.set_index(["department", "band"]).loc[(dep, b), "title"] for b in ("junior", "senior")]]
                for dep in C.DEPARTMENTS], "lll"))
     add("")
+    ts = titles.summary(tm)
+    named = tm[tm["status"] == "named"]
+    add(f"**From job titles to ESCO, in five languages.** An HRIS holds titles, not ESCO codes. The organisation's "
+        f"{ts['titles']} local titles, one per country, department and band (\"Kundenberater (m/w/d)\", "
+        "\"Specjalista ds. kadr\", \"Teleoperador\"), go through job-search-agent's matcher, which reads ESCO's names "
+        f"in Italian, Polish, German, Spanish and English. It names an occupation for {ts['named']} of them; for "
+        f"the other {ts['guess'] + ts['none']} it can only guess from rarer words. Of the {ts['named']} it names, "
+        f"{int((named['agreement'] == 'same').sum())} are the occupation chosen by hand above and "
+        f"{int(named['agreement'].isin(['same ISCO group', 'nearby']).sum())} are close to it (\"Desarrollador de "
+        "software\" reads as a software developer, the plan uses ICT application developer): the matcher proposes, "
+        "someone who knows the work confirms. `python src/titles.py titles.csv` does the same for any list of titles.")
+    add("")
+    by = tm.groupby("country")
+    add(table(["Country", "Titles", "Named", "Same as chosen", "Close", "Guessed"],
+              [[C.SITES[c], len(g), int((g["status"] == "named").sum()), int((g["agreement"] == "same").sum()),
+                int(g["agreement"].isin(["same ISCO group", "nearby"]).sum()), int((g["status"] == "guess").sum())]
+               for c, g in ((c, by.get_group(c)) for c in C.COUNTRIES)], "lrrrrr"))
+    add("")
     cs = ("Customer Service", "junior")
-    best = max(((m.loc[a, b], a, b) for a in m.index for b in m.columns if a != b), key=lambda x: x[0])
+    best = max(((m.loc[a, b], a, b) for a in m.index for b in m.columns if a[0] != b[0]), key=lambda x: x[0])
     add(f"**How close the roles are.** The share of skills two roles have in common (optional skills count half) is "
-        f"low across functions: the highest between different roles is {pct(best[0], 0)}, "
-        f"{best[1][0].lower()} {best[1][1]} and {best[2][0].lower()} {best[2][1]}. A call centre agent shares "
+        f"low across functions: the highest between different departments is {pct(best[0], 1)}, "
+        f"{dept(best[1][0])} {best[1][1]} and {dept(best[2][0])} {best[2][1]}. A call centre agent shares "
         f"{pct(m.loc[cs, ('Sales', 'junior')], 1)} with a sales account manager "
         f"({', '.join(skills.shared_skills(cs, ('Sales', 'junior'), 4))}), "
         f"{pct(m.loc[cs, ('Operations', 'junior')], 0)} with a back office specialist. ESCO lists specific skills, "
@@ -149,19 +178,47 @@ def sezione_competenze(add, sk: dict) -> None:
     net = float(mv["net"].sum()) if len(mv) else 0.0
     add(f"**Moves the plan allows.** A person moves from a cell over demand to a cell hiring when the two roles share "
         f"at least {pct(C.MOVE_THRESHOLD, 0)} of their skills, in the same country and at the same level; retraining "
-        f"takes up to {num(C.MAX_RETRAIN_MONTHS)} months, less the closer the roles. Over three years that is about "
-        f"{num(total)} people, a net {money(net)} after retraining: the plan stops backfilling first, so few cells "
-        "are left over demand once the year's hires are netted against them. The answer depends on the threshold:")
+        f"takes up to {num(C.MAX_RETRAIN_MONTHS)} months, in proportion to the share of the new role's essential "
+        "skills the old one lacks. "
+        + (f"Over three years that is about {num(total)} people, a net {money(net)} after retraining: "
+           if total >= 0.5 else "At that line no route is open: no two roles in different departments share that "
+           "much. ")
+        + "The plan stops backfilling first, so few cells are left over demand once the year's hires are netted "
+        "against them. The answer depends on the threshold:")
     add("")
     add(table(["Skills shared at least", "People moved in three years", "Routes", "Net saving"],
               [[pct(r.threshold, 1), num(r.people), int(r.routes), money(r.net)] for r in sens.itertuples(index=False)],
               "lrrr"))
     add("")
+    if len(rs):
+        add(f"**What each move takes.** The routes open at {pct(min(skills.THRESHOLDS), 0)}, with the new role's "
+            "essential skills the old one does not list at all. This is the training plan a move needs, and what "
+            "the months of retraining are counted from:")
+        add("")
+        add(table(["From", "To", "Band", "Shared", "Essential skills to train", "Months", "For example"],
+                  [[r["from"], r["to"], r["band"], pct(r["similarity"], 1), f"{r['to_train']} of {r['essential']}",
+                    num(r["retrain_months"], 1), ", ".join(r["skills"].split("; ")[:3])]
+                   for r in rs.to_dict("records")], "lllrrrl"))
+        add("")
     add(f"*A call centre agent and a sales account manager share {pct(m.loc[cs, ('Sales', 'junior')], 1)}, just under "
         "the line: whether automation's freed first line becomes the sales team's junior hires is a decision about "
-        "training, and the table says what it is worth. Mobility here is a small lever because the plan already "
-        "avoids surplus; it grows with a plan that cuts demand faster than people leave.*")
+        "training, and the tables say what it takes and what it is worth. Mobility here is a small lever because "
+        "the plan already avoids surplus; it grows with a plan that cuts demand faster than people leave.*")
     add("")
+    if len(tp):
+        add("**Where else to look.** Where the plan hires most into the slowest markets (FY2027 hires times months "
+            "to fill a post), the ESCO occupations outside the organisation whose skills are closest to the role: "
+            "people to recruit beyond the usual title, or to retrain. They are named as ESCO names them in the "
+            "country's language, the words a job advert there would use.")
+        add("")
+        for (c, dep, b), g in tp.groupby(["country", "department", "band"], sort=False):
+            add(f"*{C.SITES[c]}, {dept(dep)} ({'L1-L3' if b == 'junior' else 'L4-L6'}): "
+                f"{num(g['hires'].iloc[0])} hires in FY2027, {num(g['months_to_fill'].iloc[0], 1)} months to fill a "
+                "post.*")
+            add("")
+            add(table(["Occupation", "In English", "Skills shared"],
+                      [[r["occupation"], r["english"], pct(r["similarity"], 0)] for r in g.to_dict("records")], "llr"))
+            add("")
 
 
 def sezione_motori(add, d: dict, ex: dict, n_checks: int) -> None:

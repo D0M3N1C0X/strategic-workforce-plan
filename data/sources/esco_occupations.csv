@@ -1,13 +1,13 @@
-department,band,uri,title,isco,read
-Customer Service,junior,http://data.europa.eu/esco/occupation/0ededdc2-050a-4ec3-8e70-6295105fcd19,call centre agent,5244.1,2026-11-30
-Customer Service,senior,http://data.europa.eu/esco/occupation/9d2aae3e-cbfe-409f-86cc-7cef9cd0435a,contact centre supervisor,3341.5,2026-11-30
-Operations,junior,http://data.europa.eu/esco/occupation/b2e81332-0972-4e0f-9a4d-1d15c9c9513b,back office specialist,4312.2,2026-11-30
-Operations,senior,http://data.europa.eu/esco/occupation/823db06f-25e1-4658-b063-d6ef956b41f5,logistics and distribution manager,1324.3,2026-11-30
-Tech,junior,http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7,ICT application developer,2514.2,2026-11-30
-Tech,senior,http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e,software architect,2512.2,2026-11-30
-Sales,junior,http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d,sales account manager,1420.3,2026-11-30
-Sales,senior,http://data.europa.eu/esco/occupation/a7594892-ff23-4e2a-aedf-2f967ebca15c,sales manager,1221.3.2.1,2026-11-30
-Finance,junior,http://data.europa.eu/esco/occupation/bfe142b9-a049-4d41-89c4-fd2f34ac56b6,accounting assistant,3313.1,2026-11-30
-Finance,senior,http://data.europa.eu/esco/occupation/30f3ea93-882a-4525-841c-1d5b4b64076f,financial manager,1211.1,2026-11-30
-HR,junior,http://data.europa.eu/esco/occupation/d3e32e5e-7f24-48e3-b939-e4f800eb62fb,human resources officer,2423.3,2026-11-30
-HR,senior,http://data.europa.eu/esco/occupation/f605bcd2-90b6-45a0-a558-d05016d68a77,human resources manager,1212.1,2026-11-30
+department,band,uri,title,isco,version,read
+Customer Service,junior,http://data.europa.eu/esco/occupation/0ededdc2-050a-4ec3-8e70-6295105fcd19,call centre agent,5244.1,v1.2.0,2026-12-08
+Customer Service,senior,http://data.europa.eu/esco/occupation/9d2aae3e-cbfe-409f-86cc-7cef9cd0435a,contact centre supervisor,3341.4,v1.2.0,2026-12-08
+Operations,junior,http://data.europa.eu/esco/occupation/b2e81332-0972-4e0f-9a4d-1d15c9c9513b,back office specialist,4312.2,v1.2.0,2026-12-08
+Operations,senior,http://data.europa.eu/esco/occupation/823db06f-25e1-4658-b063-d6ef956b41f5,logistics and distribution manager,1324.3,v1.2.0,2026-12-08
+Tech,junior,http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7,ICT application developer,2514.2,v1.2.0,2026-12-08
+Tech,senior,http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e,software architect,2512.3,v1.2.0,2026-12-08
+Sales,junior,http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d,sales account manager,1420.3,v1.2.0,2026-12-08
+Sales,senior,http://data.europa.eu/esco/occupation/a7594892-ff23-4e2a-aedf-2f967ebca15c,sales manager,1221.3.2.1,v1.2.0,2026-12-08
+Finance,junior,http://data.europa.eu/esco/occupation/bfe142b9-a049-4d41-89c4-fd2f34ac56b6,accounting assistant,3313.1,v1.2.0,2026-12-08
+Finance,senior,http://data.europa.eu/esco/occupation/30f3ea93-882a-4525-841c-1d5b4b64076f,financial manager,1211.1,v1.2.0,2026-12-08
+HR,junior,http://data.europa.eu/esco/occupation/d3e32e5e-7f24-48e3-b939-e4f800eb62fb,human resources officer,2423.3,v1.2.0,2026-12-08
+HR,senior,http://data.europa.eu/esco/occupation/f605bcd2-90b6-45a0-a558-d05016d68a77,human resources manager,1212.2,v1.2.0,2026-12-08

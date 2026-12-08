@@ -7,3 +7,5 @@ openpyxl==3.1.5
 lxml==6.1.3
 # Reconciliation, LibreOffice recalculation and byte-stable workbooks, shared by the portfolio
 excel-twin[formulas] @ git+https://github.com/D0M3N1C0X/excel-twin@v0.1.0
+# ESCO v1.2.0 and its multilingual occupation matcher, shared with job-search-agent (standard library only), pinned
+job-search-agent @ git+https://github.com/D0M3N1C0X/job-search-agent@41f80f90cd27738bf14da8bbe651ca82caa5bddc

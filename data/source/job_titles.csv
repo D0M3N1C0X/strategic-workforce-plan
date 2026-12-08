@@ -1,0 +1,49 @@
+country,department,band,title
+IT,Customer Service,junior,Operatore call center
+IT,Customer Service,senior,Supervisore contact center
+IT,Operations,junior,Impiegato back office
+IT,Operations,senior,Responsabile logistica
+IT,Tech,junior,Sviluppatore software
+IT,Tech,senior,Software architect
+IT,Sales,junior,Account manager
+IT,Sales,senior,Responsabile commerciale
+IT,Finance,junior,Impiegato amministrativo contabile
+IT,Finance,senior,Responsabile amministrazione e finanza
+IT,HR,junior,Addetto risorse umane
+IT,HR,senior,HR manager
+PL,Customer Service,junior,Konsultant ds. obsługi klienta
+PL,Customer Service,senior,Koordynator zespołu obsługi klienta
+PL,Operations,junior,Specjalista ds. back office
+PL,Operations,senior,Kierownik ds. logistyki
+PL,Tech,junior,Programista
+PL,Tech,senior,Architekt oprogramowania
+PL,Sales,junior,Opiekun klienta
+PL,Sales,senior,Kierownik sprzedaży
+PL,Finance,junior,Księgowa
+PL,Finance,senior,Dyrektor finansowy
+PL,HR,junior,Specjalista ds. kadr
+PL,HR,senior,Kierownik działu HR
+DE,Customer Service,junior,Kundenberater (m/w/d)
+DE,Customer Service,senior,Teamleiter Kundenservice
+DE,Operations,junior,Sachbearbeiter Backoffice
+DE,Operations,senior,Leiter Logistik
+DE,Tech,junior,Softwareentwickler
+DE,Tech,senior,Softwarearchitekt
+DE,Sales,junior,Key Account Manager
+DE,Sales,senior,Vertriebsleiter
+DE,Finance,junior,Buchhalter
+DE,Finance,senior,Leiter Finanzen
+DE,HR,junior,Personalreferent
+DE,HR,senior,Personalleiter
+ES,Customer Service,junior,Teleoperador
+ES,Customer Service,senior,Supervisor de call center
+ES,Operations,junior,Administrativo de back office
+ES,Operations,senior,Jefe de logística
+ES,Tech,junior,Desarrollador de software
+ES,Tech,senior,Arquitecto de software
+ES,Sales,junior,Ejecutivo de cuentas
+ES,Sales,senior,Director comercial
+ES,Finance,junior,Auxiliar contable
+ES,Finance,senior,Director financiero
+ES,HR,junior,Técnico de recursos humanos
+ES,HR,senior,Director de recursos humanos

@@ -1,0 +1,22 @@
+country,department,level,posts,posts_2029,below,ready_now,risk_now,extra_ready_needed
+DE,Customer Service,L6,5,5,13,2,0.0865,0.0
+DE,Finance,L6,1,1,3,0,0.3185,1.0
+DE,Operations,L6,5,5,14,1,0.294,1.0
+DE,Sales,L6,2,2,4,0,0.557,2.0
+DE,Tech,L6,3,4,4,0,1.0,4.0
+ES,Customer Service,L6,3,3,8,0,0.347,1.0
+ES,Finance,L6,1,1,3,0,0.293,1.0
+ES,Operations,L6,3,3,7,0,0.5395,2.0
+ES,Sales,L6,5,6,2,1,0.8965,
+ES,Tech,L6,1,1,6,1,0.0455,0.0
+IT,Customer Service,L6,9,9,19,4,0.2715,1.0
+IT,Finance,L6,4,4,6,0,0.6725,2.0
+IT,HR,L6,1,1,7,0,0.1285,0.0
+IT,Operations,L6,9,9,27,2,0.1665,0.0
+IT,Sales,L6,2,2,6,1,0.1565,0.0
+IT,Tech,L6,2,3,17,3,0.005,0.0
+PL,Customer Service,L6,7,7,26,2,0.1175,0.0
+PL,Finance,L6,1,1,12,0,0.26,1.0
+PL,Operations,L6,6,6,29,3,0.018,0.0
+PL,Sales,L6,4,5,3,1,0.8445,
+PL,Tech,L6,5,6,19,2,0.3485,1.0

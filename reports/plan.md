@@ -10,6 +10,7 @@
 - **The simplest rule forecasts best.** Tested on the second half of FY2026 with rates from the first half, one exit rate for everyone, raised for people in their first months, misses by 7.3% cell by cell; each cell's own rate misses by 12.7%. A year of history is too little to tell a cell's rate from its noise.
 - **The range holds for cells, not for the total.** 92% of cells with ten people or more fell inside their 80% range; the company total did not (3,122 against 3,137-3,188): more people left in January-June than the first half's rate implies, and a range built on one half-year cannot see that.
 - **To meet the plan the employer hires about 1,879 people in three years** (681 in FY2027, 80% range 644-719), more than the gap, because 22% of hires leave within their first year. Recruiting and contractor cover while vacancies are open cost €25.9M over the three years, with workforce-cost-model's cost per hire and time to hire.
+- **About 55% of management vacancies can be filled from inside, and the definition of ready decides it** (94% if a rating of 3 counts). Directors are the thin layer: 9 of 21 sites and departments have no L5 ready today (section 7).
 
 ## 1. Supply: who of today's staff is still here
 
@@ -233,6 +234,40 @@ Each of the plan's five settings moved alone to a plausible low and high, the ot
 | HR | 12 | €0.2M | +€0.2M | €0.0M |
 
 *Retention money belongs where the plan hires: in Tech a point is worth a net €0.4M over three years, in Customer Service it costs €0.2M. The figures count only recruiting and contractor cover, not the output lost while a new hire learns the job, so they are a floor for what retention is worth; and they assume staff over demand are carried, not redeployed (section 4 says how far mobility helps).*
+
+## 7. Leadership bench: can the organisation fill its own management posts?
+
+The engine above promotes people at each level's historical rate and buys the rest. A succession review asks it the other way round: when a management post (L4 to L6) falls vacant, is someone ready one level below, in the same site and department? *Ready* here means rated 4 or 5 and at least two years in the level; people rated 4 or 5 with less time become ready when they reach two years. Posts follow the plan's demand, people leave at its exit rate, and vacancies are filled from the top down, ready successors first, 2,000 times.
+
+| Level | Posts today | Ready now below | Ready within three years | Vacancies in three years | Filled from inside | Bought outside | From inside, if rated 3 counts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| L4 | 447 | 82 | 124 | 283 | 149 (53%) | 134 | 94% |
+| L5 | 247 | 55 | 80 | 133 | 76 (57%) | 57 | 95% |
+| L6 | 79 | 24 | 51 | 34 | 22 (63%) | 13 | 91% |
+
+**About 55% of the 450 management vacancies of the next three years can be filled from inside; 204 have to be bought.** The answer rests on the definition of ready more than on anything else in this plan: if a rating of 3 with two years in the level is enough, 94% are filled from inside. Which one the organisation uses is a decision to take before the plan, not a detail of it.
+
+**Directors are the thin layer.** Of the 21 sites and departments with director (L6) posts, 9 have no L5 ready today, and in 13 the chance of having to buy a director in three years is 20% or more:
+
+| Site and department | Director posts | L5s | Ready now | Chance of buying a director | Ready L5s to bring it under 20% |
+|---|---:|---:|---:|---:|---|
+| Munich, tech | 3 | 4 | 0 | 100% | 4 more |
+| Barcelona, sales | 5 | 2 | 1 | 90% | not reachable: 2 L5s for 6 director posts |
+| Kraków, sales | 4 | 3 | 1 | 84% | not reachable: 3 L5s for 5 director posts |
+| Milan, finance | 4 | 6 | 0 | 67% | 2 more |
+| Munich, sales | 2 | 4 | 0 | 56% | 2 more |
+| Barcelona, operations | 3 | 7 | 0 | 54% | 2 more |
+| Kraków, tech | 5 | 19 | 2 | 35% | 1 more |
+| Barcelona, customer service | 3 | 8 | 0 | 35% | 1 more |
+| Munich, finance | 1 | 3 | 0 | 32% | 1 more |
+| Munich, operations | 5 | 14 | 1 | 29% | 1 more |
+| Barcelona, finance | 1 | 3 | 0 | 29% | 1 more |
+| Milan, customer service | 9 | 19 | 4 | 27% | 1 more |
+| Kraków, finance | 1 | 12 | 0 | 26% | 1 more |
+
+*Developing 17 of today's L5s to ready-now across these units brings each under 20%; where the layer below is too thin for that, the director is bought or the successor comes from another site or department, which this review does not model. Each post filled from inside moves the vacancy a level down, where contractor cover costs less: €1.3M over three years at the plan's premium and time to hire, before what an insider's shorter learning curve is worth.*
+
+*Women's share (L4: 38% of posts, 44% of the ready successors; L5: 34% of posts, 35% of the ready successors; L6: 30% of posts, 46% of the ready successors). Filling from the bench would hold or raise women's share of management at every level; [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) shows where promotion decisions, not the bench, can still undo it. The readiness rule, the seed (2030) and every assumption are in `src/bench.py`; the figures by unit in [bench.csv](bench.csv) and [bench_targets.csv](bench_targets.csv).*
 
 ## Method and limits
 

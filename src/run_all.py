@@ -8,6 +8,7 @@ source file -> supply (backtest, projection) -> report.
 import json
 import time
 
+import bench
 import build_brief
 import build_report
 import build_workbook
@@ -49,7 +50,14 @@ def main() -> None:
     sv["tornado"].round(4).to_csv(C.REPORTS / "sensitivity.csv", index=False)
     sv["retention"].round(6).to_csv(C.REPORTS / "retention_value.csv", index=False)
     sv["by_department"].round(2).to_csv(C.REPORTS / "retention_by_department.csv", index=False)
-    build_report.write(b, p, d, sk, ex, len(wb.checks), sv)
+    br = bench.run(d, inp, ex)
+    bt = bench.bench_targets(d, inp, ex)
+    pd.concat([v["units"].assign(readiness=k) for k, v in br.items()]).round(4).to_csv(C.REPORTS / "bench.csv",
+                                                                                       index=False)
+    bt.round(4).to_csv(C.REPORTS / "bench_targets.csv", index=False)
+    bn = {"run": br, "targets": bt, "value": bench.value(br["strict"]["units"], inp),
+          "women": bench.women(br["strict"]["setup"])}
+    build_report.write(b, p, d, sk, ex, len(wb.checks), sv, bn)
     report_html.build()
     build_brief.build()
     print(f"workbook -> deliverables/strategic_workforce_plan.xlsx ({len(wb.checks)} checks); web/inputs.json; "

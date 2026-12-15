@@ -3,6 +3,7 @@ The plan as a report: reports/plan.md, rebuilt from the model on every run. Each
 the text cannot drift from the numbers.
 """
 
+import bench
 import config as C
 import demand
 import esco_data as E
@@ -316,13 +317,86 @@ def sezione_sensibilita(add, sv: dict) -> None:
     add("")
 
 
+def bench_facts(bn: dict) -> dict:
+    """The figures section 7, the in-brief bullet and the README quote."""
+    st, lo = bn["run"]["strict"]["units"], bn["run"]["loose"]["units"]
+    t = bn["targets"]
+    at_risk = t[t["risk_now"] >= bench.BENCH_RISK]
+    return {"st": st, "lo": lo, "share_strict": st["internal"].sum() / st["vacancies"].sum(),
+            "share_loose": lo["internal"].sum() / lo["vacancies"].sum(), "vacancies": st["vacancies"].sum(),
+            "external": st["external"].sum(), "units_l6": len(t), "at_risk": at_risk,
+            "no_ready": int((t["ready_now"] == 0).sum()),
+            "extra": int(at_risk["extra_ready_needed"].fillna(0).sum()),
+            "cannot": at_risk[at_risk["extra_ready_needed"].isna()]}
+
+
+def sezione_bench(add, bn: dict) -> None:
+    f = bench_facts(bn)
+    st, lo, w = f["st"], f["lo"], bn["women"]
+    by = st.groupby("level")[["posts_today", "ready_now", "ready_later", "vacancies", "internal", "external"]].sum()
+    lby = lo.groupby("level")[["vacancies", "internal"]].sum()
+    add("## 7. Leadership bench: can the organisation fill its own management posts?")
+    add("")
+    add("The engine above promotes people at each level's historical rate and buys the rest. A succession review asks "
+        "it the other way round: when a management post (L4 to L6) falls vacant, is someone ready one level below, in "
+        "the same site and department? *Ready* here means rated 4 or 5 and at least two years in the level; people "
+        "rated 4 or 5 with less time become ready when they reach two years. Posts follow the plan's demand, people "
+        f"leave at its exit rate, and vacancies are filled from the top down, ready successors first, "
+        f"{num(bench.BENCH_SIMS)} times.")
+    add("")
+    add(table(["Level", "Posts today", "Ready now below", "Ready within three years", "Vacancies in three years",
+               "Filled from inside", "Bought outside", "From inside, if rated 3 counts"],
+              [[L, num(v.posts_today), num(v.ready_now), num(v.ready_later), num(v.vacancies),
+                f"{num(v.internal)} ({pct(v.internal / v.vacancies, 0)})", num(v.external),
+                pct(lby.loc[L, "internal"] / lby.loc[L, "vacancies"], 0)] for L, v in by.iterrows()], "lrrrrrrr"))
+    add("")
+    add(f"**About {pct(f['share_strict'], 0)} of the {num(f['vacancies'])} management vacancies of the next three "
+        f"years can be filled from inside; {num(f['external'])} have to be bought.** The answer rests on the "
+        f"definition of ready more than on anything else in this plan: if a rating of 3 with two years in the level "
+        f"is enough, {pct(f['share_loose'], 0)} are filled from inside. Which one the organisation uses is a "
+        "decision to take before the plan, not a detail of it.")
+    add("")
+    add(f"**Directors are the thin layer.** Of the {f['units_l6']} sites and departments with director (L6) posts, "
+        f"{f['no_ready']} have no L5 ready today, and in {len(f['at_risk'])} the chance of having to buy a director "
+        f"in three years is {pct(bench.BENCH_RISK, 0)} or more:")
+    add("")
+    rows = []
+    for x in f["at_risk"].sort_values("risk_now", ascending=False).itertuples(index=False):
+        need = (f"{num(x.extra_ready_needed)} more" if x.extra_ready_needed == x.extra_ready_needed
+                else f"not reachable: {num(x.below)} L5s for {num(x.posts_2029)} director posts")
+        rows.append([f"{C.SITES[x.country]}, {dept(x.department)}", num(x.posts), num(x.below), num(x.ready_now),
+                     pct(x.risk_now, 0), need])
+    add(table(["Site and department", "Director posts", "L5s", "Ready now", "Chance of buying a director",
+               f"Ready L5s to bring it under {pct(bench.BENCH_RISK, 0)}"], rows, "lrrrrl"))
+    add("")
+    add(f"*Developing {num(f['extra'])} of today's L5s to ready-now across these units brings each under "
+        f"{pct(bench.BENCH_RISK, 0)}; where the layer below is too thin for that, the director is bought or the "
+        "successor comes from another site or department, which this review does not model. Each post filled "
+        f"from inside moves the vacancy a level down, where contractor cover costs less: {money(bn['value'])} over "
+        "three years at the plan's premium and time to hire, before what an insider's shorter learning curve is "
+        "worth.*")
+    add("")
+    women = listing(f"{L}: {pct(w[L][0], 0)} of posts, {pct(w[L][1], 0)} of the ready successors" for L in w)
+    add(f"*Women's share ({women}). Filling from the bench would hold or raise women's share of management at "
+        "every level; [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) shows where "
+        "promotion decisions, not the bench, can still undo it. The readiness rule, the seed "
+        f"({bench.BENCH_SEED}) and every assumption are in `src/bench.py`; the figures by unit in "
+        "[bench.csv](bench.csv) and [bench_targets.csv](bench_targets.csv).*")
+    add("")
+
+
+def listing(items) -> str:
+    items = list(items)
+    return items[0] if len(items) == 1 else "; ".join(items[:-1]) + "; " + items[-1]
+
+
 def wcm_months() -> int:
     import wcm
     return int(wcm.CONFIG.TIME_TO_HIRE)
 
 
 def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: dict | None = None,
-          n_checks: int = 0, sv: dict | None = None) -> None:
+          n_checks: int = 0, sv: dict | None = None, bn: dict | None = None) -> None:
     d = demand.plan() if d is None else d
     sk = skills.run(d) if sk is None else sk
     s = p["supply"]
@@ -359,6 +433,12 @@ def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: d
         f"{pct(1 - d['survival'][0], 0)} of hires leave within their first year. Recruiting and contractor cover "
         f"while vacancies are open cost {money((yrs['hiring_cost'] + yrs['contractor_cost']).sum())} over the three "
         "years, with workforce-cost-model's cost per hire and time to hire.")
+    if bn is not None:
+        bf = bench_facts(bn)
+        add(f"- **About {pct(bf['share_strict'], 0)} of management vacancies can be filled from inside, and the "
+            f"definition of ready decides it** ({pct(bf['share_loose'], 0)} if a rating of 3 counts). Directors are "
+            f"the thin layer: {bf['no_ready']} of {bf['units_l6']} sites and departments have no L5 ready today "
+            "(section 7).")
     add("")
     add("## 1. Supply: who of today's staff is still here")
     add("")
@@ -409,6 +489,8 @@ def write(b: dict, p: dict, d: dict | None = None, sk: dict | None = None, ex: d
         sezione_motori(add, d, ex, n_checks)
     if sv is not None:
         sezione_sensibilita(add, sv)
+    if bn is not None:
+        sezione_bench(add, bn)
     add("## Method and limits")
     add("")
     add("- **One year of history.** The file holds exits only for FY2026, and leavers before it are not in it at "

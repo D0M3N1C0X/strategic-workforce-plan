@@ -52,6 +52,12 @@ One of five projects on the same synthetic organisation: [read them as one story
   A point less attrition saves about 159 hires and €2.3M in recruiting and contractor cost, but 80% of that returns
   as staff kept where demand shrinks: net, it is worth €0.4M in Tech and costs money in Customer Service.
 
+- **About half of the management vacancies can be filled from inside, and the definition of ready decides it.** A
+  succession pass over the plan (ready = rated 4 or 5 with two years in the level, 2,000 draws): 55% of the next
+  three years' 450 management vacancies are filled by a ready successor in the same site and department; 94% if a
+  rating of 3 counts. Directors are the thin layer: 9 of 21 units have no L5 ready today, and developing 17 L5s
+  would bring the chance of buying a director under 20% everywhere the layer below allows.
+
 ## What you get
 
 | Deliverable | For | What is in it |

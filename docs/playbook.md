@@ -38,6 +38,7 @@ document nobody uses. The reasoning behind each method is in [methodology.md](me
 | "Is retirement a risk?" | Not in this plan: 5 people reach their statutory pension age within three years. The labour market is the risk. |
 | "Can we fill the gaps from inside?" | Barely: no moves at a 10% skills overlap, about 16 at 5%, each with the essential skills to train listed. Worth it where the roles are close; it is not how this plan closes its gap. |
 | "Where else can we recruit from?" | Report section 4 names, for the hardest cells to fill, the outside occupations whose skills are closest, in the country's language: live chat operators and customer service representatives for Munich's customer service. |
+| "Can we grow our own managers?" | About half of the next three years' management vacancies, on a strict reading of ready; nearly all if a rating of 3 counts. Agree the definition first. Directors are the thin layer: report section 7 lists the units where one is likely to be bought, and how many L5s to develop in each. |
 | "How sure are you?" | The supply rule won a backtest against six others; its range held for 92% of cells and missed the company total, because attrition rose within the year. That miss is in the report, not tuned away. |
 
 ## Pitfalls
@@ -54,7 +55,8 @@ document nobody uses. The reasoning behind each method is in [methodology.md](me
    own each one.
 7. **A plan reviewed once a year.** Score every forecast against what happened each quarter, and change the rule
    when it loses.
-8. **Personal data beyond need.** The model needs cells, dates and pension-relevant fields, not names or reasons
+8. **Succession by headcount.** Counting people one level below says nothing; count the ready ones, in the same site and department, against the vacancies the plan expects.
+9. **Personal data beyond need.** The model needs cells, dates and pension-relevant fields, not names or reasons
    in free text.
 
 ## Adapting it to your organisation

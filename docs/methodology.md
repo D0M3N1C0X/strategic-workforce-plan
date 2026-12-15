@@ -136,7 +136,35 @@ read by department equals a cut in that department alone (HR's demand, which fol
 second-order exception). *What it leaves out:* the output lost while a new hire learns the job, so the figures are a
 floor for what retention is worth; and it assumes staff over demand are carried, not redeployed.
 
-## 10. What changes on real data
+## 10. Leadership bench ([src/bench.py](../src/bench.py))
+
+**The question turned round.** The engine promotes at each level's historical rate and buys the rest; a succession
+review asks, for each management post (L4 to L6) that falls vacant, whether someone is ready one level below in the
+same site and department.
+
+**Ready.** Rated 4 or 5 and at least 24 months in the level; people rated 4 or 5 with fewer months become ready in
+the plan year they reach 24. A looser rule (rated 3 or more) runs alongside, because the answer rests on it. Someone
+promoted is not ready again within the three years.
+
+**The simulation.** Counts by site, department and level, in groups: people not ready, ready successors by the year
+they become ready, the year's promotions and the year's external hires. Each year, every group loses people at the
+plan's exit probability (one baseline times the tenure multiplier, averaged over the group's members; hires at the
+new joiner's rate). Posts at L4-L6 follow the engine's demand, rounded. Vacancies are filled from the top down, L6 from
+ready L5s, then L5, then L4, the longest-ready first; a promotion opens a post below, filled in the same pass. The
+rest is bought. 2,000 draws with seed 2030, separate from the plan's.
+
+**Bench targets.** For each unit with director posts, ready-now L5s are added one at a time, taken from today's L5s
+not yet ready, until the chance of buying a director falls under 20%; the search stops at six or at the L5s
+available, and says so.
+
+**Value.** A post filled from inside moves its vacancy one level down: the plan's contractor cover (time to hire ×
+premium × loaded cost) at the level less the same at the level below. Cost per hire is the same either way.
+
+*What it leaves out:* retirements (about four people in three years), successors from another site or department,
+promotions skipping a level, and a hire becoming ready within the horizon. Readiness is two fields of the HRIS, not a
+talent review; on real data the review's own ready-now list replaces the rule.
+
+## 11. What changes on real data
 
 | Here | In a real organisation |
 |---|---|
@@ -144,4 +172,5 @@ floor for what retention is worth; and it assumes staff over demand are carried,
 | Illustrative drivers after FY2027 | Collect them from the business with evidence and an owner ([worksheet](../templates/en/demand-driver-worksheet.md)) |
 | Staff over demand carried until they leave | Model redeployment, and in each country the rules and timing that apply to any reduction, with legal counsel |
 | Today's pay, no inflation | Add pay review assumptions from the budget; the cost per hire and contractor rates from procurement |
+| Readiness from rating and time in level | The talent review's ready-now and ready-later lists, by post, with the successors' own mobility |
 | One snapshot | Refresh quarterly ([review record](../templates/en/quarterly-plan-review.md)) and score each forecast against what happened |

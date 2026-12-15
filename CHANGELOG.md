@@ -6,6 +6,12 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Leadership bench** (`src/bench.py`, report section 7, methodology section 10): can the organisation fill its own
+  management posts? Vacancies at L4-L6 follow the plan's demand and exit rate and are filled from the top down by
+  ready successors in the same site and department, 2,000 draws with their own seed (2030), so no earlier figure
+  moves. 55% of the 450 management vacancies are filled from inside on a strict reading of ready, 94% on a loose one;
+  9 of 21 units with director posts have no L5 ready today; bench targets per unit (`bench_targets.csv`) and the
+  contractor cover saved (€1.3M). Playbook question and pitfall.
 - **What moves the plan** (`src/sensitivity.py`, report section 6): each of the five settings moved alone through
   the expected-value engine, sorted by its effect on the cost of closing the gap; the exit rate's range is the swing
   the backtest saw within one year. The value of one, two and three points less attrition, net of the staff over

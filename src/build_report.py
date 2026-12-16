@@ -117,7 +117,9 @@ def sezione_fonti(add, d: dict) -> None:
     pv = hm.pivot(index="department", columns="country", values="months").reindex(C.DEPARTMENTS)[C.COUNTRIES]
     add("**How tight each market is.** Eurostat's job vacancy rate (jvs_q_r21, NACE Rev. 2.1, the four quarters to "
         "September 2026) for the sector closest to each department's work, against the EU's rate for all "
-        "activities, scales workforce-cost-model's two-month time to hire:")
+        "activities, scales workforce-cost-model's two-month time to hire in proportion. Eurostat publishes vacancy "
+        "rates, not times to fill: the months below are this plan's assumption, set from national rates, not a "
+        "measurement:")
     add("")
     add(table(["Months to fill", *C.COUNTRIES],
               [[dep, *[num(pv.loc[dep, c], 1) for c in C.COUNTRIES]] for dep in C.DEPARTMENTS], "lrrrr"))

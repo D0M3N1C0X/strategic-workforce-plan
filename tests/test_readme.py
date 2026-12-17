@@ -75,7 +75,9 @@ def test_readme_esco_figures():
     p = pd.read_csv(C.REPORTS / "talent_pools.csv")
     top = p[(p["country"] == "DE") & (p["department"] == "Customer Service")].iloc[0]
     named = t[t["status"] == "named"]
-    expected = [f"{len(t)} local titles", f"{len(named)} named, {int((named['agreement'] == 'same').sum())} of them",
+    same = int((named["agreement"] == "same").sum())
+    expected = [f"{len(t)} local titles",
+                f"for {len(named)} of the {len(t)}, and for {same} it is the one chosen by hand",
                 f"lacks {cs['to_train']} of a sales account manager's {cs['essential']}",
                 f"*{top['occupation']}* ({top['english']}) shares {top['similarity']:.0%}"]
     assert [e for e in expected if e not in readme] == []

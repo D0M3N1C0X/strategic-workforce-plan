@@ -97,7 +97,7 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 *This workforce is young (median age 34): 5 people reach their pension age within the plan, and about 3.9 of them are expected to still be here to retire; 7 if every Spaniard aged 62 or more had a long career. In ten years it is 45, 21 of them Polish women, whose pension age is five years lower. Retirement is not this plan's risk; the labour market is.*
 
-**How tight each market is.** Eurostat's job vacancy rate (jvs_q_r21, NACE Rev. 2.1, the four quarters to September 2026) for the sector closest to each department's work, against the EU's rate for all activities, scales workforce-cost-model's two-month time to hire:
+**How tight each market is.** Eurostat's job vacancy rate (jvs_q_r21, NACE Rev. 2.1, the four quarters to September 2026) for the sector closest to each department's work, against the EU's rate for all activities, scales workforce-cost-model's two-month time to hire in proportion. Eurostat publishes vacancy rates, not times to fill: the months below are this plan's assumption, set from national rates, not a measurement:
 
 | Months to fill | IT | PL | DE | ES |
 |---|---:|---:|---:|---:|

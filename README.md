@@ -1,4 +1,4 @@
-<a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><picture><source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png"><img alt="Who stays, who to hire, what it costs: 2,418 of today's 3,443 still here in June 2029; 1,879 hires in three years, 61 of them the cost of uncertainty; 4.7 months to fill a customer service post in Munich." src="site-assets/cover-light.png" width="100%"></picture></a>
+<a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><picture><source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png"><img alt="Who stays, who to hire, what it costs: 2,418 of today's 3,443 still here in June 2029; 1,879 hires in three years, 61 of them the cost of uncertainty; an assumed 4.7 months to fill a customer service post in Munich." src="site-assets/cover-light.png" width="100%"></picture></a>
 
 # Strategic workforce plan
 
@@ -33,8 +33,9 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 
 - **Retirement is not the risk; the market is.** Pension ages read in the texts (INPS circular 28/2026, the Polish
   pension act, SGB VI, the Spanish LGSS) retire about 4 people in three years from a workforce with a median age of
-  34. Eurostat's job vacancy rates (jvs_q_r21, to September 2026) put Munich's customer service at 4.7 months to fill
-  a post, against one month in Spain.
+  34. The tight market is in Germany: 4.8% of posts in administrative and support activities stand vacant, against
+  2.0% across the EU (Eurostat jvs_q_r21, to September 2026). Eurostat publishes rates, not times to fill, so the plan
+  assumes time to hire grows in proportion: about 4.7 months for Munich's customer service against one month in Spain.
 
 - **Internal mobility is a small lever here, and the report says why.** Each role mapped to its ESCO v1.2.0
   occupation: roles in different departments share under a tenth of their skills word for word, and once the plan
@@ -42,8 +43,8 @@ Milan, Kraków, Munich and Barcelona: the same people as in
   essential skills to train (a call centre agent lacks 18 of a sales account manager's 22).
 - **Job titles in five languages become ESCO occupations.** The organisation's 48 local titles ("Kundenberater
   (m/w/d)", "Specjalista ds. kadr", "Teleoperador") go through
-  [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent)'s multilingual matcher: 36 named, 19 of them the
-  occupation chosen by hand. `python src/titles.py titles.csv` maps any HRIS list the same way, for a person to confirm.
+  [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent)'s multilingual matcher: it names an occupation
+  for 36 of the 48, and for 19 it is the one chosen by hand. `python src/titles.py titles.csv` maps any HRIS list the same way, for a person to confirm.
 - **Where else to recruit.** For the cells hardest to fill, the outside occupations closest by skills, in the
   country's language: for Munich's customer service, *Online-Kundenberater* (live chat operator) shares 44%.
 

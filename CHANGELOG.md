@@ -2,10 +2,12 @@
 
 What changes in each version. Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-21
 
 ### Added
 
+- **For contributors and first-time readers**: a status line in the README that says how far the project has been
+  tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
 - **Leadership bench** (`src/bench.py`, report section 7, methodology section 10): can the organisation fill its own
   management posts? Vacancies at L4-L6 follow the plan's demand and exit rate and are filled from the top down by
   ready successors in the same site and department, 2,000 draws with their own seed (2030), so no earlier figure
@@ -51,3 +53,5 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
   promotion, stay), rates from FY2026, tenure bands for new joiners, the rates' own uncertainty in the range.
 - **Backtest:** seven candidate rules estimated on July-December 2025 and scored on January-June 2026; the chosen
   rule is the one that wins (one exit rate with tenure); interval coverage checked on cells and on the total.
+
+[1.0.0]: https://github.com/D0M3N1C0X/strategic-workforce-plan/releases/tag/v1.0.0

@@ -1,4 +1,4 @@
-<a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><picture><source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png"><img alt="Who stays, who to hire, what it costs: 2,418 of today's 3,443 still here in June 2029; 1,879 hires in three years, 61 of them the cost of uncertainty; an assumed 4.7 months to fill a customer service post in Munich." src="site-assets/cover-light.png" width="100%"></picture></a>
+<a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><img src="site-assets/cover.svg" alt="Who stays, and who to hire. Without hiring, 3,443 people today become 2,418 in three years." width="100%"></a>
 
 # Strategic workforce plan
 

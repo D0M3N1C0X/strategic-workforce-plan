@@ -16,6 +16,10 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 
 <p align="center"><sub>Runs on <b>Velatura</b>, the fictional company this portfolio's HR projects share: 4,000 people in Milan, Kraków, Munich and Barcelona, one employee file, one org chart (<a href="https://github.com/D0M3N1C0X/hr-people-analytics/tree/main/data#org---the-organisation-the-portfolio-shares">the register</a>). <a href="https://d0m3n1c0x.github.io/cases/one-organisation.html">Read them as one story</a>.</sub></p>
 
+<!-- portfolio-status:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+> **Status: synthetic demo.** The forecasts are scored on months they never saw. The people are invented, and time to hire is an assumption, not a measurement. Last checked: 21 December 2026.
+<!-- portfolio-status:end -->
+
 ## What it finds so far
 
 - **Of today's 3,443 people, about 2,418 will still be here in June 2029** (80% range 2,354 to 2,484), before any

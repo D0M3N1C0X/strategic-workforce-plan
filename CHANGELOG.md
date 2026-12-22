@@ -6,6 +6,8 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **Broken links on the site**: the report linked `bench.csv` and `bench_targets.csv`, which was never published with it. `tools/check_site.py` now stops a
+  publication with a link that leads nowhere.
 - **For contributors and first-time readers**: a status line in the README that says how far the project has been
   tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
 - **Leadership bench** (`src/bench.py`, report section 7, methodology section 10): can the organisation fill its own

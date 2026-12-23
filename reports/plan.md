@@ -190,7 +190,7 @@ Each person sits in a cell (country, department, level). Each year they leave, a
 
 ## 5. Three engines, and what uncertainty costs
 
-The figures above come from 2,000 simulations. The [Excel model](../deliverables/strategic_workforce_plan.xlsx) and the [scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) follow expected numbers with the same rules, written once in Python (src/engine.py), once in formulas and once in JavaScript: the workbook is checked against Python on 750 values and recalculated by LibreOffice in CI, the tool on every value of six scenarios.
+The figures above come from 2,000 simulations. The [Excel model](../deliverables/strategic_workforce_plan.xlsx) and the [scenario page](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/velatura/) follow expected numbers with the same rules, written once in Python (src/engine.py), once in formulas and once in JavaScript: the workbook is checked against Python on 750 values and recalculated by LibreOffice in CI, the tool on every value of six scenarios.
 
 | Year to 30 June | Still here, simulated | Still here, expected | Hires, simulated | Hires, expected |
 |---|---:|---:|---:|---:|

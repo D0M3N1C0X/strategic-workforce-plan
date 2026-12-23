@@ -10,7 +10,7 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit).
 
 **[Read the report](https://d0m3n1c0x.github.io/strategic-workforce-plan/)** ·
-**[Try the scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)** ·
+**[Plan your own company](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)** ·
 **[One-page brief (PDF)](deliverables/brief.pdf)** ·
 [Excel model](deliverables/strategic_workforce_plan.xlsx)
 
@@ -63,12 +63,37 @@ Milan, Kraków, Munich and Barcelona: the same people as in
   rating of 3 counts. Directors are the thin layer: 9 of 21 units have no L5 ready today, and developing 17 L5s
   would bring the chance of buying a director under 20% everywhere the layer below allows.
 
+## Plan your own company
+
+The [workforce plan tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) does for any employer what this repository does for
+Velatura, in the browser, in English and Italian. Load a staff list (Excel or CSV, one row per person, leavers
+included) and go through seven steps:
+
+1. **Data.** The columns are matched, the file is checked, wrong rows are named by number. Only the department is
+   required; the page says what each missing column costs the plan.
+2. **People.** Turnover is worked out from the company's own leavers, newcomers apart, and tried on its own past: the
+   rates known six or twelve months ago against who really left since.
+3. **Needs.** How many people each department or site needs: a yearly change, a number, work and output, or a ratio to
+   the rest. New sites and teams can be added.
+4. **Moves.** Who could move to another site, another country or another job before anyone is hired, what it saves, and
+   the rule to check first in Italy, Poland, Germany and Spain.
+5. **Plan.** Who is still here (with an 80% range), hires, moves and costs for three to five years.
+6. **Scenarios**, up to four side by side.
+7. **Documents.** A Word note for the board, an Excel workbook, the list of hires for recruiting, and the plan's first
+   year as a file for the [People budget](https://d0m3n1c0x.github.io/workforce-cost-model/simulator/), which prices it
+   month by month. The two tools open each other's staff list.
+
+The staff list never leaves the browser: a security policy stops the page from sending anything elsewhere, and the
+working file is encrypted with the user's password. No account, no server. It has been tried on Velatura and on
+invented files, not yet on a real company's.
+
 ## What you get
 
 | Deliverable | For | What is in it |
 |---|---|---|
 | [Report](https://d0m3n1c0x.github.io/strategic-workforce-plan/) | HR and finance leads | Supply, demand, hires and cost, what official sources change, which gaps can be filled from inside, and how far each figure can be trusted. |
-| [Scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) | the planning meeting | Move exit rates, growth, automation, time to hire and contractor cost; the plan follows. English and Italian. |
+| [Workforce plan tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) | any employer with a staff list | Its own plan for three to five years: who stays, who can move, who to hire, what it costs. English and Italian. |
+| [Velatura's scenarios](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/velatura/) | the planning meeting | Move exit rates, growth, automation, time to hire and contractor cost; the report's plan follows. |
 | [`strategic_workforce_plan.xlsx`](deliverables/strategic_workforce_plan.xlsx) | whoever plans without code | The whole plan in live formulas, cell by cell, with yellow levers; opens in Excel, LibreOffice and Google Sheets. |
 | [One-page brief](deliverables/brief.pdf) | the budget meeting | Four decisions (hiring envelope, speed in tight markets, where retention pays, which assumption to challenge first), built from the same CSVs as the report. |
 
@@ -77,6 +102,7 @@ Milan, Kraków, Munich and Barcelona: the same people as in
 | You are | Start with | Then |
 |---|---|---|
 | HR director, CFO | [the brief](deliverables/brief.pdf) | Report sections 2 and 6: the hiring envelope and what moves it |
+| HR manager with a staff list | [the tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) | Its sample company in one click, then your own file |
 | HR business partner | [the playbook](docs/playbook.md) | The [templates](templates/): demand drivers, quarterly review, retention case, in English and Italian |
 | Workforce planner, people analytics | [the methodology](docs/methodology.md) | `src/supply.py` (backtest), `src/sensitivity.py`, the Excel model's reconciliation sheet |
 | HRIS | [the extract specification](templates/en/hris-extract-specification.md) | The fields the model reads, and the ones it does not want |
@@ -94,8 +120,15 @@ Milan, Kraków, Munich and Barcelona: the same people as in
   rates from Eurostat's API; skills from ESCO v1.2.0, the same copy job-search-agent uses, pinned to a commit and a
   checksum. Each file says where and when it was read.
 
+- **The tool is checked the same way.** Its rules are written in Python (`src/company_plan.py`), tested on cases worked
+  out by hand, and its JavaScript reproduces them on 7,644 values in 26 plans, 24 of them invented companies. A real
+  browser goes through every section in CI.
+
 ## Limits
 
+- **The tool is simpler than the report.** It has no promotions and two tenure bands, not three: on Velatura it finds
+  2,363 people still here in June 2029, against the report's 2,418
+  ([why](docs/methodology.md#11-the-company-tool-srccompany_planpy)). Its moves within a site do not look at skills.
 - **One year of history.** Exits are known for twelve months only; promotion dates are rebuilt from the months since
   the last one, so promotions are not validated by the backtest.
 - **Illustrative drivers.** Demand after FY2027, contractor premium and the skills threshold are settings a client

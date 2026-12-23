@@ -11,7 +11,7 @@ Say what you ran and what happened. It is maintained by one person: expect an an
 
 ## What it is built to withstand
 
-- **The browser tool keeps your file on your machine.** It runs in the page: a file you load is read in your browser and sent nowhere; the page fetches only its own files from the same site.
+- **The browser tool keeps your file on your machine.** It runs in the page: a file you load is read in your browser and sent nowhere; a content security policy limits the page to its own files from the same site. The working file is encrypted (AES-GCM) with a password only the user knows.
 - **The pipeline reads only its own files** and the official sources named in the docs, with the date they were read.
 - **Dependencies are pinned** and the outputs are rebuilt and compared in CI, so a changed package shows up as a
   changed file. CodeQL scans the code and the workflows on every change; Dependabot raises security fixes.

@@ -26,13 +26,20 @@ level). It needs one row per person employed at any point in the history window,
 | `promotion_dates` | 2024-07-01;2025-07-01 | Promotions; if unavailable, months since the last promotion |
 | `birth_year` | 1971 | Statutory pension age |
 | `sex` | F, as recorded for pension purposes | Needed only where the statutory pension age differs by sex (Poland); omit elsewhere |
+| `site` | Milan | Moves between sites; without it each country counts as one site |
 | `annual_base_pay_eur` | 41,500 | Cell average for cost; can be sent as cell averages instead |
-| `contract_type` | permanent / fixed-term | Fixed-term ends are planned, not predicted |
+| `contract_type`, `contract_end` | fixed-term, 2027-06-30 | Fixed-term ends are planned, not predicted |
 
 ## Not needed: do not send
 
 Names, addresses, national identifiers, free-text exit reasons, performance ratings, health or absence data. The plan
 works on cells; data minimisation is a GDPR principle (Art. 5(1)(c)), and a narrower extract is a faster approval.
+
+## Using the browser tool
+
+The [workforce plan tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) reads the same file; only `department` is
+required, and people who left stay in the file with their `exit_date`. Two years of leavers let it test its rates on
+twelve months instead of six.
 
 ## Checks on receipt
 

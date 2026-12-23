@@ -1,0 +1,291 @@
+{
+ "pension": [
+  {
+   "country": "IT",
+   "sex": "all",
+   "rule": "year",
+   "months": 804,
+   "from_year": 2026
+  },
+  {
+   "country": "IT",
+   "sex": "all",
+   "rule": "year",
+   "months": 805,
+   "from_year": 2027
+  },
+  {
+   "country": "IT",
+   "sex": "all",
+   "rule": "year",
+   "months": 807,
+   "from_year": 2028
+  },
+  {
+   "country": "PL",
+   "sex": "F",
+   "rule": "year",
+   "months": 720,
+   "from_year": 2017
+  },
+  {
+   "country": "PL",
+   "sex": "M",
+   "rule": "year",
+   "months": 780,
+   "from_year": 2017
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 794,
+   "birth_from": 1959,
+   "birth_to": 1959
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 796,
+   "birth_from": 1960,
+   "birth_to": 1960
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 798,
+   "birth_from": 1961,
+   "birth_to": 1961
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 800,
+   "birth_from": 1962,
+   "birth_to": 1962
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 802,
+   "birth_from": 1963,
+   "birth_to": 1963
+  },
+  {
+   "country": "DE",
+   "sex": "all",
+   "rule": "birth",
+   "months": 804,
+   "birth_from": 1964,
+   "birth_to": 2100
+  },
+  {
+   "country": "ES",
+   "sex": "all",
+   "rule": "year",
+   "months": 802,
+   "from_year": 2026
+  },
+  {
+   "country": "ES",
+   "sex": "all",
+   "rule": "year",
+   "months": 804,
+   "from_year": 2027
+  }
+ ],
+ "client": {
+  "turnover": 0.1,
+  "accept": 0.5,
+  "renew": 0.0,
+  "months": 2.0,
+  "cover": 0.0,
+  "raise": 0.0,
+  "move_cost": {
+   "site": 5000,
+   "abroad": 12000,
+   "retrain": 3000
+  }
+ },
+ "sample": {
+  "snapshot": "2026-06-30",
+  "months": {
+   "IT": 1.6,
+   "PL": 1.1,
+   "DE": 2.9,
+   "ES": 1.0
+  },
+  "demand": [
+   {
+    "site": "",
+    "department": "Customer Service",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     -0.03,
+     -0.015,
+     -0.013
+    ]
+   },
+   {
+    "site": "",
+    "department": "Operations",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.0,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "site": "",
+    "department": "Tech",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.1,
+     0.08,
+     0.08
+    ]
+   },
+   {
+    "site": "",
+    "department": "Sales",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.05,
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "site": "",
+    "department": "Finance",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.0,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "site": "",
+    "department": "HR",
+    "split": "",
+    "kind": "ratio",
+    "per": 11.2
+   }
+  ],
+  "hub": [
+   {
+    "site": "",
+    "department": "Customer Service",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     -0.03,
+     -0.015,
+     -0.013
+    ]
+   },
+   {
+    "site": "",
+    "department": "Operations",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.0,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "site": "",
+    "department": "Tech",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.1,
+     0.08,
+     0.08
+    ]
+   },
+   {
+    "site": "",
+    "department": "Sales",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.05,
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "site": "",
+    "department": "Finance",
+    "split": "",
+    "kind": "pct",
+    "values": [
+     0.0,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "site": "",
+    "department": "HR",
+    "split": "",
+    "kind": "ratio",
+    "per": 11.2
+   },
+   {
+    "site": "Munich",
+    "department": "Customer Service",
+    "split": "",
+    "kind": "heads",
+    "values": [
+     125,
+     52,
+     0
+    ]
+   },
+   {
+    "site": "Barcelona",
+    "department": "Customer Service",
+    "split": "",
+    "kind": "heads",
+    "values": [
+     224,
+     290,
+     337
+    ]
+   }
+  ],
+  "moves": [
+   {
+    "from": [
+     "DE",
+     "Munich",
+     "Customer Service",
+     ""
+    ],
+    "to": [
+     "ES",
+     "Barcelona",
+     "Customer Service",
+     ""
+    ],
+    "year": 1,
+    "people": 20
+   }
+  ]
+ }
+}

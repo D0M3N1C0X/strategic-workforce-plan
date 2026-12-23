@@ -50,7 +50,7 @@ def test_competing_risks():
 
 
 def test_published_inputs_and_vectors_match():
-    web = json.loads((C.ROOT / "web" / "inputs.json").read_text(encoding="utf-8"))
+    web = json.loads((C.ROOT / "web" / "velatura" / "inputs.json").read_text(encoding="utf-8"))
     vec = json.loads((C.ROOT / "tests" / "fixtures" / "js_vectors.json").read_text(encoding="utf-8"))
     base = next(c for c in vec["cases"] if c["name"] == "Base")
     assert base["years"] == engine.run(web)["years"]

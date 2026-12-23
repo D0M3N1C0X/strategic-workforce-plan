@@ -232,7 +232,7 @@ def sezione_motori(add, d: dict, ex: dict, n_checks: int) -> None:
     add("## 5. Three engines, and what uncertainty costs")
     add("")
     add("The figures above come from 2,000 simulations. The [Excel model](../deliverables/strategic_workforce_plan.xlsx) "
-        "and the [scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) follow expected numbers "
+        "and the [scenario page](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/velatura/) follow expected numbers "
         "with the same rules, written once in Python (src/engine.py), once in formulas and once in JavaScript: the "
         f"workbook is checked against Python on {n_checks:,} values and recalculated by LibreOffice in CI, the tool on "
         "every value of six scenarios.")

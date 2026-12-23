@@ -1,0 +1,11 @@
+{
+  "name": "Workforce plan",
+  "short_name": "Workforce plan",
+  "description": "From the staff list to a three-year plan: who leaves, who is needed, who can move and who to hire, without uploading the file.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f2b41b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

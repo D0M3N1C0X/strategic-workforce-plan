@@ -164,13 +164,47 @@ premium × loaded cost) at the level less the same at the level below. Cost per 
 promotions skipping a level, and a hire becoming ready within the horizon. Readiness is two fields of the HRIS, not a
 talent review; on real data the review's own ready-now list replaces the rule.
 
-## 11. What changes on real data
+## 11. The company tool ([src/company_plan.py](../src/company_plan.py))
+
+The [tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) plans any employer from its own staff list. It
+keeps what the report learned and drops what a stranger's file cannot support.
+
+| Choice | Why | Alternative rejected |
+|---|---|---|
+| **Two rates, first year and after** | The rule that won the backtest here (section 2), in the simplest form that keeps newcomers apart | A rate per department: section 2 shows a year cannot tell it from noise. It can still be typed in |
+| **Rates from the file, only with ten leavers or more** | Under ten, the page says so and uses a labelled example | A rate from three leavers, printed with a decimal |
+| **A test on the company's own past** | Rates from one stretch, leavers of the next, inside or outside the range; twelve months each if the file goes back two years, six if not | Asking for trust |
+| **Contract ends, known exits and pension ages on their day** | They are dates, not probabilities; they are left out of the turnover rate | One rate for every exit |
+| **Moves before hires, never dismissals** | People over the need are shown until turnover absorbs them; reducing staff is a decision with its own law | A plan that cuts by itself |
+| **Only moves that last** | A move is proposed if the first unit stays over its need and the second under it in every later year | Moving people twice |
+
+**The range** adds the chance in each person's fate and the uncertainty of a rate estimated from n leavers (1/n in
+relative terms), at 80%. Like the report's, it does not cover a change of climate.
+
+**Why its Velatura figure is not the report's.** The tool finds 2,363 of 3,443 still here in June 2029; the report
+2,418. The report uses three tenure bands and lets promotions compete with exits, cell by cell; the tool uses two bands
+and no promotions. Hires differ for the same reason and because the report solves them in each simulation
+(section 4): the tool's 1,776 are hires at average supply.
+
+**Moves.** Three kinds, in this order: another site with the same job, another job in the same site, another country
+with the same job. The share of people who accept is an assumption the user sets (50% to start). The page quotes the
+main rule on transfers in each country, read on 23 December 2026: Civil Code art. 2103 (Italy), Labour Code art. 42
+(Poland), Works Constitution Act § 99 (Germany), Workers' Statute art. 40 (Spain).
+
+**One set of rules with the People budget.** Reading a file, pricing a person and encrypting a file are
+[workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model)'s own JavaScript, copied unchanged at a pinned
+commit and checksum (`web/budget/`): the two tools cannot disagree on what a person costs.
+
+**Checked** by `tests/test_company_plan.py` (cases worked out by hand; nobody disappears or is counted twice),
+`tests/js/check_plan.mjs` (the JavaScript against Python in 26 plans) and `tests/e2e/` (a real browser).
+
+## 12. What changes on real data
 
 | Here | In a real organisation |
 |---|---|
 | One year of exits, promotion dates rebuilt | Ask for three years of exits and real promotion events; re-run the backtest on several half-years, not one |
 | Illustrative drivers after FY2027 | Collect them from the business with evidence and an owner ([worksheet](../templates/en/demand-driver-worksheet.md)) |
-| Staff over demand carried until they leave | Model redeployment, and in each country the rules and timing that apply to any reduction, with legal counsel |
+| Staff over demand carried until they leave | Try moves between sites and jobs in the [tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/), and check in each country the rules and timing that apply to any reduction, with legal counsel |
 | Today's pay, no inflation | Add pay review assumptions from the budget; the cost per hire and contractor rates from procurement |
 | Readiness from rating and time in level | The talent review's ready-now and ready-later lists, by post, with the successors' own mobility |
 | One snapshot | Refresh quarterly ([review record](../templates/en/quarterly-plan-review.md)) and score each forecast against what happened |

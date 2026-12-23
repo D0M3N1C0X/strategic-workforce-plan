@@ -26,14 +26,21 @@ livello). Servono una riga per ogni persona in forza in qualsiasi momento della 
 | `promotion_dates` | 2024-07-01;2025-07-01 | Promozioni; in mancanza, mesi dall'ultima promozione |
 | `birth_year` | 1971 | Età pensionabile di legge |
 | `sex` | F, come registrato ai fini pensionistici | Solo dove l'età pensionabile dipende dal sesso (Polonia); altrimenti omettere |
+| `site` | Milano | Spostamenti tra sedi; senza, ogni paese conta come una sede sola |
 | `annual_base_pay_eur` | 41.500 | Media di cella per il costo; si può inviare già aggregata per cella |
-| `contract_type` | indeterminato / determinato | Le scadenze dei contratti a termine si pianificano, non si stimano |
+| `contract_type`, `contract_end` | determinato, 2027-06-30 | Le scadenze dei contratti a termine si pianificano, non si stimano |
 
 ## Non necessari: non inviare
 
 Nomi, indirizzi, codici fiscali, motivazioni di uscita in testo libero, valutazioni della performance, dati sanitari
 o di assenza. Il piano lavora per celle; la minimizzazione dei dati è un principio del GDPR (art. 5, par. 1, lett. c),
 e un'estrazione più ristretta si approva prima.
+
+## Con lo strumento nel browser
+
+Lo [strumento per il piano](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/?lang=it) legge lo stesso file; è
+obbligatorio solo `department`, e chi è uscito resta nel file con la sua `exit_date`. Con due anni di uscite la prova sul
+passato si fa su dodici mesi invece che su sei.
 
 ## Controlli alla ricezione
 

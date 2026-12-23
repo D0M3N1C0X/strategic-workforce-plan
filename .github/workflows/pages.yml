@@ -1,4 +1,4 @@
-# Publishes the report, the Excel model and the scenario tool to GitHub Pages.
+# Publishes the report, the Excel model and the workforce plan tool to GitHub Pages.
 name: site
 
 on:

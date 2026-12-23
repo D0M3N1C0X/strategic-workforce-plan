@@ -13,7 +13,7 @@ document nobody uses. The reasoning behind each method is in [methodology.md](me
 | 8 weeks before | Re-run the backtest on the latest half-year; keep or change the supply rule | People analytics | The rule, its error, its interval's coverage |
 | 6 weeks before | [Demand drivers](../templates/en/demand-driver-worksheet.md) from each business head, with evidence | Finance + business heads | Volume, productivity and automation by department, each with an owner |
 | 4 weeks before | Run the plan; read section 6 first: which assumption moves it most | People analytics | Plan, ranges, the order in which to challenge assumptions |
-| Budget meeting | Hires, cost, where retention pays; the scenario tool on screen | HR director + CFO | Approved hiring envelope by department; a retention budget aimed where it pays |
+| Budget meeting | Hires, cost, where retention pays; [Velatura's scenarios](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/velatura/) or your own plan on screen | HR director + CFO | Approved hiring envelope by department; a retention budget aimed where it pays |
 | Every quarter | [Plan review](../templates/en/quarterly-plan-review.md): actual against forecast, levers re-estimated | HRBPs + people analytics | A record of what was right, what moved, what changes |
 
 ## Reading the results
@@ -61,10 +61,13 @@ document nobody uses. The reasoning behind each method is in [methodology.md](me
 
 ## Adapting it to your organisation
 
-- **Your own staff file.** Replace the source in `src/supply.py` (the checksum stops a silent change), keeping the
+- **Start here, without code.** The [workforce plan tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/) reads your staff list in the browser and
+  gives turnover, needs, moves between sites, hires and costs. Its last section passes the first year to the People
+  budget.
+- **The full model on your own staff file.** Replace the source in `src/supply.py` (the checksum stops a silent change), keeping the
   fields the [extract specification](../templates/en/hris-extract-specification.md) lists.
 - **Your drivers.** `VOLUME`, `PRODUCTIVITY`, `AUTOMATION` and `CONTRACTOR_PREMIUM` in `src/config.py`; the ranges
   for the sensitivity table in `src/sensitivity.py`.
-- **Without code.** The [Excel model](../deliverables/strategic_workforce_plan.xlsx) has the whole plan in live
-  formulas with yellow levers; the [scenario tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)
-  runs in the browser.
+- **The report's model without code.** The [Excel model](../deliverables/strategic_workforce_plan.xlsx) has the whole plan in live
+  formulas with yellow levers; [its scenarios](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/velatura/)
+  run in the browser.

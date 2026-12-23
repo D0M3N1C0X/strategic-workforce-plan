@@ -2,6 +2,12 @@
 
 What changes in each version. Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Removed
+
+- `web/design/table.js`, which the browser tool never loaded.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

@@ -1,0 +1,407 @@
+{
+ "rules": {
+  "2026": {
+   "DE_ACCIDENT": 0.0108,
+   "DE_CAP_HEALTH": 69750,
+   "DE_CAP_PENSION": 101400,
+   "DE_CARE": 0.018,
+   "DE_HEALTH": 0.073,
+   "DE_HEALTH_EXTRA": 0.0145,
+   "DE_INSOLVENCY": 0.0015,
+   "DE_PENSION": 0.093,
+   "DE_U2": 0.0044,
+   "DE_UNEMPLOYMENT": 0.013,
+   "ES_ACCIDENT": 0.015,
+   "ES_CAP": 61214.399999999994,
+   "ES_COMMON": 0.236,
+   "ES_FOGASA": 0.002,
+   "ES_MEI": 0.0075,
+   "ES_SOLIDARITY": [
+    [
+     61214.399999999994,
+     0.0096
+    ],
+    [
+     67335.84,
+     0.0104
+    ],
+    [
+     91821.6,
+     0.0122
+    ]
+   ],
+   "ES_TRAINING": 0.006,
+   "ES_UNEMPLOYMENT": 0.055,
+   "EUR_PLN": 4.2568,
+   "IT_IVS": 0.2381,
+   "IT_OTHER": 0.06,
+   "PL_ACCIDENT": 0.0167,
+   "PL_CAP_PLN": 282600,
+   "PL_DISABILITY": 0.065,
+   "PL_FGSP": 0.001,
+   "PL_LABOUR_FUND": 0.0245,
+   "PL_PENSION": 0.0976,
+   "PL_PPK": 0.015,
+   "PPK_PARTICIPATION": 0.5,
+   "TFR_DIVISOR": 13.5
+  },
+  "2027": {
+   "DE_ACCIDENT": 0.0108,
+   "DE_CAP_HEALTH": 76500,
+   "DE_CAP_PENSION": 106200,
+   "DE_CARE": 0.018,
+   "DE_HEALTH": 0.073,
+   "DE_HEALTH_EXTRA": 0.0145,
+   "DE_INSOLVENCY": 0.0015,
+   "DE_PENSION": 0.093,
+   "DE_U2": 0.0044,
+   "DE_UNEMPLOYMENT": 0.013,
+   "ES_ACCIDENT": 0.015,
+   "ES_CAP": 64094.399999999994,
+   "ES_COMMON": 0.236,
+   "ES_FOGASA": 0.002,
+   "ES_MEI": 0.0083,
+   "ES_SOLIDARITY": [
+    [
+     64094.399999999994,
+     0.0115
+    ],
+    [
+     70503.84,
+     0.0125
+    ],
+    [
+     96141.6,
+     0.0146
+    ]
+   ],
+   "ES_TRAINING": 0.006,
+   "ES_UNEMPLOYMENT": 0.055,
+   "EUR_PLN": 4.2568,
+   "IT_IVS": 0.2381,
+   "IT_OTHER": 0.06,
+   "PL_ACCIDENT": 0.0167,
+   "PL_CAP_PLN": 300990,
+   "PL_DISABILITY": 0.065,
+   "PL_FGSP": 0.001,
+   "PL_LABOUR_FUND": 0.0245,
+   "PL_PENSION": 0.0976,
+   "PL_PPK": 0.015,
+   "PPK_PARTICIPATION": 0.5,
+   "TFR_DIVISOR": 13.5
+  }
+ },
+ "it_cap": 122295,
+ "own_rates": {
+  "IT": [
+   "IT_IVS",
+   "IT_OTHER"
+  ],
+  "PL": [
+   "PL_ACCIDENT",
+   "PPK_PARTICIPATION"
+  ],
+  "DE": [
+   "DE_HEALTH_EXTRA",
+   "DE_U2",
+   "DE_ACCIDENT"
+  ],
+  "ES": [
+   "ES_UNEMPLOYMENT",
+   "ES_ACCIDENT"
+  ]
+ },
+ "client": {
+  "turnover": 0.0,
+  "replace": 1.0,
+  "lag": 2,
+  "cost_per_hire": {
+   "IT": 4000,
+   "PL": 2500,
+   "DE": 5000,
+   "ES": 3000
+  }
+ },
+ "sample": {
+  "start": [
+   2026,
+   7
+  ],
+  "plan": {
+   "raises": [
+    {
+     "on": true,
+     "country": "IT",
+     "department": "",
+     "level": "",
+     "kind": "pct",
+     "value": 0.025,
+     "month": 7
+    },
+    {
+     "on": true,
+     "country": "PL",
+     "department": "",
+     "level": "",
+     "kind": "pct",
+     "value": 0.05,
+     "month": 7
+    },
+    {
+     "on": true,
+     "country": "DE",
+     "department": "",
+     "level": "",
+     "kind": "pct",
+     "value": 0.03,
+     "month": 7
+    },
+    {
+     "on": true,
+     "country": "ES",
+     "department": "",
+     "level": "",
+     "kind": "pct",
+     "value": 0.03,
+     "month": 7
+    }
+   ],
+   "hires": [
+    {
+     "on": true,
+     "country": "DE",
+     "department": "Customer Service",
+     "role": "",
+     "count": 4,
+     "fte": 1.0,
+     "base": 52800,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "DE",
+     "department": "Sales",
+     "role": "",
+     "count": 3,
+     "fte": 1.0,
+     "base": 57200,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "DE",
+     "department": "Tech",
+     "role": "",
+     "count": 5,
+     "fte": 1.0,
+     "base": 74700,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "ES",
+     "department": "Customer Service",
+     "role": "",
+     "count": 3,
+     "fte": 1.0,
+     "base": 34300,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "ES",
+     "department": "Sales",
+     "role": "",
+     "count": 2,
+     "fte": 1.0,
+     "base": 42500,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "ES",
+     "department": "Tech",
+     "role": "",
+     "count": 4,
+     "fte": 1.0,
+     "base": 48100,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "IT",
+     "department": "Customer Service",
+     "role": "",
+     "count": 6,
+     "fte": 1.0,
+     "base": 36300,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "IT",
+     "department": "Sales",
+     "role": "",
+     "count": 4,
+     "fte": 1.0,
+     "base": 40800,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "IT",
+     "department": "Tech",
+     "role": "",
+     "count": 9,
+     "fte": 1.0,
+     "base": 50600,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "PL",
+     "department": "Customer Service",
+     "role": "",
+     "count": 6,
+     "fte": 1.0,
+     "base": 29600,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "PL",
+     "department": "Sales",
+     "role": "",
+     "count": 4,
+     "fte": 1.0,
+     "base": 32000,
+     "bonus": 0,
+     "month": 3
+    },
+    {
+     "on": true,
+     "country": "PL",
+     "department": "Tech",
+     "role": "",
+     "count": 10,
+     "fte": 1.0,
+     "base": 42000,
+     "bonus": 0,
+     "month": 3
+    }
+   ],
+   "changes": {},
+   "freeze": 0,
+   "turnover": {
+    "rate": 0.166,
+    "rates": {
+     "Customer Service": 0.216,
+     "Finance": 0.164,
+     "HR": 0.138,
+     "Operations": 0.137,
+     "Sales": 0.158,
+     "Tech": 0.14
+    },
+    "replace": 0.9,
+    "lag": 2
+   }
+  },
+  "freeze": 5,
+  "actuals": {
+   "Customer Service": [
+    4093658.42,
+    4089951.61,
+    4086562.34,
+    4082609.01,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "Operations": [
+    3735313.36,
+    3730834.55,
+    3726355.74,
+    3721876.94,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "Tech": [
+    3118941.82,
+    3120789.39,
+    3122636.96,
+    3124484.53,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "Sales": [
+    1972571.67,
+    1974489.68,
+    1976407.66,
+    1978325.67,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "Finance": [
+    1687296.9,
+    1684832.73,
+    1682368.55,
+    1679904.38,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "HR": [
+    1236649.76,
+    1235438.27,
+    1234226.78,
+    1233015.3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

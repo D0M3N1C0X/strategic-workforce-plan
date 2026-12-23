@@ -22,7 +22,9 @@ pip install -r requirements-dev.txt
 python src/run_all.py           # rebuild every output from the source files
 python src/deterministic.py --check deliverables/strategic_workforce_plan.xlsx
 pytest -q                       # the test suite
-node tests/js/check_engine.mjs
+node tests/js/check_engine.mjs  # the report's scenarios
+node tests/js/check_plan.mjs    # the workforce plan tool
+npm ci && npx playwright install chromium && npm run test:e2e
 ruff check .                    # style
 ```
 

@@ -2,75 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workforce plan scenarios</title>
-<meta name="description" content="A three-year workforce plan for a four-country employer: who stays, who must be hired and what it costs, under your own scenarios.">
+<title>Workforce plan</title>
+<meta name="description" content="A workforce plan from a company's own staff list, in the browser: who leaves in three to five years, how many people are needed, who can move to another site and who to hire. The file never leaves the computer.">
+<meta name="theme-color" content="#F2B41B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="design/strumenti.css">
-<style>
-  :root { --c-sup: #0066cc; --c-dem: #c93400; --c-head: #248a3d; }
-  @media (prefers-color-scheme: dark) { :root { --c-sup: #4da3ff; --c-dem: #ff9f0a; --c-head: #30d158; } }
-  .preset { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .preset button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); }
-  .leve { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 24px; }
-  .leva label { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-  .leva output { font-variant-numeric: tabular-nums; color: var(--accent); }
-  .leva small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .leva input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); }
-  .frase { font: 500 20px/1.45 var(--font-display); margin: 0 0 18px; max-width: 46em; }
-  .chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; font-family: var(--font); }
-  .chart text { fill: var(--ink-2); font-size: 12px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--ink-2); margin: 4px 0 8px; }
-  .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
-  .note { color: var(--muted); font-size: 13px; }
-  .tot td { font-weight: 700; border-top: 1px solid var(--line); }
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="s-page">
-  <div class="s-top">
-    <a class="s-brand" href="../" data-i18n="brand">Strategic workforce plan</a>
-    <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23h6l7-14h9M11 23h16"/><circle cx="5" cy="23" r="3.2"/><circle cx="27" cy="9" r="3.2"/><circle cx="27" cy="23" r="3.2"/></svg><span data-i18n="brand">Workforce plan</span></a>
+    <input id="company" autocomplete="off" maxlength="80" data-i18n-attr="aria-label:company;placeholder:companyPh" aria-label="Company name">
+    <div class="bar-act">
+      <span class="saved" id="save-state" role="status"></span>
+      <button type="button" class="s-btn is-small" id="open" disabled data-wait data-i18n="open">Open</button>
+      <button type="button" class="s-btn is-small" id="save" disabled data-i18n="save">Save</button>
+      <input type="file" id="file-work" accept=".plan,.budget,application/json" hidden>
+      <button type="button" class="s-btn is-small is-quiet" id="clear" disabled data-i18n="clear">Clear everything</button>
+      <div class="s-lang" data-lang-switch role="group" data-i18n-attr="aria-label:language" aria-label="Language">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+      </div>
     </div>
   </div>
-  <header class="s-hero">
-    <p class="s-eyebrow" data-i18n="eyebrow">Workforce planning · FY2027-FY2029</p>
-    <h1 data-i18n="title">Who stays, who to hire, what it costs</h1>
-    <p data-i18n="lead">A four-country employer of 3,443 people over three years. Move the levers and the plan follows: today's staff still here, the headcount the business needs, the hires that close the gap and their cost.</p>
-  </header>
-
-  <section class="s-card" aria-labelledby="h-leve">
-    <h2 id="h-leve"><span class="s-step">1</span><span data-i18n="leversTitle">Your scenario</span></h2>
-    <div class="preset" id="preset" role="group" aria-label="Scenarios"></div>
-    <div class="leve">
-      <div class="leva"><label for="exit_x"><span data-i18n="exit">Exit rates</span><output id="o-exit_x"></output></label>
-        <input id="exit_x" type="range" min="0.6" max="1.6" step="0.05"><small data-i18n="exitHint">Times FY2026's rate, the same for everyone; new joiners leave more.</small></div>
-      <div class="leva"><label for="growth_x"><span data-i18n="growth">Business growth after FY2027</span><output id="o-growth_x"></output></label>
-        <input id="growth_x" type="range" min="0" max="2.5" step="0.1"><small data-i18n="growthHint">Times the drivers' volume growth: Tech +8% a year, Sales +4%, Customer Service +3%.</small></div>
-      <div class="leva"><label for="automation"><span data-i18n="automation">Customer Service automation</span><output id="o-automation"></output></label>
-        <input id="automation" type="range" min="0" max="0.2" step="0.01"><small data-i18n="automationHint">Work taken off the first two levels each year.</small></div>
-      <div class="leva"><label for="hire_months_x"><span data-i18n="months">Time to hire</span><output id="o-hire_months_x"></output></label>
-        <input id="hire_months_x" type="range" min="0.5" max="2" step="0.1"><small data-i18n="monthsHint">Times the months each market takes, an assumption scaled from Eurostat vacancy rates: 4.7 months in Munich's customer service, 1 in Spain.</small></div>
-      <div class="leva"><label for="premium"><span data-i18n="premium">Contractor cost</span><output id="o-premium"></output></label>
-        <input id="premium" type="range" min="1" max="2" step="0.05"><small data-i18n="premiumHint">Times the loaded cost, while a vacancy is open.</small></div>
+</header>
+<nav class="line" data-i18n-attr="aria-label:nav" aria-label="Sections"><ol id="line">
+  <li><button type="button" data-v="data" aria-current="page"><i aria-hidden="true"></i><span data-i18n="vData">Data</span></button></li>
+  <li><button type="button" data-v="people" disabled><i aria-hidden="true"></i><span data-i18n="vPeople">People</span></button></li>
+  <li><button type="button" data-v="needs" disabled><i aria-hidden="true"></i><span data-i18n="vNeeds">Needs</span></button></li>
+  <li><button type="button" data-v="moves" disabled><i aria-hidden="true"></i><span data-i18n="vMoves">Moves</span></button></li>
+  <li><button type="button" data-v="plan" disabled><i aria-hidden="true"></i><span data-i18n="vPlan">Plan</span></button></li>
+  <li><button type="button" data-v="scenarios" disabled><i aria-hidden="true"></i><span data-i18n="vScenarios">Scenarios</span></button></li>
+  <li><button type="button" data-v="documents" disabled><i aria-hidden="true"></i><span data-i18n="vDocuments">Documents</span></button></li>
+</ol></nav>
+<main class="s-page" id="main">
+  <div class="s-msg is-error" id="error" role="alert"></div>
+  <div class="use" id="use" hidden><label for="use-scenario" data-i18n="scenario">Scenario</label><select id="use-scenario" class="s-select"></select><span id="use-total" role="status"></span></div>
+  <section data-view="data" id="view-data">
+    <div class="s-hero">
+      <p class="s-eyebrow" data-i18n="eyebrow">Workforce plan · three to five years</p>
+      <h1 data-i18n="title">Who stays, who can move, who to hire</h1>
+      <p data-i18n="lead"></p>
     </div>
+    <div class="s-privacy" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <div><span data-i18n="privacy"></span><details><summary data-i18n="privacyMore">How it works</summary><p data-i18n="privacyDetail"></p></details></div>
+    </div>
+    <div class="s-card">
+      <h2><span class="s-step">1</span><span data-i18n="s1">The staff list</span></h2>
+      <p class="s-sub" data-i18n="s1sub"></p>
+      <label class="s-drop" id="drop-staff"><input type="file" id="file-staff" disabled data-wait accept=".xlsx,.csv,text/csv"><strong data-i18n="drop">Staff list</strong><span data-i18n="dropSub"></span><span class="file" id="staff-name"></span></label>
+      <div class="s-actions"><button type="button" class="s-btn" id="sample" disabled data-wait data-i18n="sampleBtn">Try it with the sample company</button>
+        <span class="s-why"><span data-i18n="templates">Template:</span> <a href="template_staff.csv" download data-i18n="tStaff">staff list</a></span></div>
+      <p class="warn" id="sample-note" hidden data-i18n="sampleOn"></p>
+    </div>
+    <div id="data-steps"></div>
   </section>
-
-  <section class="s-card" aria-labelledby="h-ris" aria-live="polite">
-    <h2 id="h-ris"><span class="s-step">2</span><span data-i18n="resultTitle">The plan</span></h2>
-    <p class="frase" id="frase"></p>
-    <div class="s-kpis" id="kpis"></div>
-    <div class="legend"><span><i style="background:var(--c-dem)"></i><span data-i18n="lDemand">Demand</span></span>
-      <span><i style="background:var(--c-head)"></i><span data-i18n="lHead">Headcount after hiring</span></span>
-      <span><i style="background:var(--c-sup)"></i><span data-i18n="lSupply">Today's staff still here</span></span></div>
-    <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-labelledby="chart-t"><title id="chart-t">Demand, headcount and supply by year</title></svg>
-    <div class="s-table-wrap"><table class="s-table" id="tab-anni"></table></div>
-    <h3 data-i18n="byDept">Hires in three years, by department</h3>
-    <div class="s-table-wrap"><table class="s-table" id="tab-dip"></table></div>
-    <p class="note" data-i18n="note">Expected values, the same arithmetic as the Excel model and the Python engine, checked against both. The report's simulations add the variation: about 60 more hires in FY2027, because a team with people to spare cannot lend them to one that is short.</p>
-  </section>
-  <p class="note"><a href="../" data-i18n="report">Report</a> · <a href="https://github.com/D0M3N1C0X/strategic-workforce-plan" data-i18n="code">Code</a> · <span data-i18n="synthetic">Synthetic data. Not advice.</span></p>
-</div>
+  <section data-view="people" id="view-people" hidden></section>
+  <section data-view="needs" id="view-needs" hidden></section>
+  <section data-view="moves" id="view-moves" hidden></section>
+  <section data-view="plan" id="view-plan" hidden></section>
+  <section data-view="scenarios" id="view-scenarios" hidden></section>
+  <section data-view="documents" id="view-documents" hidden></section>
+  <footer class="s-foot"><span data-i18n="footer">A planning estimate, not legal, pension or payroll advice.</span>
+    <a href="../" data-i18n="report">The report on the sample company</a> · <a href="velatura/" data-i18n="oldSim">Its own scenarios</a> · <a href="https://d0m3n1c0x.github.io/workforce-cost-model/simulator/" data-i18n="budgetTool">People budget</a> · <a href="https://github.com/D0M3N1C0X/strategic-workforce-plan" data-i18n="code">Code</a></footer>
+</main>
+<div id="tip" role="presentation" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="dialog-form" novalidate>
+    <h2 id="dialog-title"></h2><p id="dialog-text"></p>
+    <div class="s-field"><label for="password" data-i18n="lPass">Password</label><input type="password" id="password"><small data-i18n="lPassHelp" id="password-help"></small></div>
+    <div class="s-field" id="twice"><label for="password-2" data-i18n="lPass2">Repeat the password</label><input type="password" id="password-2" autocomplete="new-password"></div>
+    <div class="s-msg is-error" id="dialog-error" role="alert"></div>
+    <div class="s-actions"><button type="button" class="s-btn" id="dialog-cancel" data-i18n="lCancel">Cancel</button><button type="submit" class="s-btn is-primary" id="dialog-ok"></button></div>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>

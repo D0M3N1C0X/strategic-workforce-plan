@@ -4,9 +4,21 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
-### Removed
+### Added
 
-- `web/design/table.js`, which the browser tool never loaded.
+- **A workforce plan for any employer** ([tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)): load a staff
+  list and get, in seven steps, turnover from the company's own leavers with a test on its own past, needs by site,
+  department and level, moves between sites and jobs before hiring, hires and costs for three to five years, up to four
+  scenarios, and documents in Word, Excel and CSV. English and Italian. The file stays in the browser.
+- **Moves between sites**, with what they save and the main rule on transfers in Italy, Poland, Germany and Spain.
+- **A bridge to the People budget** of workforce-cost-model: each tool opens the other's staff list, and the plan's
+  first year becomes a budget file. Pay rules are its own files, at a pinned commit and checksum.
+- `src/company_plan.py`, the tool's reference in Python, with cases worked out by hand; `tests/js/check_plan.mjs`, its
+  JavaScript against Python in 26 plans; browser tests in CI; methodology section 11.
+
+### Changed
+
+- The scenario page of the report moved from `/tool/` to `/tool/velatura/`. No figure of the report changes.
 
 ## [1.0.0] - 2026-12-21
 

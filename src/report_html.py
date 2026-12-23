@@ -120,7 +120,8 @@ footer.colophon{max-width:44rem; margin:3.5rem auto 0; padding-top:1.25rem; bord
 COLOPHON = ('<footer class="colophon">Generated from <code>reports/plan.md</code> by '
             '<code>python3 src/run_all.py</code>. Synthetic data, fixed seed: no real person\'s pay. '
             'Not advice. Source: <a href="https://github.com/D0M3N1C0X/strategic-workforce-plan">'
-            'strategic-workforce-plan</a> · <a href="tool/">scenario tool</a> · '
+            'strategic-workforce-plan</a> · <a href="tool/">plan your own company</a> · <a href="tool/velatura/">scenarios</a> · '
+            ''
             '<a href="strategic_workforce_plan.xlsx">Excel model</a> · '
             '<a href="brief.pdf">one-page brief</a>.</footer>')
 

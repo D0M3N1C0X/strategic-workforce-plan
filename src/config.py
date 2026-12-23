@@ -41,6 +41,19 @@ WCM_FILES = {DATA / "source" / "wcm_config.py.txt": "7a70c7db813539b8cb5600ad6ea
              DATA / "source" / "wcm_employer_cost.py.txt":
                  "d275a8e602f7967ed0340ee2a2894c703989e685d03e5a1d504a5b6c1e7ba2e2"}
 
+# The browser tool prices a person and reads a staff file with the People budget tool's own files, copied unchanged.
+BUDGET_COMMIT = "3f4485b"
+BUDGET_FILES = {ROOT / "web" / path: digest for path, digest in {
+    "budget/plan.js":
+        "099cbb4f1f8aab021aa3fece5fee823dc0c8ba91aeffab84a2dd52b62b1abf33",
+    "budget/staff.js":
+        "b29c0fe4d822a5a2d54fb8b9ad16a992f01994243c788fcf085476defc878b98",
+    "budget/tool.json":
+        "8d1d7e125c67defbfece849217e326c702615f7bc9b8cbd699ac772bd6fdf912",
+    "budget/workfile.js":
+        "27ad905ccb42637a2b183777e5f9a02eae5389d7a417d147721185c3ea394b0e",
+}.items()}
+
 # ---- Demand after FY2027: the business's drivers, by department - illustrative -------------------------------------
 # Yearly change in work volume, and in output per person (productivity or automation) taken off it. Customer
 # Service's automation reaches the first two levels only: contacts the first line handled go to self-service.

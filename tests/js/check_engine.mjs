@@ -1,9 +1,9 @@
-// Recomputes with web/engine.js every case the Python engine computed (tests/fixtures/js_vectors.json) and exits
+// Recomputes with web/velatura/engine.js every case the Python engine computed (tests/fixtures/js_vectors.json) and exits
 // with 1 at the first difference.
 import { readFileSync } from "node:fs";
-import { run } from "../../web/engine.js";
+import { run } from "../../web/velatura/engine.js";
 
-const inp = JSON.parse(readFileSync(new URL("../../web/inputs.json", import.meta.url)));
+const inp = JSON.parse(readFileSync(new URL("../../web/velatura/inputs.json", import.meta.url)));
 const V = JSON.parse(readFileSync(new URL("../fixtures/js_vectors.json", import.meta.url)));
 const close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
 let checks = 0, failures = 0;

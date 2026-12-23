@@ -11,6 +11,7 @@ import time
 import bench
 import build_brief
 import build_report
+import build_tool
 import build_workbook
 import config as C
 import demand
@@ -41,11 +42,12 @@ def main() -> None:
     sk["pools"].round(4).to_csv(C.REPORTS / "talent_pools.csv", index=False)
     sk["titles"].to_csv(C.REPORTS / "job_titles_esco.csv", index=False)
     inp = engine.inputs(d)
-    engine.write_inputs(engine.web_inputs(inp), C.ROOT / "web" / "inputs.json")
+    engine.write_inputs(engine.web_inputs(inp), C.ROOT / "web" / "velatura" / "inputs.json")
     (C.ROOT / "tests" / "fixtures" / "js_vectors.json").write_text(json.dumps(engine.vectors(inp)) + "\n",
                                                                    encoding="utf-8")
     wb = build_workbook.build(inp)
     ex = engine.run(inp)
+    build_tool.main(ex, inp)
     sv = sensitivity.run(inp, b)
     sv["tornado"].round(4).to_csv(C.REPORTS / "sensitivity.csv", index=False)
     sv["retention"].round(6).to_csv(C.REPORTS / "retention_value.csv", index=False)
@@ -60,8 +62,8 @@ def main() -> None:
     build_report.write(b, p, d, sk, ex, len(wb.checks), sv, bn)
     report_html.build()
     build_brief.build()
-    print(f"workbook -> deliverables/strategic_workforce_plan.xlsx ({len(wb.checks)} checks); web/inputs.json; "
-          f"report -> reports/plan.md, reports/index.html "
+    print(f"workbook -> deliverables/strategic_workforce_plan.xlsx ({len(wb.checks)} checks); "
+          f"web/velatura/inputs.json; report -> reports/plan.md, reports/index.html "
           f"({time.perf_counter() - start:.1f}s)")
 
 

@@ -1,0 +1,4 @@
+employee_id,site,country,department,role,level,hire_date,contract_end,exit_date,birth_date,gender,fte,base_salary
+E001,Milan,IT,Sales,Account manager,L3,2019-03-01,,,1971-05-20,F,1.0,42000
+E002,Bologna,IT,Operations,Warehouse operator,L2,2025-09-15,2027-06-30,,1998-11-02,M,0.8,29500
+E003,Milan,IT,Sales,Account manager,L3,2021-11-02,,2026-04-30,1989-01-14,M,1.0,39000

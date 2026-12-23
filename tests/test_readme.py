@@ -1,5 +1,10 @@
 """The figures the README quotes are the ones the pipeline writes."""
+import json
+import shutil
+import subprocess
+
 import pandas as pd
+import pytest
 
 import config as C
 
@@ -24,7 +29,6 @@ def test_readme_figures():
 
 
 def test_readme_engine_counts():
-    import json
     readme = (C.ROOT / "README.md").read_text(encoding="utf-8")
     from openpyxl import load_workbook
     rec = load_workbook(C.ROOT / "deliverables" / "strategic_workforce_plan.xlsx")["Reconciliation"]
@@ -81,3 +85,20 @@ def test_readme_esco_figures():
                 f"lacks {cs['to_train']} of a sales account manager's {cs['essential']}",
                 f"*{top['occupation']}* ({top['english']}) shares {top['similarity']:.0%}"]
     assert [e for e in expected if e not in readme] == []
+
+
+def test_quoted_figures_of_the_company_tool():
+    vec = json.loads((C.ROOT / "tests" / "fixtures" / "plan_vectors.json").read_text(encoding="utf-8"))
+    years = next(c for c in vec["cases"] if c["name"] == "sample")["years"]
+    here, hires = f"{years[-1]['here']:,.0f}", f"{sum(y['hires'] for y in years):,.0f}"
+    readme = (C.ROOT / "README.md").read_text(encoding="utf-8")
+    method = (C.ROOT / "docs" / "methodology.md").read_text(encoding="utf-8")
+    assert f"{here} people still here" in readme and f"finds {here} of" in method and f"the tool's {hires}" in method
+    assert f"in {len(vec['cases'])} plans" in readme
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_readme_counts_the_tools_values():
+    said = subprocess.run(["node", C.ROOT / "tests" / "js" / "check_plan.mjs"], capture_output=True, text=True,
+                          check=True).stdout
+    assert f"on {int(said.split()[0]):,} values in" in (C.ROOT / "README.md").read_text(encoding="utf-8")

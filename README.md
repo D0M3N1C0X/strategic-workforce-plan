@@ -155,7 +155,7 @@ ruff check .
   <img alt="Map of the portfolio with strategic-workforce-plan highlighted: takes from hr-people-analytics, workforce-cost-model, job-search-agent, excel-twin; gives to recruiting-funnel-analytics." src="https://d0m3n1c0x.github.io/map/img/strategic-workforce-plan-light.svg" width="100%">
 </picture></a>
 
-**On its own:** A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model and a scenario tool.
+**On its own:** A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model, and a tool that plans an employer's own staff list.
 **In the system:** It tells recruiting how many people to find and how long each post takes, on costs from the cost model and skills shared with the job search agent.
 
 | | |

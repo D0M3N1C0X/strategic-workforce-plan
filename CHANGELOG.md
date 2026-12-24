@@ -9,6 +9,10 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
   with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
 
+### Fixed
+
+- The tool no longer scrolls with an animation when the system asks for less motion.
+
 ## [2.0.0] - 2026-12-24
 
 A major version because `/tool/` now opens a different tool.

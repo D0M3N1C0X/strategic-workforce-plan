@@ -33,7 +33,7 @@ function take(A, table, name) {
 export function start(A) {
   const { $, t } = A, input = $("file-staff"), drop = $("drop-staff");
   const load = async (f) => {
-    try { take(A, await readTable(f, { fields: FIELDS }), f.name); A.fail(""); A.changed(true); seed(A); A.render(); $("data-steps").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { A.fail(t("eFile", { f: f.name, e: e.message })); }
+    try { take(A, await readTable(f, { fields: FIELDS }), f.name); A.fail(""); A.changed(true); seed(A); A.render(); A.show("data-steps"); } catch (e) { A.fail(t("eFile", { f: f.name, e: e.message })); }
     input.value = "";
   };
   input.addEventListener("change", () => input.files[0] && load(input.files[0]));
@@ -66,7 +66,7 @@ function shelf(A) {
       if (!(v.answers.eurPln > 0)) delete v.answers.eurPln;
       editColumns = false;
       A.adoptList({ ...(v.company && { company: v.company }), day: v.answers.snapshot, file: { name: v.name, ...v.table }, mapping: v.mapping, settings: v.answers });
-      A.$("data-steps").scrollIntoView({ block: "start", behavior: "smooth" });
+      A.show("data-steps");
     } });
 }
 

@@ -6,6 +6,8 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
+  with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
 - **A workforce plan for any employer** ([tool](https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/)): load a staff
   list and get, in seven steps, turnover from the company's own leavers with a test on its own past, needs by site,
   department and level, moves between sites and jobs before hiring, hires and costs for three to five years, up to four

@@ -205,15 +205,25 @@ $("file-work").addEventListener("change", async (e) => {
 });
 // The People budget's working file holds the same staff list: take it with its columns, pay and rates.
 function adopt(b, first) {
-  const own = matchColumns(b.file.headers, FIELDS).mapping, s = first.settings, from = b.settings ?? {};
+  // a budget knows no sites or leavers, so its other columns are matched here; the kept list comes with every column named
+  const own = b.day ? {} : matchColumns(b.file.headers, FIELDS).mapping, s = first.settings, from = b.settings ?? {};
   for (const [k, h] of Object.entries(b.mapping ?? {})) if (h && FIELDS.some((f) => f.key === k) && !(k === "contract_end" && h === own.exit_date)) own[k] = h;
   A.S = { ...first, company: b.company ?? "", file: b.file, mapping: own, exclude: b.exclude ?? [], sample: Boolean(b.sample) };
   for (const k of ["country", "multiplier", "paid", "pln", "eurPln", "own", "flat"]) if (from[k] !== undefined) s[k] = from[k];
   Object.assign(s.costPerHire, from.costPerHire);
-  s.snapshot = guessSnapshot(b.file, own, today());
+  s.snapshot = b.day ?? guessSnapshot(b.file, own, today());
   data.reread(A);
   data.seed(A);
 }
+// The staff list kept on this device for all the HR tools.
+A.adoptList = (list) => {
+  adopt({ company: A.S.company, ...list }, fresh());
+  past = null; fileName = "";
+  A.fail("");
+  A.changed(true);
+  $("company").value = A.S.company;
+  A.render();
+};
 A.reset = () => { A.S = { ...fresh(), company: A.S.company }; A.staff = null; past = null; fileName = ""; memo = new Map(); };
 $("clear").addEventListener("click", () => {
   if (!confirm(t("clearAsk"))) return;

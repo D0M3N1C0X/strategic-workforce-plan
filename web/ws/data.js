@@ -1,8 +1,10 @@
 // Section 1: the staff file, its columns, the day and length of the plan, the costs and the check.
 import { readTable, matchColumns, savedMapping, rememberMapping, parseCsv } from "../design/table.js";
 import { FIELDS, guessSnapshot, readPeople } from "../staff.js";
+import { view } from "../shelf/shelf.js";
+import { shelfStrip } from "../shelf/strip.js";
 
-let editColumns = false, openCosts = false;
+let editColumns = false, openCosts = false, strip;
 
 export function reread(A) {
   const { S } = A;
@@ -50,6 +52,22 @@ export function start(A) {
     A.changed(true);
     A.go("plan");
   });
+  shelf(A);
+}
+
+// The staff list kept on this device for all the HR tools. Here it comes whole, with the people who left: turnover and
+// the test on the past are read from them.
+const SHARED = ["snapshot", "multiplier", "paid", "country", "pln", "eurPln", "own", "flat"];
+function shelf(A) {
+  strip = shelfStrip({ at: A.$("shelf"), i18n: A.i18n,
+    current: () => A.S.file && { table: A.S.file, name: A.S.file.name, company: A.S.company, mapping: A.S.mapping, sample: A.S.sample, answers: Object.fromEntries(SHARED.map((k) => [k, A.S.settings[k]])) },
+    use: (list) => {
+      const v = view(list, { keys: FIELDS.map((f) => f.key), others: false, gone: true });
+      if (!(v.answers.eurPln > 0)) delete v.answers.eurPln;
+      editColumns = false;
+      A.adoptList({ ...(v.company && { company: v.company }), day: v.answers.snapshot, file: { name: v.name, ...v.table }, mapping: v.mapping, settings: v.answers });
+      A.show("data-steps");
+    } });
 }
 
 const options = (list, value) => list.map(([v, label]) => `<option value="${v}" ${String(v) === String(value) ? "selected" : ""}>${label}</option>`).join("");
@@ -62,6 +80,7 @@ export function render(A) {
   $("staff-name").textContent = S.file ? `${S.file.name} · ${A.n(S.file.rows.length)}` : "";
   $("drop-staff").classList.toggle("is-done", Boolean(S.file));
   $("sample-note").hidden = !S.sample;
+  strip.refresh();
   if (!S.file) { $("data-steps").innerHTML = ""; return; }
   const missing = FIELDS.filter((f) => f.required && !S.mapping[f.key]), edit = editColumns || missing.length;
   const absent = ["site", "hire_date", "exit_date", "birth_date", "base_salary"].filter((k) => !S.mapping[k] && !(k === "birth_date" && S.mapping.age));

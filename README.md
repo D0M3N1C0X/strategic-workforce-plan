@@ -84,7 +84,8 @@ included) and go through seven steps:
    month by month. The two tools open each other's staff list.
 
 The staff list never leaves the browser: a security policy stops the page from sending anything elsewhere, and the
-working file is encrypted with the user's password. No account, no server. It has been tried on Velatura and on
+working file is encrypted with the user's password. No account, no server. The list can be
+[loaded once](https://d0m3n1c0x.github.io/staff/) for every HR tool: it waits on the device, locked with a password. The tool has been tried on Velatura and on
 invented files, not yet on a real company's.
 
 ## What you get

@@ -55,6 +55,9 @@ A.end = (k, style = "short") => new Date(`${addMonths(A.S.settings.snapshot, 12 
 A.years = () => Array.from({ length: A.S.settings.horizon }, (_, k) => k + 1);
 A.fail = (text) => { const m = $("error"); m.textContent = text || ""; m.className = `s-msg is-error${text ? " is-shown" : ""}`; if (text) m.scrollIntoView({ block: "center" }); };
 
+// Bring a part of the page to the top, gently unless the person asked the system for less motion.
+A.show = (id) => $(id).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+
 // ---- the plan ------------------------------------------------------------------------------------------------------
 A.plan = () => A.S.scenarios[A.S.current];
 let memo = new Map(), past = null;

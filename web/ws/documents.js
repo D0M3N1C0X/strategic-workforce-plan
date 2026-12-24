@@ -106,7 +106,7 @@ export function render(A) {
     <div class="docs">${card("dNote", "dNoteSub", [["d-read", "read"], ["d-word", "word"]])}${card("dExcel", "dExcelSub", [["d-excel", "download"]])}${card("dCsv", "dCsvSub", [["d-csv", "download"]])}${card("dBudget", pay ? "dBudgetSub" : "dBudgetNo", [["d-budget", "download"]], !pay)}${card("dPrint", "dPrintSub", [["d-print", "print"]])}</div>
     <div class="sheet" id="sheet" ${open ? "" : "hidden"}>${open ? toHtml(note(A)) : ""}</div></div>`;
   $("d-read").setAttribute("aria-expanded", String(open));
-  $("d-read").addEventListener("click", () => { open = !open; render(A); $("d-read").focus(); if (open) $("sheet").scrollIntoView({ block: "start", behavior: "smooth" }); });
+  $("d-read").addEventListener("click", () => { open = !open; render(A); $("d-read").focus(); if (open) A.show("sheet"); });
   $("d-word").addEventListener("click", () => A.download(writeDocx(note(A), { title: t("nTitle", { a: A.end(0), b: A.end(S.settings.horizon) }), lang: it ? "it-IT" : "en-GB" }), file("docx"), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
   $("d-excel").addEventListener("click", () => A.download(writeXlsx(workbook(A)), file("xlsx"), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
   $("d-csv").addEventListener("click", () => A.download(new TextEncoder().encode(csv(A)), file("csv", it ? "assunzioni" : "hires"), "text/csv"));

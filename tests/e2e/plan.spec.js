@@ -61,6 +61,16 @@ test("an Italian Excel CSV is read: people, leaver, day of the list", async ({ p
   await expect(page.locator("#rt-say")).toContainText("example of 10%");
 });
 
+test("with less motion asked for, the page goes to the columns at once", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 400 });
+  await open(page);
+  await page.evaluate(() => { const real = Element.prototype.scrollIntoView; window.asked = []; Element.prototype.scrollIntoView = function (o) { window.asked.push(o?.behavior); return real.call(this, o); }; });
+  await page.locator("#file-staff").setInputFiles(csv(TWO));
+  await expect(page.locator("#check")).toBeAttached();
+  expect(await page.evaluate(() => window.asked)).toContain("instant");
+  expect(await page.evaluate(() => window.asked)).not.toContain("smooth");
+});
+
 test("needs, a contract that ends and a ceiling on hires give the figures of a hand calculation", async ({ page }) => {
   await load(page, `${TWO}\r\n${row(301, "Bari", "Vendite", "01/02/2019", "", "31/12/2026")}`);
   await still(page);

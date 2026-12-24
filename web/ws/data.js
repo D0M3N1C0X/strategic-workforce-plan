@@ -31,7 +31,7 @@ function take(A, table, name) {
 export function start(A) {
   const { $, t } = A, input = $("file-staff"), drop = $("drop-staff");
   const load = async (f) => {
-    try { take(A, await readTable(f, { fields: FIELDS }), f.name); A.fail(""); A.changed(true); seed(A); A.render(); $("data-steps").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { A.fail(t("eFile", { f: f.name, e: e.message })); }
+    try { take(A, await readTable(f, { fields: FIELDS }), f.name); A.fail(""); A.changed(true); seed(A); A.render(); A.show("data-steps"); } catch (e) { A.fail(t("eFile", { f: f.name, e: e.message })); }
     input.value = "";
   };
   input.addEventListener("change", () => input.files[0] && load(input.files[0]));

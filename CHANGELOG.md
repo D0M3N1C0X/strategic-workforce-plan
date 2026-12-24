@@ -4,6 +4,10 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+### Fixed
+
+- The tool no longer scrolls with an animation when the system asks for less motion.
+
 ## [2.0.0] - 2026-12-24
 
 A major version because `/tool/` now opens a different tool.

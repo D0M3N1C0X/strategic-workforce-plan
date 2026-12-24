@@ -8,7 +8,7 @@
 //   keep({ name, company, table, mapping, extra, answers, headers }, password)     headers: the columns to keep
 //   open(password)           -> { name, company, saved, table, mapping, answers }      throws "password" | "empty"
 //   view(list, { keys, others, gone, paid, euro, day })  -> the same list as one tool needs it
-//   roles(list, day)         -> [{ title, level, family, people }]
+//   roles(list, day)         -> [{ title, level, family, people, women, men }]   no women and men when the codes are unclear
 //   forget()
 //   answers: { multiplier: 1 | 12 | 13 | 14, paid: false = full-time pay, true = what is paid, country, pln, eurPln,
 //              snapshot: "2026-12-31", own: { rate: share }, flat: { country: share } }
@@ -129,17 +129,29 @@ export function view(list, { keys = FIELDS.map((f) => f.key), others = true, gon
 }
 
 // The jobs, without the people in them: each title and level, with the department where it is most common.
+// Who is a woman and who a man depends on the codes used together: M is a man beside F, a woman beside H (Spanish).
+const WOMAN = /^(f|w|k|female|woman|women|donna|femmina|femminile|mujer|femenino|kobieta|frau|weiblich)$/, MAN = /^(m|male|man|men|uomo|maschio|maschile|hombre|masculino|mezczyzna|mann|mannlich)$/;
+export function genders(values) {
+  const codes = new Set(values.map(plain).filter(Boolean)), has = (c) => codes.has(c);
+  if (has("h") && !has("f")) return (v) => ({ m: "women", h: "men" })[plain(v)] ?? (WOMAN.test(plain(v)) ? "women" : MAN.test(plain(v)) ? "men" : "");
+  if (has("d") && has("u")) return (v) => ({ d: "women", u: "men" })[plain(v)] ?? "";
+  const known = [...codes];
+  return known.some((c) => WOMAN.test(c)) && known.some((c) => MAN.test(c)) ? (v) => (WOMAN.test(plain(v)) ? "women" : MAN.test(plain(v)) ? "men" : "") : null;
+}
 export function roles(list, day) {
-  const v = view(list, { keys: ["role", "department", "level"], others: false, day }), m = v.mapping, out = new Map(), text = (r, k) => (m[k] ? String(r[m[k]] ?? "").trim() : "");
+  const v = view(list, { keys: ["role", "department", "level", "gender"], others: false, day }), m = v.mapping, out = new Map(), text = (r, k) => (m[k] ? String(r[m[k]] ?? "").trim() : "");
   if (!m.role) return [];
+  const is = m.gender && genders(v.table.rows.map((r) => r[m.gender]));
   for (const r of v.table.rows) {
     const title = text(r, "role"), level = text(r, "level"), family = text(r, "department"), k = JSON.stringify([title, level]);
     if (!title) continue;
-    const x = out.get(k) || out.set(k, { title, level, people: 0, in: new Map() }).get(k);
+    const x = out.get(k) || out.set(k, { title, level, people: 0, women: 0, men: 0, in: new Map() }).get(k);
     x.people++;
+    const g = is && is(r[m.gender]);
+    if (g) x[g]++;
     x.in.set(family, (x.in.get(family) || 0) + 1);
   }
-  return [...out.values()].map(({ title, level, people, in: where }) => ({ title, level, people, family: [...where].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))[0][0] }))
+  return [...out.values()].map(({ title, level, people, women, men, in: where }) => ({ title, level, people, ...(is && { women, men }), family: [...where].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))[0][0] }))
     .sort((p, q) => p.family.localeCompare(q.family) || p.title.localeCompare(q.title, undefined, { numeric: true }) || p.level.localeCompare(q.level, undefined, { numeric: true }));
 }
 

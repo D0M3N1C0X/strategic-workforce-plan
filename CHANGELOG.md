@@ -4,6 +4,10 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-24
+
+A major version because `/tool/` now opens a different tool.
+
 ### Added
 
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
@@ -76,4 +80,5 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 - **Backtest:** seven candidate rules estimated on July-December 2025 and scored on January-June 2026; the chosen
   rule is the one that wins (one exit rate with tenure); interval coverage checked on cells and on the total.
 
+[2.0.0]: https://github.com/D0M3N1C0X/strategic-workforce-plan/releases/tag/v2.0.0
 [1.0.0]: https://github.com/D0M3N1C0X/strategic-workforce-plan/releases/tag/v1.0.0

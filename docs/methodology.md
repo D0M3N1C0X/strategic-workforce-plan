@@ -191,9 +191,11 @@ with the same job. The share of people who accept is an assumption the user sets
 main rule on transfers in each country, read on 23 December 2026: Civil Code art. 2103 (Italy), Labour Code art. 42
 (Poland), Works Constitution Act § 99 (Germany), Workers' Statute art. 40 (Spain).
 
-**One set of rules with the People budget.** Reading a file, pricing a person and encrypting a file are
+**One set of rules with the People budget.** The rules that price a person are
 [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model)'s own JavaScript, copied unchanged at a pinned
-commit and checksum (`web/budget/`): the two tools cannot disagree on what a person costs.
+commit and checksum (`web/budget/`): the two tools cannot disagree on what a person costs. Files, numbers, dates and codes
+are read by the [modules all the HR tools share](https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/tree/main/design)
+(`web/design/`, checksums in `tests/shared.sha256`), so they cannot disagree on what a cell says either.
 
 **Checked** by `tests/test_company_plan.py` (cases worked out by hand; nobody disappears or is counted twice),
 `tests/js/check_plan.mjs` (the JavaScript against Python in 26 plans) and `tests/e2e/` (a real browser).

@@ -2,11 +2,11 @@
 // is in plan.js (checked against src/company_plan.py), the reading of files in staff.js. Nothing here talks to a server.
 import { createI18n } from "./design/i18n.js";
 import { clearMappings, download, matchColumns } from "./design/table.js";
+import { workfile } from "./design/workfile.js";
 import { addMonths, backtest, pensionDate, rates, run, spread } from "./plan.js";
 import { FIELDS, guessSnapshot } from "./staff.js";
 import { TEXT } from "./text.js";
 import * as wf from "./workfile.js";
-import * as budgetFile from "./budget/workfile.js";
 import * as data from "./ws/data.js";
 import * as people from "./ws/people.js";
 import * as needs from "./ws/needs.js";
@@ -194,7 +194,7 @@ $("file-work").addEventListener("change", async (e) => {
   let budget = false;
   try { budget = JSON.parse(text)?.format === "people-budget"; } catch { /* the password dialog will say it */ }
   ask(t("lOpenT"), t(budget ? "lOpenBudget" : "lOpenP"), false, async (pw) => {
-    const { state } = await (budget ? budgetFile : wf).unlock(text, pw), first = fresh();
+    const { state } = await (budget ? workfile("people-budget") : wf).unlock(text, pw), first = fresh();
     if (budget) { adopt(state, first); fileName = ""; } else {
       A.S = { ...first, ...state, settings: { ...first.settings, ...state.settings } };
       fileName = f.name;

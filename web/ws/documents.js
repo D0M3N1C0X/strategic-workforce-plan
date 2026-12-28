@@ -1,8 +1,8 @@
 // Section 7: the note for the board, the workbook, the hires for recruiting, the first year for the People budget.
+import { MIN_PASSWORD, workfile } from "../design/workfile.js";
 import { writeXlsx } from "../design/xlsx.js";
 import { writeDocx, toHtml } from "../docx.js";
 import { addMonths } from "../plan.js";
-import * as budgetFile from "../budget/workfile.js";
 import { lineHow, lineName } from "./needs.js";
 import { effectSays, laws } from "./moves.js";
 import { rateSays, testSays } from "./people.js";
@@ -111,9 +111,9 @@ export function render(A) {
   $("d-excel").addEventListener("click", () => A.download(writeXlsx(workbook(A)), file("xlsx"), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
   $("d-csv").addEventListener("click", () => A.download(new TextEncoder().encode(csv(A)), file("csv", it ? "assunzioni" : "hires"), "text/csv"));
   $("d-budget").addEventListener("click", () => A.ask(t("dBudget"), t("lBudgetP"), true, async (pw) => {
-    if (pw.length < budgetFile.MIN_PASSWORD) throw new Error("short");
+    if (pw.length < MIN_PASSWORD) throw new Error("short");
     if (pw !== $("password-2").value) throw new Error("different");
-    A.download(await budgetFile.lock({ state: budgetState(A) }, pw), file("budget", it ? "budget_personale" : "people_budget"), "application/json");
+    A.download(await workfile("people-budget").lock({ state: budgetState(A) }, pw), file("budget", it ? "budget_personale" : "people_budget"), "application/json");
   }));
   $("d-print").addEventListener("click", () => { A.go("plan"); setTimeout(() => print(), 60); });
 }

@@ -9,8 +9,15 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
   with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
 
+### Changed
+
+- **Files are read by the same code in every HR tool** ([design/](https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/tree/main/design)): figures, dates, women and men, countries. CI
+  checks that the copy here is the original.
+
 ### Fixed
 
+- `0.8` in a file with decimal commas was read as 8, and `1539.70` as 153,970. Each column is now read on its own marks.
+- In Spanish files `M` (mujer) and `H` (hombre) were both read as men. The letters beside a letter now say what it means.
 - The tool no longer scrolls with an animation when the system asks for less motion.
 
 ## [2.0.0] - 2026-12-24

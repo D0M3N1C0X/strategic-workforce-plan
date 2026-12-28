@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { readXlsx, writeXlsx } from "../../web/design/xlsx.js";
 import { parseCsv } from "../../web/design/table.js";
-import * as budgetFile from "../../web/budget/workfile.js";
+import { workfile } from "../../web/design/workfile.js";
 
 const csv = (text, name = "staff.csv") => ({ name, mimeType: "text/csv", buffer: Buffer.from(text, "latin1") });
 // Ten people in Milan and ten in Bari, as Excel saves them in Italy; one leaver, one contract that ends in the first year.
@@ -168,7 +168,7 @@ test("the first year goes to the People budget and its file comes back", async (
   await sample(page);
   const hires = Number((await page.locator("tr", { hasText: /^Hires/ }).first().locator("td").nth(1).innerText()).replace(/\D/g, ""));
   await go(page, "documents");
-  const raw = await save(page, "#d-budget", "a long password"), { state } = await budgetFile.unlock(raw, "a long password");
+  const raw = await save(page, "#d-budget", "a long password"), { state } = await workfile("people-budget").unlock(raw, "a long password");
   expect(state.file.rows).toHaveLength(3443);            // the leavers stay behind
   expect(state.scenarios[0].hires.reduce((s, h) => s + h.count, 0)).toBe(hires);
   expect(state.scenarios[0].hires.every((h) => h.base > 10000)).toBe(true);

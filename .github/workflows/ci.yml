@@ -42,10 +42,13 @@ jobs:
         run: python src/deterministic.py --check deliverables/strategic_workforce_plan.xlsx
       - name: Tests
         run: pytest -q
+      - name: The shared modules are the originals
+        run: cd web && sha256sum --check --quiet ../tests/shared.sha256
       - name: The tools' JavaScript reproduces Python
         run: |
           node tests/js/check_engine.mjs
           node tests/js/check_plan.mjs
+          node tests/js/check_staff.mjs
 
   browser:
     # The workforce plan tool in a real browser, on invented staff lists.

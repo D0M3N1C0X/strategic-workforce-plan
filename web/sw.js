@@ -3,9 +3,9 @@
 const CACHE = "workforce-plan-tool", SCOPE = new URL(self.registration.scope);
 const FILES = ["./", "index.html", "app.css", "app.js", "plan.js", "staff.js", "text.js", "charts.js", "docx.js", "workfile.js",
   "ws/data.js", "ws/people.js", "ws/needs.js", "ws/moves.js", "ws/plan.js", "ws/scenarios.js", "ws/documents.js",
-  "budget/plan.js", "budget/staff.js", "budget/workfile.js", "budget/tool.json",
+  "budget/plan.js", "budget/tool.json",
   "shelf/peek.js", "shelf/shelf.js", "shelf/strip.js", "shelf/shelf.css",
-  "design/strumenti.css", "design/i18n.js", "design/table.js", "design/xlsx.js", "tool.json", "sample_staff.csv", "template_staff.csv",
+  "design/strumenti.css", "design/i18n.js", "design/table.js", "design/values.js", "design/docx.js", "design/workfile.js", "design/xlsx.js", "tool.json", "sample_staff.csv", "template_staff.csv",
   "fonts/cabin-latin-wght-normal.woff2", "fonts/cabin-latin-ext-wght-normal.woff2", "icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();

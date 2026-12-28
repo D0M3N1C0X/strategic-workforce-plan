@@ -1,7 +1,7 @@
 """
 Writes what the workforce plan tool needs (web/tool.json, the sample company, the template) and the cases its
 JavaScript is checked on (tests/fixtures/plan_vectors.json), computed by company_plan.py. The rules that price a person
-and read a staff file are workforce-cost-model's own files, copied unchanged into web/budget at a pinned commit.
+are workforce-cost-model's own files, copied unchanged into web/budget at a pinned commit.
 """
 import hashlib
 import json

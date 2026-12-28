@@ -1,7 +1,7 @@
 // Section 3: how many people are needed at the end of each year. One line per department, site, or both; the most
 // specific line decides.
 import { owners } from "../plan.js";
-import { countryOf } from "../budget/staff.js";
+import { countryOf } from "../staff.js";
 import { field, unit } from "./data.js";
 
 const KINDS = ["pct", "heads", "work", "ratio"];

@@ -6,6 +6,8 @@ What changes in each version. Format [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 
+- **The company at a glance** on [the shared staff list's page](https://d0m3n1c0x.github.io/staff/) takes its people still here in three years from this tool:
+  `web/summary.js` reads the list and sets the defaults for both, and a browser test checks that the two say the same.
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
   with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
 

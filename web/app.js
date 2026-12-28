@@ -3,9 +3,11 @@
 import { createI18n } from "./design/i18n.js";
 import { clearMappings, download, matchColumns } from "./design/table.js";
 import { workfile } from "./design/workfile.js";
-import { addMonths, backtest, pensionDate, rates, run, spread } from "./plan.js";
+import { addMonths, backtest, pensionDate, run, spread } from "./plan.js";
 import { FIELDS, guessSnapshot } from "./staff.js";
+import * as sum from "./summary.js";
 import { TEXT } from "./text.js";
+import { YEARS, emptyPlan } from "./summary.js";
 import * as wf from "./workfile.js";
 import * as data from "./ws/data.js";
 import * as people from "./ws/people.js";
@@ -22,15 +24,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-const YEARS = 5;      // values are kept for five years even when the plan shows three
-const emptyPlan = (name) => ({ name, demand: [], units: [], moves: [], exit_x: 1, max_hires: 0 });
-function fresh() {
-  const c = CFG.client;
-  return { company: "", sample: false, file: null, mapping: {}, exclude: [], scenarios: [emptyPlan(t("scBase"))], current: 0,
-    settings: { snapshot: today(), horizon: 3, split: "", country: "IT", multiplier: 1, paid: false, pln: false, eurPln: BUDGET.rules[2026].EUR_PLN, own: {}, flat: {},
-      rates: null, by: {}, retire: { on: true, shift: 0, ages: {} }, renew: c.renew, raise: c.raise, cover: c.cover, accept: c.accept, allow: ["site", "abroad", "retrain"],
-      costPerHire: { ...BUDGET.client.cost_per_hire }, months: {}, moveCost: { ...c.move_cost } } };
-}
+const fresh = () => ({ company: "", sample: false, file: null, mapping: {}, exclude: [], scenarios: [emptyPlan(t("scBase"))], current: 0, settings: sum.settings(CFG, BUDGET, today()) });
 
 const A = { CFG, BUDGET, YEARS, i18n, t, $, esc, copy, download, emptyPlan, today, S: null, staff: null, view: "data" };
 A.S = fresh();
@@ -61,24 +55,15 @@ A.show = (id) => $(id).scrollIntoView({ block: "start", behavior: matchMedia("(p
 // ---- the plan ------------------------------------------------------------------------------------------------------
 A.plan = () => A.S.scenarios[A.S.current];
 let memo = new Map(), past = null;
-const base = () => {
-  const s = A.S.settings;
-  return { snapshot: s.snapshot, horizon: s.horizon, pension: CFG.pension, retire: s.retire, renew: s.renew, raise: s.raise, cover: s.cover, cost_per_hire: s.costPerHire,
-    months: Object.fromEntries(A.countries().map((c) => [c, s.months[c] ?? CFG.client.months])), move_cost: s.moveCost };
-};
+const base = () => sum.terms(A.S.settings, CFG, A.countries());
 // What the file says about turnover: the last twelve months, and the same rule tried on an earlier stretch.
 A.past = () => {
   if (past) return past;
-  const s = A.S.settings, all = [...A.staff.people, ...A.staff.leavers], how = base();
-  const r = rates(all, addMonths(s.snapshot, -12), s.snapshot, how);
-  past = { ...r, enough: r.leavers >= 10, test: backtest(all, how) };
+  const how = base();
+  past = { ...sum.past(A.staff, how), test: backtest([...A.staff.people, ...A.staff.leavers], how) };
   return past;
 };
-A.rates = () => {
-  const s = A.S.settings, p = A.past();
-  if (s.rates) return { ...s.rates, leavers: 0, from: "own" };
-  return p.enough ? { late: p.late, first: p.first, leavers: p.leavers, from: "file" } : { late: CFG.client.turnover, first: CFG.client.turnover, leavers: 0, from: "example" };
-};
+A.rates = () => sum.rate(A.S.settings, A.past(), CFG);
 A.how = () => { const { late, first, leavers } = A.rates(); return { ...base(), rates: { late, first, leavers, by: A.S.settings.by } }; };
 A.planOf = (sc) => ({ units: sc.units, moves: sc.moves, exit_x: sc.exit_x, max_hires: sc.max_hires, demand: sc.demand });
 A.runWith = (sc) => run(A.staff.people, A.how(), A.planOf(sc));
@@ -212,7 +197,7 @@ function adopt(b, first) {
   const own = b.day ? {} : matchColumns(b.file.headers, FIELDS).mapping, s = first.settings, from = b.settings ?? {};
   for (const [k, h] of Object.entries(b.mapping ?? {})) if (h && FIELDS.some((f) => f.key === k) && !(k === "contract_end" && h === own.exit_date)) own[k] = h;
   A.S = { ...first, company: b.company ?? "", file: b.file, mapping: own, exclude: b.exclude ?? [], sample: Boolean(b.sample) };
-  for (const k of ["country", "multiplier", "paid", "pln", "eurPln", "own", "flat"]) if (from[k] !== undefined) s[k] = from[k];
+  for (const k of sum.SHARED) if (from[k] !== undefined) s[k] = from[k];
   Object.assign(s.costPerHire, from.costPerHire);
   s.snapshot = b.day ?? guessSnapshot(b.file, own, today());
   data.reread(A);

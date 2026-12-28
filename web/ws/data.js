@@ -1,16 +1,15 @@
 // Section 1: the staff file, its columns, the day and length of the plan, the costs and the check.
 import { readTable, matchColumns, savedMapping, rememberMapping, parseCsv } from "../design/table.js";
-import { FIELDS, guessSnapshot, readPeople } from "../staff.js";
-import { view } from "../shelf/shelf.js";
+import { FIELDS, guessSnapshot } from "../staff.js";
 import { shelfStrip } from "../shelf/strip.js";
+import { fromList, read } from "../summary.js";
 
 let editColumns = false, openCosts = false, strip;
 
 export function reread(A) {
   const { S } = A;
   if (!S.file || FIELDS.some((f) => f.required && !S.mapping[f.key])) { A.staff = null; return; }
-  const s = S.settings, B = A.BUDGET.rules;
-  A.staff = readPeople(S.file, S.mapping, { snapshot: s.snapshot, split: s.split, country: s.country, multiplier: s.multiplier, paid: s.paid, pln: s.pln, eurPln: s.eurPln, own: s.own, flat: s.flat, ages: s.retire.ages, rules: B, exclude: new Set(S.exclude) });
+  A.staff = read(S.file, S.mapping, S.settings, A.BUDGET, S.exclude);
 }
 
 // A line for each department, at today's staff: the starting point of a plan.
@@ -62,8 +61,7 @@ function shelf(A) {
   strip = shelfStrip({ at: A.$("shelf"), i18n: A.i18n,
     current: () => A.S.file && { table: A.S.file, name: A.S.file.name, company: A.S.company, mapping: A.S.mapping, sample: A.S.sample, answers: Object.fromEntries(SHARED.map((k) => [k, A.S.settings[k]])) },
     use: (list) => {
-      const v = view(list, { keys: FIELDS.map((f) => f.key), others: false, gone: true });
-      if (!(v.answers.eurPln > 0)) delete v.answers.eurPln;
+      const v = fromList(list);
       editColumns = false;
       A.adoptList({ ...(v.company && { company: v.company }), day: v.answers.snapshot, file: { name: v.name, ...v.table }, mapping: v.mapping, settings: v.answers });
       A.show("data-steps");

@@ -1,7 +1,7 @@
 // Keeps a copy of the page's own files so the tool opens without a connection. The network always comes first, so a new
 // version is never hidden by an old copy. It only sees this folder's files: what the person loads never passes here.
 const CACHE = "workforce-plan-tool", SCOPE = new URL(self.registration.scope);
-const FILES = ["./", "index.html", "app.css", "app.js", "plan.js", "staff.js", "text.js", "charts.js", "docx.js", "workfile.js",
+const FILES = ["./", "index.html", "app.css", "app.js", "plan.js", "staff.js", "summary.js", "text.js", "charts.js", "docx.js", "workfile.js",
   "ws/data.js", "ws/people.js", "ws/needs.js", "ws/moves.js", "ws/plan.js", "ws/scenarios.js", "ws/documents.js",
   "budget/plan.js", "budget/tool.json",
   "shelf/peek.js", "shelf/shelf.js", "shelf/strip.js", "shelf/shelf.css",
